@@ -10,3 +10,7 @@ Juego para dos en el móvil: **Winner 👑 vs Loser 💅**. ¿Quién decora mejo
 - Sincronización en tiempo real entre los dos móviles vía [ntfy.sh](https://ntfy.sh) (sin registro).
 
 Todo está en `index.html`. Para probarlo en un solo navegador: `index.html?local=1&p=a` y `?local=1&p=b` en dos pestañas.
+
+## Muebles
+
+Los muebles son renders de modelos 3D: la mayoría son muebles reales escaneados/modelados por [Poly Haven](https://polyhaven.com) (licencia CC0) y el resto se han modelado a medida. Cada pieza se muestra a su tamaño real (`assets.json` guarda el ancho en metros) y con perspectiva: cuanto más cerca de la cámara, más grande.

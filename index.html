@@ -50,18 +50,22 @@ button{font:inherit;cursor:pointer;border:0}
 /* scene */
 .scene{position:relative;width:100%;aspect-ratio:5/4;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px rgba(60,40,20,.18);container-type:inline-size}
 .scene .wall{position:absolute;left:0;right:0;top:0;height:60%}
-.scene .floor{position:absolute;left:0;right:0;bottom:0;height:40%}
-.scene .floor:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 45%,rgba(255,255,255,.06))}
-.scene .skirt{position:absolute;left:0;right:0;top:59%;height:1.6%;background:rgba(255,255,255,.75);box-shadow:0 2px 3px rgba(0,0,0,.15)}
-.scene .win{position:absolute;pointer-events:none}
+.scene .walllight{position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;background:radial-gradient(ellipse 60% 90% at 73% 30%,rgba(255,248,230,.32),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 22%,transparent 80%,rgba(0,0,0,.12))}
+.scene .crown{position:absolute;left:0;right:0;top:0;height:3%;background:linear-gradient(#fff,#e9e4da);box-shadow:0 3px 4px rgba(0,0,0,.12)}
+.scene .floor{position:absolute;left:0;right:0;bottom:0;height:40%;overflow:hidden;perspective:220px;perspective-origin:50% -40%}
+.scene .ftex{position:absolute;left:-150%;right:-150%;top:0;height:420%;transform-origin:50% 0;transform:rotateX(68deg)}
+.scene .floorlight{position:absolute;left:0;right:0;bottom:0;height:40%;pointer-events:none;background:radial-gradient(ellipse 50% 70% at 70% 0%,rgba(255,245,220,.25),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.05) 35%,rgba(0,0,0,.18))}
+.scene .skirt{position:absolute;left:0;right:0;top:58.6%;height:1.4%;background:linear-gradient(#fbfaf7,#e7e2d8);box-shadow:0 2px 3px rgba(0,0,0,.18);z-index:2}
+.scene .win{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .scene .it{position:absolute;transform:translate(-50%,-100%);touch-action:none}
-.scene .it svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
-.scene .it.rug svg{filter:none}
+.scene .it img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(2px 6px 5px rgba(40,25,10,.28))}
+.scene .it.rug img{filter:none;opacity:.97}
+.scene .it.fl:before{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(30,20,10,.45),rgba(30,20,10,0) 70%);z-index:-1}
 .scene .it.sel{outline:2px dashed var(--acc);outline-offset:3px;border-radius:6px}
-.scene .it.flip svg{transform:scaleX(-1)}
+.scene .it.flip img{transform:scaleX(-1)}
 .scene .it.locked:after{content:"🔒";position:absolute;top:-6px;right:-6px;font-size:12px}
-.scene .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(0,0,0,.18)}
-.scene .empty{position:absolute;left:0;right:0;top:40%;text-align:center;color:rgba(0,0,0,.35);font-weight:700;pointer-events:none}
+.scene .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(0,0,0,.22);z-index:2000}
+.scene .empty{position:absolute;left:0;right:0;top:40%;text-align:center;color:rgba(0,0,0,.45);font-weight:700;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .mini .scene{border-radius:12px;box-shadow:none}
 /* tools */
 .tools{display:flex;gap:6px;justify-content:center;margin:8px 0;min-height:42px}
@@ -75,14 +79,14 @@ button{font:inherit;cursor:pointer;border:0}
 .cat{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 12px;scroll-snap-type:x mandatory}
 .item{flex:none;width:122px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left;position:relative}
 .item .pic{height:74px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,#f3ece0,#fff 70%);border-radius:10px;padding:4px}
-.item .pic svg{max-height:66px;max-width:100%;width:auto;height:auto}
+.item .pic img{max-height:68px;max-width:100%;width:auto;height:auto;object-fit:contain}
 .item .nm{font-size:12.5px;font-weight:700;line-height:1.15;margin-top:6px;height:30px;overflow:hidden}
 .item .pr{font-family:'Fraunces';font-weight:800;font-size:16px}
 .item .st{font-size:11px;color:#b8860b}
 .item .owned{position:absolute;top:6px;left:6px;background:var(--ol);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
 .item .trend{position:absolute;top:6px;right:6px;font-size:11px}
 .item .old{text-decoration:line-through;color:var(--mute);font-size:11px;margin-left:4px;font-family:'DM Sans'}
-.item.sw .pic{height:60px}
+.item.sw .pic{height:60px;border:1px solid var(--line)}
 .item.cur{border:2px solid var(--acc)}
 /* sheet */
 .overlay{position:fixed;inset:0;background:rgba(30,20,10,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
@@ -124,6 +128,24 @@ textarea,input{width:100%;font:inherit;border:1px solid var(--line);border-radiu
 .reto{background:#fff3e8;border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
 .timer{font-family:'Fraunces';font-weight:800;color:#c0392b}
 .lvdots{display:flex;gap:5px;justify-content:center;margin:6px 0}.lvdots i{width:26px;height:6px;border-radius:9px;background:#e3d8c8}.lvdots i.d{background:var(--ol)}.lvdots i.c{background:var(--acc)}
+/* intro */
+.intro{position:fixed;inset:0;z-index:300;background:#1f1814;color:#f6f1e9;display:flex;flex-direction:column;overflow:hidden}
+.intro .slides{flex:1;display:flex;transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.intro .sl{flex:0 0 100%;padding:28px 22px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:560px;margin:0 auto;box-sizing:border-box}
+.intro h1{font-size:34px;color:#fff}.intro p{color:#d9cfc2;font-size:16px;line-height:1.45;margin:8px 0}
+.intro .stage{width:100%;max-width:420px;margin:10px 0}
+.intro .nav{display:flex;align-items:center;gap:12px;padding:14px 18px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;width:100%;box-sizing:border-box}
+.intro .dots{display:flex;gap:6px;flex:1}.intro .dots i{width:8px;height:8px;border-radius:9px;background:#5a4c40;transition:.3s}.intro .dots i.on{width:24px;background:var(--acc)}
+.intro .skip{background:none;color:#a89a8c;font-weight:600}
+.intro .vsx{display:flex;gap:14px;justify-content:center;align-items:center;margin:16px 0}
+.intro .vsx div{border-radius:20px;padding:16px 14px;font-family:'Fraunces';font-size:22px;font-weight:800;min-width:120px}
+.intro .vsx span{font-size:30px;color:var(--acc);font-family:'Fraunces';font-weight:800}
+.strip{display:flex;gap:8px;overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.strip .rail{display:flex;gap:14px;animation:rail 22s linear infinite}.strip img{height:90px;width:auto;flex:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+@keyframes rail{to{transform:translateX(-50%)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:translate(-50%,-80%) scale(.3);opacity:0}}
+.rules{text-align:left;background:#2c231d;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:#e9e1d6;width:100%}
+.rules b{color:#fff}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:500}
 .don{display:flex;gap:10px;align-items:flex-start;background:#2a211b;color:#f6f1e9;border-radius:16px;padding:12px;margin:8px 0}
 .don .av{font-size:34px}
@@ -207,148 +229,193 @@ function eventFor(game,L){
 
 /* ---------------------- DATOS: PARED Y SUELO ---------------------- */
 const WALLS={
- blanco:{n:'Blanco roto',p:90,st:['all'],css:'#f3efe7'},
- oliva:{n:'Verde oliva',p:140,st:['japandi','boho','mediterraneo','rustico'],t:1,css:'#8a8f5c'},
- terracota:{n:'Terracota',p:140,st:['boho','mediterraneo','rustico'],t:1,css:'#c9774f'},
- arena:{n:'Beige arena cálido',p:120,st:['japandi','nordico','mediterraneo','rustico'],t:1,css:'#e2d2b8'},
- azul:{n:'Azul noche',p:150,st:['glam','clasico','nordico'],css:'#25344d'},
- gris:{n:'Gris perla',p:110,st:['nordico','industrial'],css:'#c9cacb'},
- rosa:{n:'Rosa empolvado',p:130,st:['glam','boho'],css:'#e6c3bd'},
- negro:{n:'Negro carbón',p:160,st:['industrial','glam'],css:'#2b2b2d'},
- ladrillo:{n:'Ladrillo visto',p:380,st:['industrial','rustico'],css:'repeating-linear-gradient(0deg,#e8dccd 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,transparent 0 46px,#e8dccd 46px 48px),linear-gradient(#a8573a,#9a4c33)',bs:'auto,auto,auto'},
- botanico:{n:'Papel pintado botánico',p:320,st:['boho','glam','clasico'],css:'radial-gradient(ellipse 8px 18px at 20px 20px,#5f7f52 60%,transparent 62%),radial-gradient(ellipse 18px 8px at 60px 52px,#7c9a63 60%,transparent 62%),radial-gradient(circle at 44px 18px,#e0b04a 4px,transparent 5px),#f1ead8',bs:'80px 80px'},
- madera:{n:'Listones de madera',p:450,st:['japandi','nordico'],t:1,css:'repeating-linear-gradient(90deg,#b98d5f 0 14px,#8a6440 14px 17px)'}
+ blanco:{n:'Blanco roto',p:90,st:['all'],base:'#f1ede4'},
+ oliva:{n:'Verde oliva',p:140,st:['japandi','boho','mediterraneo','rustico'],t:1,base:'#8a8f5c'},
+ terracota:{n:'Terracota',p:140,st:['boho','mediterraneo','rustico'],t:1,base:'#c9774f'},
+ arena:{n:'Beige arena cálido',p:120,st:['japandi','nordico','mediterraneo','rustico'],t:1,base:'#e2d2b8'},
+ azul:{n:'Azul noche',p:150,st:['glam','clasico','nordico'],base:'#25344d'},
+ gris:{n:'Gris perla',p:110,st:['nordico','industrial'],base:'#c9cacb'},
+ rosa:{n:'Rosa empolvado',p:130,st:['glam','boho'],base:'#e6c3bd'},
+ negro:{n:'Negro carbón',p:160,st:['industrial','glam'],base:'#2b2b2d'},
+ ladrillo:{n:'Ladrillo visto',p:380,st:['industrial','rustico'],base:'#a8573a'},
+ botanico:{n:'Papel pintado botánico',p:320,st:['boho','glam','clasico'],base:'#efe7d3'},
+ madera:{n:'Listones de madera',p:450,st:['japandi','nordico'],t:1,base:'#b98d5f'}
 };
 const FLOORS={
- roble:{n:'Parquet roble claro',p:600,st:['nordico','japandi'],t:1,css:'repeating-linear-gradient(90deg,#d9b98a 0 46px,#c9a674 46px 48px),#d9b98a'},
- nogal:{n:'Tarima nogal oscuro',p:700,st:['clasico','glam','rustico'],css:'repeating-linear-gradient(90deg,#6b4428 0 50px,#55351f 50px 52px)'},
- micro:{n:'Microcemento',p:550,st:['industrial','japandi'],css:'radial-gradient(circle at 30% 40%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 80% 70%,rgba(0,0,0,.08),transparent 40%),#a9a6a0'},
- hidraulico:{n:'Baldosa hidráulica',p:480,st:['mediterraneo','boho','rustico'],css:'conic-gradient(from 45deg,#2f5d8a 25%,#f1e9da 0 50%,#c9774f 0 75%,#f1e9da 0)',bs:'34px 34px'},
- marmol:{n:'Mármol blanco',p:1100,st:['glam','clasico'],css:'linear-gradient(115deg,transparent 40%,rgba(150,150,150,.35) 41%,transparent 43%),linear-gradient(60deg,transparent 60%,rgba(170,170,170,.3) 61%,transparent 62%),repeating-linear-gradient(90deg,#f2f0ec 0 70px,#dedbd5 70px 71px)'},
- terrazo:{n:'Terrazo',p:650,st:['mediterraneo','glam'],css:'radial-gradient(circle at 20% 30%,#c9774f 3px,transparent 4px),radial-gradient(circle at 70% 60%,#6b7a4b 3px,transparent 4px),radial-gradient(circle at 45% 80%,#2a211b 2px,transparent 3px),#ece6dc',bs:'40px 40px'},
- barro:{n:'Barro cocido',p:380,st:['rustico','mediterraneo'],css:'repeating-linear-gradient(0deg,#e6d7c3 0 2px,transparent 2px 36px),repeating-linear-gradient(90deg,#e6d7c3 0 2px,transparent 2px 36px),#b8623e'},
- espiga:{n:'Parquet en espiga',p:850,st:['clasico','nordico','glam'],css:'repeating-linear-gradient(45deg,#c79a63 0 12px,#b98a55 12px 13px,#d4a870 13px 25px,#b98a55 25px 26px)'},
- deck:{n:'Tarima exterior de teca',p:520,st:['all'],lv:[5],css:'repeating-linear-gradient(90deg,#a87a4e 0 30px,#7b5534 30px 33px)'},
- cesped:{n:'Césped artificial',p:150,st:['kitsch'],lv:[5],css:'repeating-linear-gradient(90deg,#5fa04a 0 3px,#4f8f3e 3px 6px)'}
+ roble:{n:'Parquet roble claro',p:600,st:['nordico','japandi'],t:1,base:'#d8b88a'},
+ nogal:{n:'Tarima nogal oscuro',p:700,st:['clasico','glam','rustico'],base:'#5a3820'},
+ micro:{n:'Microcemento',p:550,st:['industrial','japandi'],base:'#aaa79f'},
+ hidraulico:{n:'Baldosa hidráulica',p:480,st:['mediterraneo','boho','rustico'],base:'#efe6d4'},
+ marmol:{n:'Mármol blanco',p:1100,st:['glam','clasico'],base:'#efede8'},
+ terrazo:{n:'Terrazo',p:650,st:['mediterraneo','glam'],base:'#ece6dc'},
+ barro:{n:'Barro cocido',p:380,st:['rustico','mediterraneo'],base:'#b8623e'},
+ espiga:{n:'Parquet en espiga',p:850,st:['clasico','nordico','glam'],base:'#c79a63'},
+ deck:{n:'Tarima exterior de teca',p:520,st:['all'],lv:[5],base:'#a87a4e'},
+ cesped:{n:'Césped artificial',p:150,st:['kitsch'],lv:[5],base:'#4f8f3e'}
 };
 const LVF=[0,1,.9,.8,.6,.7]; // factor precio pintura/suelo por nivel
 
 /* ---------------------- DATOS: CATÁLOGO ---------------------- */
-// [id, nombre, pestaña, precio, estrellas, estilos, flags, colocación(f suelo/w pared/c techo/r alfombra), tamaño %, niveles, tienda, render, tendencia]
+// Imágenes: renders de modelos 3D de muebles reales (Poly Haven, CC0) + piezas modeladas a medida.
+const ASSETS={"sofa_cream":{"w":1.57,"h":0.8,"ar":0.555},"sofa_green":{"w":1.57,"h":0.8,"ar":0.555},"sofa_rose":{"w":1.57,"h":0.8,"ar":0.555},"chester":{"w":1.81,"h":0.71,"ar":0.448},"sofa_baroque":{"w":2.73,"h":1.12,"ar":0.448},"sofa_painted":{"w":2.45,"h":1.28,"ar":0.55},"arm_classic":{"w":0.85,"h":1.07,"ar":1.317},"arm_green":{"w":0.67,"h":1.06,"ar":1.622},"arm_leather":{"w":0.82,"h":1.02,"ar":1.317},"arm_leather_terra":{"w":0.82,"h":1.02,"ar":1.317},"arm_chinese":{"w":0.85,"h":1.59,"ar":2.029},"rocking":{"w":0.99,"h":0.99,"ar":1.484},"ottoman":{"w":0.88,"h":0.62,"ar":0.76},"coffee_black":{"w":1.54,"h":0.52,"ar":0.424},"coffee_round":{"w":1.3,"h":0.49,"ar":0.545},"coffee_oak":{"w":1.2,"h":0.39,"ar":0.393},"coffee_geo":{"w":1.2,"h":0.37,"ar":0.448},"coffee_gallinera":{"w":0.83,"h":0.49,"ar":0.626},"bench_long":{"w":1.8,"h":0.55,"ar":0.348},"sideboard":{"w":1.33,"h":0.83,"ar":0.64},"tv_cabinet":{"w":2.44,"h":0.68,"ar":0.295},"tv_retro":{"w":0.6,"h":0.46,"ar":0.745},"shelf_white":{"w":1,"h":2.08,"ar":1.963},"shelf_steel":{"w":1.1,"h":2.14,"ar":1.858},"shelf_steel_big":{"w":2.35,"h":2.31,"ar":0.964},"bookshelf_worn":{"w":1.37,"h":2.06,"ar":1.489},"display_shelf":{"w":1.08,"h":1.56,"ar":1.386},"cab_vintage":{"w":2.02,"h":2.24,"ar":1.117},"cab_chinese":{"w":1.26,"h":2.87,"ar":2.165},"commode":{"w":1.2,"h":1.21,"ar":0.998},"drawer":{"w":0.86,"h":0.55,"ar":0.664},"bed_gothic":{"w":2.31,"h":1.53,"ar":1.032},"screen":{"w":1.29,"h":1.6,"ar":1.228},"clock_grand":{"w":0.63,"h":2.19,"ar":3.333},"dining_painted":{"w":2.41,"h":0.96,"ar":0.429},"dining_round":{"w":1.4,"h":1.01,"ar":0.852},"table_wood":{"w":1.13,"h":0.8,"ar":0.724},"chair_capitone":{"w":0.43,"h":0.97,"ar":2.295},"chair_white":{"w":0.43,"h":0.96,"ar":2.211},"chair_plastic":{"w":0.64,"h":0.88,"ar":1.458},"stool":{"w":0.43,"h":0.44,"ar":1.117},"outdoor_set":{"w":1.71,"h":0.86,"ar":0.681},"chand1":{"w":0.75,"h":0.8,"ar":1.173},"chand2":{"w":0.68,"h":0.85,"ar":1.277},"chand3":{"w":0.78,"h":1.04,"ar":1.308},"lantern_chand":{"w":0.58,"h":0.88,"ar":1.533},"ceil_globe":{"w":0.43,"h":0.95,"ar":2.346},"oil_lamp":{"w":0.22,"h":0.8,"ar":3.853},"desk_lamp":{"w":0.65,"h":0.89,"ar":1.469},"lantern_wood":{"w":0.22,"h":0.53,"ar":2.32},"plant_ficus":{"w":0.59,"h":1.35,"ar":2.36},"plant_big":{"w":0.7,"h":0.84,"ar":1.232},"plant_aloe":{"w":0.17,"h":0.27,"ar":1.585},"vase_blue":{"w":0.26,"h":0.44,"ar":1.826},"vase_w1":{"w":0.2,"h":0.4,"ar":2.069},"vase_w2":{"w":0.22,"h":0.31,"ar":1.516},"vase_w3":{"w":0.18,"h":0.34,"ar":1.972},"vase_brass":{"w":0.08,"h":0.2,"ar":2.515},"jug":{"w":0.28,"h":0.21,"ar":0.805},"bowl":{"w":0.13,"h":0.07,"ar":0.621},"pot_brass":{"w":0.37,"h":0.11,"ar":0.433},"elephant":{"w":0.11,"h":0.1,"ar":0.84},"cat_statue":{"w":0.26,"h":0.28,"ar":1.81},"horse":{"w":0.16,"h":0.22,"ar":1.429},"bust":{"w":0.27,"h":0.51,"ar":1.981},"ukulele":{"w":0.18,"h":0.53,"ar":2.979},"alarm":{"w":0.13,"h":0.17,"ar":1.338},"duck":{"w":0.33,"h":0.29,"ar":1.342},"candlestick":{"w":0.1,"h":0.22,"ar":2.456},"barrel":{"w":0.74,"h":0.87,"ar":1.308},"pillows":{"w":1.02,"h":0.45,"ar":0.562},"frame_land":{"w":0.6,"h":0.46,"ar":0.771},"frame_city":{"w":0.66,"h":0.77,"ar":1.17},"frame_oval":{"w":0.39,"h":0.5,"ar":1.304},"mirror_ornate":{"w":0.49,"h":0.74,"ar":1.533},"msofa_grey":{"w":2.1,"h":0.95,"ar":0.474},"msofa_sand":{"w":2.1,"h":0.95,"ar":0.474},"msofa_terra":{"w":2.1,"h":0.95,"ar":0.474},"msofa_green":{"w":2.1,"h":0.95,"ar":0.474},"msofa_pink":{"w":2.1,"h":0.95,"ar":0.474},"msofa_out":{"w":2.1,"h":0.95,"ar":0.474},"marm_mustard":{"w":0.95,"h":0.95,"ar":1.019},"marm_boucle":{"w":0.95,"h":0.95,"ar":1.019},"bed_oak":{"w":2.61,"h":1.05,"ar":0.743},"bed_velvet":{"w":2.61,"h":1.05,"ar":0.743},"bed_iron":{"w":2.61,"h":1.05,"ar":0.743},"bed_rattan":{"w":2.61,"h":1.05,"ar":0.743},"bed_tatami":{"w":2.61,"h":1.05,"ar":0.743},"night_oak":{"w":0.5,"h":0.59,"ar":1.17},"night_black":{"w":0.5,"h":0.59,"ar":1.17},"night_white":{"w":0.5,"h":0.59,"ar":1.17},"ward_white":{"w":1.2,"h":2.17,"ar":1.728},"ward_oak":{"w":1.2,"h":2.17,"ar":1.728},"kit_white":{"w":3.04,"h":2.22,"ar":0.733},"kit_sage":{"w":3.04,"h":2.22,"ar":0.733},"kit_black":{"w":3.04,"h":2.22,"ar":0.733},"kit_rustic":{"w":3.04,"h":1.52,"ar":0.51},"kit_navy":{"w":3.04,"h":2.22,"ar":0.733},"tub_white":{"w":1.84,"h":1.1,"ar":0.629},"tub_black":{"w":1.84,"h":1.1,"ar":0.629},"vanity_wood":{"w":1.04,"h":0.81,"ar":0.788},"vanity_marble":{"w":1.04,"h":1.17,"ar":1.099},"vanity_micro":{"w":1.04,"h":0.81,"ar":0.788},"toilet":{"w":0.65,"h":0.82,"ar":1.609},"shower":{"w":1.15,"h":2.17,"ar":2.029},"rug_berber":{"w":2.4,"h":0.01,"ar":0.329},"rug_persian":{"w":2.4,"h":0.01,"ar":0.329},"rug_jute":{"w":2.4,"h":0.01,"ar":0.329},"rug_geo":{"w":2.4,"h":0.01,"ar":0.329},"curtain_linen":{"w":2.25,"h":2.52,"ar":1.114},"curtain_velvet":{"w":2.25,"h":2.52,"ar":1.114},"curtain_terra":{"w":2.25,"h":2.52,"ar":1.114},"lamp_arc":{"w":1.5,"h":2.02,"ar":1.364},"lamp_paper":{"w":0.57,"h":1.57,"ar":2.727},"lamp_tripod":{"w":0.52,"h":1.66,"ar":3.206},"pend_rattan":{"w":0.6,"h":1.17,"ar":2.09},"pend_glass":{"w":0.4,"h":1.27,"ar":3.206},"pend_black":{"w":0.44,"h":1.17,"ar":2.857},"tlamp_terra":{"w":0.38,"h":0.62,"ar":1.647},"tlamp_white":{"w":0.38,"h":0.62,"ar":1.647},"candles":{"w":0.25,"h":0.29,"ar":1.197},"string":{"w":3.01,"h":0.46,"ar":0.155},"lounger":{"w":1.97,"h":0.8,"ar":0.54},"parasol":{"w":2.6,"h":2.42,"ar":0.933},"tv_flat":{"w":1.24,"h":0.78,"ar":0.626},"art_terra":{"w":0.84,"h":1.04,"ar":1.239},"art_klein":{"w":0.84,"h":1.04,"ar":1.239},"art_lines":{"w":0.84,"h":1.04,"ar":1.239},"art_poster":{"w":0.84,"h":1.04,"ar":1.239},"mirror_brass":{"w":0.85,"h":0.85,"ar":1},"mirror_sun":{"w":1.44,"h":1.44,"ar":1},"towels_white":{"w":0.52,"h":1,"ar":1.818},"towels_terra":{"w":0.52,"h":1,"ar":1.818},"table_oak":{"w":1.8,"h":0.77,"ar":0.471},"table_marble":{"w":1.2,"h":0.77,"ar":0.748},"chair_nord":{"w":0.48,"h":0.85,"ar":1.883},"chair_enea":{"w":0.44,"h":0.86,"ar":1.935},"chair_velvet":{"w":0.46,"h":1,"ar":2.176},"chair_metal":{"w":0.42,"h":0.93,"ar":2.211},"pouf":{"w":0.55,"h":0.38,"ar":0.736},"bistro":{"w":0.64,"h":0.74,"ar":1.25},"shelf_oak":{"w":0.93,"h":1.9,"ar":1.944},"photo":{"w":0.1,"h":0.25,"ar":2.727}};
+// [id, nombre, pestaña, precio, estrellas, estilos, flags, colocación(f suelo · s sobremesa · w pared · c techo · r alfombra), niveles, tienda, imagen, tendencia]
 const RAW=[
-// salón
-['sofa_nord','Sofá Copenhague 3 plazas','mueble',649,4.4,'nordico japandi','seat sofa big','f',46,'1','Nórdika Home','sofa:#a7b0b8'],
-['sofa_chester','Sofá Chester de cuero envejecido','mueble',1190,4.7,'industrial clasico','seat sofa big','f',48,'1','Vintage Lavapiés','sofa:#7a4a2a'],
-['sofa_velvet','Sofá curvo terciopelo verde botella','mueble',990,4.5,'glam','seat sofa big','f',46,'1','Luxe & Co.','sofa:#1f5c4a'],
-['sofa_lino','Sofá modular de lino arena','mueble',820,4.3,'japandi mediterraneo','seat sofa big','f',48,'15','Casa Albar','sofa:#d9c8a9',1],
-['sofa_terra','Sofá bouclé terracota','mueble',760,4.2,'boho mediterraneo','seat sofa big','f',45,'1','Casa Albar','sofa:#c56a43',1],
-['sofa_palet','Sofá de palets con cojines','mueble',120,3.1,'boho rustico','seat sofa big','f',44,'15','Bricomanía','sofa:#c9a36b'],
-['arm_rattan','Butaca de ratán','mueble',189,4.2,'boho mediterraneo','seat big','f',22,'125','Fibras del Sur','armchair:#c89b5d',1],
-['arm_velvet','Butaca terciopelo mostaza','mueble',299,4.4,'glam clasico','seat big','f',22,'12','Luxe & Co.','armchair:#d4a017'],
-['arm_leather','Butaca de cuero cognac','mueble',450,4.6,'industrial clasico','seat big','f',22,'12','Vintage Lavapiés','armchair:#9c5a2c'],
-['coffee_oak','Mesa de centro de roble','mueble',179,4.3,'nordico japandi','table big','f',26,'1','Nórdika Home','coffee:#caa472',1],
-['coffee_marble','Mesa de centro de mármol','mueble',420,4.5,'glam clasico','table big','f',26,'1','Luxe & Co.','coffee:#e9e4dc'],
-['coffee_iron','Mesa de centro hierro y madera','mueble',139,4.0,'industrial rustico','table big','f',26,'1','Bricomanía','coffee:#6b4a2e'],
-['tv','Mueble TV + tele de 55"','mueble',690,4.1,'all','big','f',38,'12','MegaTech','tv:#d8c3a0'],
-['shelf_oak','Estantería de roble','mueble',159,4.2,'nordico japandi rustico','storage big','f',17,'123','Nórdika Home','shelf:#c9a06a'],
-['shelf_metal','Estantería industrial de metal','mueble',129,4.0,'industrial','storage big','f',17,'123','Bricomanía','shelf:#3a3a3a'],
-['pouf','Puf marroquí de cuero','mueble',69,4.3,'boho mediterraneo','seat','f',13,'125','Zoco Market','pouf:#b9783f'],
-// textiles
-['rug_berber','Alfombra bereber','textil',230,4.6,'boho nordico mediterraneo','rug textile','r',60,'125','Zoco Market','rug:#efe6d6,#2f2f2f,d'],
-['rug_persian','Alfombra persa vintage','textil',540,4.7,'clasico glam rustico','rug textile','r',60,'12','Vintage Lavapiés','rug:#8b2c2c,#d9b36c,s'],
-['rug_jute','Alfombra de yute','textil',89,4.1,'japandi mediterraneo boho rustico','rug textile','r',58,'12345','Fibras del Sur','rug:#c7a873,#a98552,s',1],
-['rug_geo','Alfombra geométrica','textil',140,3.9,'industrial glam','rug textile','r',58,'12','Bricomanía','rug:#2d3e50,#e0b04a,d'],
-['curtain_linen','Cortinas de lino','textil',79,4.3,'nordico japandi mediterraneo','textile','w',30,'123','Casa Albar','curtain:#efe8dc',1],
-['curtain_velvet','Cortinas de terciopelo','textil',189,4.4,'glam clasico','textile','w',30,'12','Luxe & Co.','curtain:#5b2340'],
-['cushions','Cojines tierra (x3)','textil',39,4.3,'all boho','textile','f',18,'125','Casa Albar','cushions:#c56a43,#6f7a5e,#e0b04a',1],
-['cushions_out','Cojines de exterior','textil',45,4.2,'all','textile','f',18,'5','Fibras del Sur','cushions:#2f6f8f,#f1e9da,#e0b04a'],
-// dormitorio
-['bed_nord','Cama de roble + lino blanco','mueble',520,4.4,'nordico japandi','bed big','f',62,'2','Nórdika Home','bed:#c9a06a,#f4f1ea,#b9c4b0',1],
-['bed_velvet','Cama con cabecero capitoné','mueble',890,4.5,'glam clasico','bed big','f',62,'2','Luxe & Co.','bed:#6d2f4f,#fbf7f2,#d9b8c4'],
-['bed_iron','Cama de forja','mueble',360,4.0,'rustico industrial','bed big','f',62,'2','Herrería Ruiz','bed:#2d2d2d,#f2efe8,#9c8f7a'],
-['bed_rattan','Cama con cabecero de ratán','mueble',470,4.3,'boho mediterraneo','bed big','f',62,'2','Fibras del Sur','bed:#c89b5d,#fbf7f0,#d97a52',1],
-['bed_tatami','Cama baja tipo tatami','mueble',640,4.6,'japandi','bed big','f',62,'2','Wabi Store','bed:#8a6a4a,#f3efe6,#6f7a5e',1],
-['night_oak','Mesita de noche de roble','mueble',79,4.2,'nordico japandi rustico','night storage','f',14,'2','Nórdika Home','night:#c9a06a'],
-['night_gold','Mesita lacada con tirador dorado','mueble',199,4.4,'glam clasico','night storage','f',14,'2','Luxe & Co.','night:#1d1d1d'],
-['ward_white','Armario blanco 2 puertas','mueble',299,3.9,'nordico all','storage big','f',26,'2','Mueblix','wardrobe:#f1f0ec'],
-['ward_oak','Armario de roble macizo','mueble',780,4.6,'rustico clasico japandi','storage big','f',26,'2','Ebanistería Olmo','wardrobe:#a0764a'],
-['teddy','Peluche gigante','deco',45,3.2,'kitsch','textile','f',16,'2','Todo a 1€ Deluxe','e:🧸'],
-// cocina
-['kit_white','Cocina lineal blanca + encimera madera','mueble',990,4.1,'nordico japandi','counter big','f',70,'3','Mueblix','counter:#f2f0ea,#c9a06a'],
-['kit_sage','Cocina verde salvia + mármol','mueble',1490,4.6,'mediterraneo clasico boho glam','counter big','f',70,'3','Casa Albar','counter:#9aa88a,#efe9e1',1],
-['kit_black','Cocina negra mate + roble','mueble',1290,4.5,'industrial japandi glam','counter big','f',70,'3','Wabi Store','counter:#2a2a2a,#c9a06a'],
-['kit_rustic','Cocina de obra con azulejos','mueble',790,4.0,'rustico mediterraneo','counter big','f',70,'3','Albañilería Pepe','counter:#e8dfcf,#b8623e'],
-['table_oak','Mesa de comedor de roble','mueble',390,4.4,'nordico japandi','table big','f',40,'3','Nórdika Home','dining:#c9a06a',1],
-['table_marble','Mesa redonda de mármol','mueble',690,4.5,'glam clasico','table big','f',36,'3','Luxe & Co.','dining:#ece7df'],
-['table_rustic','Mesa de madera recuperada','mueble',450,4.3,'rustico industrial','table big','f',42,'3','Vintage Lavapiés','dining:#7b5534'],
-['chair_nord','Silla de madera nórdica','mueble',89,4.3,'nordico japandi','chair seat','f',11,'35','Nórdika Home','chair:#c9a06a'],
-['chair_metal','Silla metálica industrial','mueble',45,3.8,'industrial','chair seat','f',11,'35','Bricomanía','chair:#3d4a52'],
-['chair_velvet','Silla de terciopelo rosa','mueble',119,4.2,'glam','chair seat','f',11,'3','Luxe & Co.','chair:#d99aa5'],
-['chair_enea','Silla de enea','mueble',59,4.4,'rustico mediterraneo boho','chair seat','f',11,'35','Artesanía La Abuela','chair:#b48a4f',1],
-['teapot','Tetera y tazas','deco',49,4.4,'all','decor','f',8,'3','Casa Albar','e:🫖'],
-['wine','Vino y copas','deco',35,4.6,'all','decor','f',8,'35','Bodegas Amigos','e:🍷'],
-['lemons','Frutero con limones','deco',20,4.5,'mediterraneo rustico all','decor','f',8,'3','Mercado Central','e:🍋'],
-// baño
-['tub','Bañera exenta','mueble',990,4.6,'glam clasico japandi','bath big','f',52,'4','Luxe & Co.','tub:#f7f7f5'],
-['shower','Ducha de lluvia con mampara','mueble',420,4.2,'all industrial nordico','bath big','f',26,'4','Mueblix','shower:#b8c4c9'],
-['van_wood','Mueble de lavabo de madera','mueble',380,4.4,'japandi nordico rustico','vanity big','f',34,'4','Wabi Store','vanity:#b98a5a',1],
-['van_marble','Lavabo de mármol con patas doradas','mueble',790,4.6,'glam clasico','vanity big','f',34,'4','Luxe & Co.','vanity:#efe9e1'],
-['van_micro','Lavabo de microcemento','mueble',520,4.3,'industrial japandi mediterraneo','vanity big','f',34,'4','Casa Albar','vanity:#b9b5ad'],
-['toilet','Inodoro suspendido','mueble',290,4.1,'all','big','f',16,'4','Mueblix','e:🚽'],
-['towels','Toallero con toallas','textil',59,4.2,'all','towel textile','f',12,'4','Casa Albar','towels:#c9b8a6'],
-['towels_t','Toallas de lino terracota','textil',49,4.5,'boho mediterraneo rustico','towel textile','f',12,'4','Fibras del Sur','towels:#c56a43',1],
-['soap','Set de jabones artesanos','deco',25,4.7,'all','decor','f',7,'4','Artesanía La Abuela','e:🧴'],
-['basket','Cesta de mimbre','deco',29,4.4,'boho rustico japandi','decor','f',10,'24','Fibras del Sur','e:🧺',1],
-// terraza
-['lounger','Tumbona de teca','mueble',290,4.4,'mediterraneo japandi nordico','seat big','f',44,'5','Fibras del Sur','lounger:#b98a5a',1],
-['sofa_rope','Sofá de exterior de cuerda','mueble',690,4.5,'mediterraneo boho','seat sofa big','f',46,'5','Casa Albar','sofa:#ece6d8'],
-['bistro','Mesita bistró de forja','mueble',99,4.0,'rustico mediterraneo clasico','table','f',18,'5','Herrería Ruiz','dining:#3f5a46'],
-['parasol','Sombrilla','mueble',120,4.1,'all','big','f',34,'5','Fibras del Sur','e:⛱️'],
-['firepit','Brasero exterior','luz',230,4.3,'rustico industrial','light','f',16,'5','Herrería Ruiz','e:🔥'],
-['flamingo','Flamenco hinchable','deco',15,3.5,'kitsch','decor','f',16,'5','Todo a 1€ Deluxe','e:🦩'],
-// luz
-['lamp_arc','Lámpara de pie arco dorada','luz',189,4.4,'glam nordico industrial','light','f',18,'125','Luxe & Co.','floorlamp:#c9a24a'],
-['lamp_paper','Lámpara de pie papel de arroz','luz',89,4.5,'japandi nordico','light','f',14,'1235','Wabi Store','floorlamp:#f3ead8',1],
-['lamp_tripod','Lámpara trípode de madera','luz',99,4.2,'nordico rustico','light','f',15,'125','Nórdika Home','floorlamp:#e8dcc6'],
-['pend_rattan','Lámpara de techo de ratán','luz',79,4.4,'boho mediterraneo','light pendant','c',18,'1234','Fibras del Sur','pendant:#c89b5d',1],
-['pend_glass','Colgante de cristal ahumado','luz',149,4.3,'glam industrial','light pendant','c',15,'1234','Luxe & Co.','pendant:#6b6f73'],
-['pend_bulb','Bombilla Edison vintage','luz',25,3.9,'industrial rustico','light pendant','c',9,'12345','Bricomanía','bulb:#2b2b2b'],
-['chandelier','Lámpara de araña de cristal','luz',590,4.6,'glam clasico','light pendant','c',22,'1234','Palacio Deco','chand:#d4af37'],
-['tlamp_cer','Lámpara de mesa cerámica','luz',59,4.3,'mediterraneo boho japandi','light','f',9,'1234','Casa Albar','tablelamp:#c56a43',1],
-['tlamp_brass','Lámpara de mesa de latón','luz',129,4.4,'glam clasico','light','f',9,'1234','Luxe & Co.','tablelamp:#c9a24a'],
-['candles','Velas (pack de 6)','luz',18,4.7,'all','light candle','f',8,'12345','Artesanía La Abuela','e:🕯️'],
-['string','Guirnalda de luces','luz',29,4.5,'boho all','light','w',40,'1245','Fibras del Sur','string:#ffd76a'],
-['neon','Neón LED "home sweet home"','luz',89,3.7,'glam boho kitsch','light','w',34,'12','Todo a 1€ Deluxe','neon:#ff5fa2'],
-// deco
-['art_terra','Cuadro abstracto terracota','deco',120,4.3,'boho mediterraneo japandi','art','w',18,'1234','Galería Pinceladas','art:#f3e9dc,#c56a43,#6f7a5e,#c9a06a',1],
-['art_klein','Lámina azul Klein','deco',45,4.1,'nordico glam industrial','art','w',16,'1234','Galería Pinceladas','art:#ffffff,#1f3fbf,#e9e4dc,#111111'],
-['art_oil','Bodegón al óleo con marco dorado','deco',380,4.6,'clasico glam rustico','art','w',20,'123','Rastro de los Domingos','art:#3b2f22,#b8862e,#7a2e1e,#d4af37'],
-['art_poster','Póster de concierto enmarcado','deco',25,3.8,'industrial boho','art','w',14,'12','Vintage Lavapiés','art:#f2c94c,#2a211b,#d14d72,#111111'],
-['mirror_round','Espejo redondo de latón','deco',149,4.5,'glam mediterraneo nordico','mirror','w',16,'124','Luxe & Co.','mirror:#c9a24a'],
-['mirror_sun','Espejo sol de ratán','deco',69,4.4,'boho mediterraneo','mirror','w',18,'124','Fibras del Sur','mirror:#c89b5d,s',1],
-['books','Libros de diseño','deco',60,4.5,'all','decor','f',9,'12','Librería Gutenberg','e:📚'],
-['vase','Jarrón de barro','deco',35,4.4,'rustico mediterraneo boho japandi','decor','f',9,'12345','Artesanía La Abuela','e:🏺',1],
-['clock','Reloj de pared antiguo','deco',95,4.2,'clasico rustico','decor','w',11,'123','Rastro de los Domingos','e:🕰️'],
-['disco','Bola de discoteca','deco',39,4.8,'glam kitsch','decor','c',10,'125','Todo a 1€ Deluxe','e:🪩'],
-['moai','Estatua moai de jardín','deco',79,2.9,'kitsch','decor','f',14,'15','Todo a 1€ Deluxe','e:🗿'],
-['guitar','Guitarra decorativa','deco',150,4.1,'boho industrial','decor','f',12,'12','Vintage Lavapiés','e:🎸'],
-['radio','Radio vintage','deco',85,4.5,'industrial clasico boho','decor','f',10,'123','Vintage Lavapiés','e:📻'],
-['cat','Gato del vecino (gratis, no se va)','deco',0,5.0,'all','decor','f',11,'12345','El vecino','e:🐈'],
-// plantas
-['monstera','Monstera deliciosa','planta',45,4.6,'all','plant','f',16,'12345','Vivero La Huerta','e:🪴',1],
-['cactus','Cactus en maceta','planta',12,4.3,'all','plant','f',9,'12345','Vivero La Huerta','e:🌵'],
-['olive','Olivo en maceta','planta',89,4.5,'mediterraneo rustico all','plant','f',22,'1235','Vivero La Huerta','e:🌳',1],
-['bamboo','Bambú de la suerte','planta',35,4.2,'japandi all','plant','f',12,'12345','Wabi Store','e:🎋'],
-['flowers','Ramo de flores frescas','planta',25,4.4,'all','plant','f',9,'1234','Floristería Rosa','e:💐'],
-['tulips','Tulipanes','planta',18,4.3,'all','plant','f',8,'12345','Floristería Rosa','e:🌷'],
-['sunflower','Girasoles','planta',15,4.2,'rustico boho all','plant','f',9,'1235','Floristería Rosa','e:🌻'],
-['herbs','Hierbas aromáticas','planta',9,4.5,'mediterraneo all','plant','f',8,'35','Mercado Central','e:🌿'],
-['palm','Palmera de interior','planta',129,4.0,'boho mediterraneo glam','plant','f',24,'125','Vivero La Huerta','e:🌴'],
-// objeto forzado
-['suegra','Flamenca de porcelana (regalo de tu suegra)','deco',0,1.5,'kitsch','decor locked','f',10,'','Tu suegra','e:💃']
+// ---- salón: sofás y butacas
+['msofa_grey','Sofá Copenhague gris','mueble',649,4.4,'nordico japandi industrial','seat sofa big','f','1','Nórdika Home','msofa_grey'],
+['msofa_sand','Sofá de lino arena','mueble',820,4.5,'japandi mediterraneo nordico','seat sofa big','f','1','Casa Albar','msofa_sand',1],
+['msofa_terra','Sofá bouclé terracota','mueble',760,4.3,'boho mediterraneo','seat sofa big','f','1','Casa Albar','msofa_terra',1],
+['msofa_green','Sofá de terciopelo verde botella','mueble',990,4.6,'glam','seat sofa big','f','1','Luxe & Co.','msofa_green'],
+['msofa_pink','Sofá de terciopelo rosa','mueble',890,4.2,'glam boho','seat sofa big','f','1','Luxe & Co.','msofa_pink'],
+['chester','Sofá Chesterfield de cuero negro','mueble',1290,4.7,'industrial clasico','seat sofa big','f','1','Vintage Lavapiés','chester'],
+['sofa_cream','Sofá Luis XV tapizado crema','mueble',890,4.4,'clasico glam','seat sofa big','f','1','Palacio Deco','sofa_cream'],
+['sofa_green','Sofá Luis XV verde salvia','mueble',940,4.5,'clasico glam boho','seat sofa big','f','1','Palacio Deco','sofa_green',1],
+['sofa_rose','Sofá Luis XV rosa empolvado','mueble',940,4.3,'glam clasico','seat sofa big','f','1','Palacio Deco','sofa_rose'],
+['sofa_baroque','Sofá barroco de la abuela','mueble',180,3.2,'kitsch clasico','seat sofa big','f','1','Rastro de los Domingos','sofa_baroque'],
+['sofa_painted','Banco-sofá de madera pintada','mueble',520,4.2,'rustico nordico mediterraneo','seat sofa big','f','15','Artesanía La Abuela','sofa_painted'],
+['msofa_out','Sofá de exterior desenfundable','mueble',690,4.4,'mediterraneo boho nordico','seat sofa big','f','5','Fibras del Sur','msofa_out'],
+['marm_boucle','Butaca bouclé blanca','mueble',349,4.6,'japandi nordico mediterraneo','seat big','f','12','Casa Albar','marm_boucle',1],
+['marm_mustard','Butaca de terciopelo mostaza','mueble',299,4.4,'glam boho','seat big','f','12','Luxe & Co.','marm_mustard'],
+['arm_leather','Butaca de roble y cuero negro','mueble',450,4.6,'industrial nordico japandi','seat big','f','125','Wabi Store','arm_leather'],
+['arm_leather_terra','Butaca de roble y cuero coñac','mueble',470,4.5,'boho mediterraneo industrial','seat big','f','125','Wabi Store','arm_leather_terra',1],
+['arm_classic','Butaca bergère blanca','mueble',390,4.4,'clasico glam','seat big','f','12','Palacio Deco','arm_classic'],
+['arm_green','Butaca Luis XV verde','mueble',420,4.5,'clasico glam','seat big','f','12','Palacio Deco','arm_green'],
+['arm_chinese','Sillón oriental de olmo','mueble',520,4.3,'japandi clasico','seat big','f','12','Wabi Store','arm_chinese'],
+['rocking','Mecedora de madera','mueble',230,4.4,'rustico nordico','seat big','f','125','Artesanía La Abuela','rocking'],
+['ottoman','Puf capitoné de cuero','mueble',260,4.4,'industrial clasico','seat','f','12','Vintage Lavapiés','ottoman'],
+['pouf','Puf marroquí de piel','mueble',69,4.3,'boho mediterraneo','seat','f','125','Zoco Market','pouf'],
+// ---- mesas de centro y almacenaje
+['coffee_oak','Mesa de centro roble y mármol','mueble',420,4.6,'japandi nordico','table big','f','1','Wabi Store','coffee_oak',1],
+['coffee_round','Mesa de centro redonda blanca','mueble',189,4.1,'nordico glam','table big','f','15','Nórdika Home','coffee_round'],
+['coffee_black','Mesa de centro lacada negra','mueble',340,4.2,'clasico glam japandi','table big','f','1','Palacio Deco','coffee_black'],
+['coffee_geo','Mesa de centro geométrica','mueble',260,3.9,'industrial glam','table big','f','1','Bricomanía','coffee_geo'],
+['coffee_gallinera','Mesa baja tallada antigua','mueble',230,4.3,'rustico clasico','table big','f','1','Rastro de los Domingos','coffee_gallinera'],
+['bench_long','Banco largo de madera maciza','mueble',199,4.3,'rustico japandi industrial','table seat big','f','125','Ebanistería Olmo','bench_long'],
+['tv_cabinet','Mueble TV de listones','mueble',490,4.5,'japandi nordico','storage big','f','12','Wabi Store','tv_cabinet',1],
+['tv_flat','Tele de 55"','mueble',549,4.2,'all','big','s','12','MegaTech','tv_flat'],
+['tv_retro','Tele retro de los 80','mueble',45,3.6,'kitsch industrial','big','s','12','Rastro de los Domingos','tv_retro'],
+['sideboard','Aparador industrial','mueble',560,4.3,'industrial rustico','storage big','f','13','Vintage Lavapiés','sideboard'],
+['shelf_oak','Librería de roble con libros','mueble',230,4.4,'nordico japandi','storage big','f','12','Nórdika Home','shelf_oak',1],
+['shelf_steel','Estantería de acero y madera','mueble',159,4.2,'industrial','storage big','f','123','Bricomanía','shelf_steel'],
+['shelf_steel_big','Estantería industrial XL','mueble',349,4.3,'industrial','storage big','f','13','Bricomanía','shelf_steel_big'],
+['shelf_white','Estantería blanca decapada','mueble',210,4.1,'nordico rustico mediterraneo','storage big','f','124','Casa Albar','shelf_white'],
+['bookshelf_worn','Librería de madera envejecida','mueble',280,4.0,'rustico boho','storage big','f','12','Rastro de los Domingos','bookshelf_worn'],
+['display_shelf','Estantería cubo de pino','mueble',89,3.9,'nordico japandi','storage','f','124','Mueblix','display_shelf'],
+['cab_vintage','Alacena antigua de nogal','mueble',890,4.6,'clasico rustico','storage big','f','13','Ebanistería Olmo','cab_vintage'],
+['cab_chinese','Vitrina oriental','mueble',640,4.2,'japandi clasico','storage big','f','123','Wabi Store','cab_chinese'],
+['screen','Biombo lacado con pavos reales','mueble',380,4.1,'glam clasico kitsch','big','f','12','Palacio Deco','screen'],
+['clock_grand','Reloj de pie del abuelo','mueble',690,4.5,'clasico rustico','big','f','12','Rastro de los Domingos','clock_grand'],
+// ---- dormitorio
+['bed_oak','Cama de roble + lino salvia','mueble',620,4.5,'nordico japandi','bed big','f','2','Nórdika Home','bed_oak',1],
+['bed_velvet','Cama con cabecero de terciopelo ciruela','mueble',890,4.5,'glam','bed big','f','2','Luxe & Co.','bed_velvet'],
+['bed_iron','Cama negra minimal','mueble',420,4.1,'industrial','bed big','f','2','Bricomanía','bed_iron'],
+['bed_rattan','Cama de roble + funda terracota','mueble',560,4.3,'boho mediterraneo','bed big','f','2','Fibras del Sur','bed_rattan',1],
+['bed_tatami','Cama baja tatami','mueble',640,4.6,'japandi','bed big','f','2','Wabi Store','bed_tatami',1],
+['bed_gothic','Cama gótica con dosel','mueble',1490,4.0,'clasico kitsch rustico','bed big','f','2','Palacio Deco','bed_gothic'],
+['night_oak','Mesita de noche de roble','mueble',89,4.3,'nordico japandi','night storage','f','2','Nórdika Home','night_oak'],
+['night_black','Mesita lacada negra','mueble',199,4.4,'glam industrial','night storage','f','2','Luxe & Co.','night_black'],
+['night_white','Mesita blanca','mueble',69,4.0,'nordico mediterraneo all','night storage','f','2','Mueblix','night_white'],
+['commode','Cómoda gótica tallada','mueble',590,4.3,'clasico rustico','storage big','f','2','Palacio Deco','commode'],
+['drawer','Cómoda vintage de campaña','mueble',420,4.5,'boho industrial rustico','storage big','f','23','Vintage Lavapiés','drawer'],
+['ward_white','Armario blanco 2 puertas','mueble',299,3.9,'nordico all','storage big','f','2','Mueblix','ward_white'],
+['ward_oak','Armario de roble macizo','mueble',780,4.6,'rustico japandi clasico','storage big','f','2','Ebanistería Olmo','ward_oak'],
+// ---- cocina-comedor
+['kit_white','Cocina blanca + encimera de roble','mueble',1390,4.2,'nordico japandi','counter big','f','3','Mueblix','kit_white'],
+['kit_sage','Cocina verde salvia + mármol','mueble',1890,4.7,'mediterraneo clasico boho','counter big','f','3','Casa Albar','kit_sage',1],
+['kit_black','Cocina negra mate + roble','mueble',1690,4.5,'industrial japandi glam','counter big','f','3','Wabi Store','kit_black'],
+['kit_rustic','Cocina de obra con azulejo','mueble',1090,4.1,'rustico mediterraneo boho','counter big','f','3','Albañilería Pepe','kit_rustic'],
+['kit_navy','Cocina azul marino + mármol','mueble',1790,4.6,'glam clasico nordico','counter big','f','3','Luxe & Co.','kit_navy'],
+['table_oak','Mesa de comedor de roble','mueble',390,4.4,'nordico japandi','table big','f','3','Nórdika Home','table_oak',1],
+['table_marble','Mesa redonda de mármol y latón','mueble',690,4.5,'glam','table big','f','3','Luxe & Co.','table_marble'],
+['dining_painted','Mesa provenzal azul','mueble',450,4.2,'rustico mediterraneo nordico','table big','f','35','Artesanía La Abuela','dining_painted'],
+['dining_round','Mesa redonda de caoba','mueble',520,4.4,'clasico','table big','f','3','Palacio Deco','dining_round'],
+['table_wood','Mesa de madera recuperada','mueble',340,4.3,'rustico industrial boho','table big','f','35','Vintage Lavapiés','table_wood'],
+['chair_nord','Silla nórdica de roble','mueble',89,4.3,'nordico japandi','chair seat','f','35','Nórdika Home','chair_nord'],
+['chair_enea','Silla de enea','mueble',59,4.4,'rustico mediterraneo boho','chair seat','f','35','Artesanía La Abuela','chair_enea',1],
+['chair_velvet','Silla de terciopelo rosa','mueble',119,4.2,'glam','chair seat','f','3','Luxe & Co.','chair_velvet'],
+['chair_metal','Silla de metal industrial','mueble',45,3.8,'industrial','chair seat','f','35','Bricomanía','chair_metal'],
+['chair_capitone','Silla capitoné de piel','mueble',149,4.4,'clasico glam','chair seat','f','3','Palacio Deco','chair_capitone'],
+['chair_white','Silla de madera blanca','mueble',69,4.2,'nordico mediterraneo rustico','chair seat','f','35','Casa Albar','chair_white'],
+['chair_plastic','Silla de plástico de bar','mueble',9,3.0,'kitsch','chair seat','f','35','Todo a 1€ Deluxe','chair_plastic'],
+['stool','Taburete de madera','mueble',49,4.1,'rustico industrial','seat','f','34','Ebanistería Olmo','stool'],
+// ---- baño
+['tub_white','Bañera exenta blanca','mueble',990,4.6,'clasico glam japandi nordico','bath big','f','4','Luxe & Co.','tub_white'],
+['tub_black','Bañera exenta negra mate','mueble',1290,4.5,'industrial glam','bath big','f','4','Luxe & Co.','tub_black'],
+['shower','Ducha con mampara','mueble',520,4.3,'all industrial nordico','bath big','f','4','Mueblix','shower'],
+['vanity_wood','Mueble de lavabo de roble','mueble',380,4.4,'japandi nordico rustico','vanity big','f','4','Wabi Store','vanity_wood',1],
+['vanity_marble','Lavabo de mármol con patas doradas','mueble',790,4.6,'glam clasico','vanity big','f','4','Luxe & Co.','vanity_marble'],
+['vanity_micro','Lavabo de microcemento','mueble',520,4.3,'industrial japandi mediterraneo','vanity big','f','4','Casa Albar','vanity_micro'],
+['toilet','Inodoro','mueble',190,4.1,'all','big','f','4','Mueblix','toilet'],
+['towels_white','Toallero con toallas blancas','textil',59,4.2,'all','towel textile','f','4','Casa Albar','towels_white'],
+['towels_terra','Toallas de lino terracota','textil',69,4.5,'boho mediterraneo rustico','towel textile','f','4','Fibras del Sur','towels_terra',1],
+['duck','Patito de goma gigante','deco',12,4.9,'kitsch','decor','f','4','Todo a 1€ Deluxe','duck'],
+// ---- terraza
+['lounger','Tumbona de teca','mueble',290,4.4,'mediterraneo japandi nordico','seat big','f','5','Fibras del Sur','lounger',1],
+['outdoor_set','Set bistró plegable','mueble',159,4.2,'mediterraneo rustico nordico','table seat big','f','5','Fibras del Sur','outdoor_set'],
+['bistro','Mesita de forja verde','mueble',99,4.0,'rustico clasico','table','f','5','Herrería Ruiz','bistro'],
+['parasol','Sombrilla de lona','mueble',120,4.1,'all','big','f','5','Fibras del Sur','parasol'],
+['barrel','Barrica de vino (mesa de vermú)','mueble',95,4.4,'rustico industrial','table','f','35','Bodegas Amigos','barrel'],
+// ---- luz
+['pend_rattan','Lámpara de techo de ratán','luz',79,4.4,'boho mediterraneo','light pendant','c','12345','Fibras del Sur','pend_rattan',1],
+['ceil_globe','Colgante globo opal','luz',119,4.4,'nordico japandi industrial','light pendant','c','1234','Nórdika Home','ceil_globe'],
+['pend_glass','Colgante de cristal ahumado','luz',149,4.3,'glam industrial','light pendant','c','1234','Luxe & Co.','pend_glass'],
+['pend_black','Colgante metálico negro','luz',59,4.1,'industrial nordico','light pendant','c','1234','Bricomanía','pend_black'],
+['chand1','Lámpara de araña clásica','luz',490,4.5,'clasico glam','light pendant','c','1234','Palacio Deco','chand1'],
+['chand2','Araña de latón con pantallas','luz',420,4.3,'clasico glam','light pendant','c','123','Palacio Deco','chand2'],
+['chand3','Araña negra de velas','luz',560,4.4,'glam clasico industrial','light pendant','c','123','Palacio Deco','chand3'],
+['lantern_chand','Farol colgante de forja','luz',260,4.2,'rustico clasico','light pendant','c','1235','Herrería Ruiz','lantern_chand'],
+['lamp_arc','Lámpara de arco dorada','luz',189,4.4,'glam nordico industrial','light','f','12','Luxe & Co.','lamp_arc'],
+['lamp_paper','Lámpara de papel de arroz','luz',89,4.5,'japandi nordico','light','f','125','Wabi Store','lamp_paper',1],
+['lamp_tripod','Lámpara trípode de madera','luz',99,4.2,'nordico rustico boho','light','f','12','Nórdika Home','lamp_tripod'],
+['tlamp_terra','Lámpara de mesa terracota','luz',59,4.3,'mediterraneo boho','light','s','1234','Casa Albar','tlamp_terra',1],
+['tlamp_white','Lámpara de mesa blanca','luz',55,4.4,'nordico japandi all','light','s','1234','Nórdika Home','tlamp_white'],
+['oil_lamp','Quinqué antiguo','luz',75,4.0,'clasico rustico','light','s','123','Rastro de los Domingos','oil_lamp'],
+['desk_lamp','Flexo naranja retro','luz',49,4.2,'industrial kitsch','light','s','12','Vintage Lavapiés','desk_lamp'],
+['candles','Velas (pack de 3)','luz',18,4.7,'all','light candle','s','12345','Artesanía La Abuela','candles'],
+['candlestick','Candelabro de madera','luz',25,4.3,'rustico boho','light candle','s','1234','Artesanía La Abuela','candlestick'],
+['lantern_wood','Farol de madera','luz',39,4.3,'rustico mediterraneo boho','light','f','125','Fibras del Sur','lantern_wood'],
+['string','Guirnalda de luces','luz',29,4.5,'boho all','light','w','125','Fibras del Sur','string'],
+// ---- textil
+['rug_berber','Alfombra bereber','textil',230,4.6,'boho nordico mediterraneo japandi','rug textile','r','125','Zoco Market','rug_berber'],
+['rug_persian','Alfombra persa','textil',540,4.7,'clasico glam rustico','rug textile','r','123','Rastro de los Domingos','rug_persian'],
+['rug_jute','Alfombra de yute','textil',89,4.2,'japandi mediterraneo boho rustico','rug textile','r','12345','Fibras del Sur','rug_jute',1],
+['rug_geo','Alfombra geométrica','textil',140,3.9,'industrial glam','rug textile','r','125','Bricomanía','rug_geo'],
+['curtain_linen','Cortinas de lino','textil',79,4.3,'nordico japandi mediterraneo','textile','w','123','Casa Albar','curtain_linen',1],
+['curtain_velvet','Cortinas de terciopelo','textil',189,4.4,'glam clasico','textile','w','12','Luxe & Co.','curtain_velvet'],
+['curtain_terra','Cortinas teja','textil',95,4.3,'boho mediterraneo rustico','textile','w','123','Fibras del Sur','curtain_terra',1],
+['pillows','Cojines zigzag','textil',39,4.0,'boho kitsch','textile','s','125','Zoco Market','pillows'],
+// ---- deco
+['art_terra','Lámina abstracta terracota','deco',120,4.3,'boho mediterraneo japandi','art','w','1234','Galería Pinceladas','art_terra',1],
+['art_klein','Lámina azul Klein','deco',45,4.1,'nordico glam industrial','art','w','1234','Galería Pinceladas','art_klein'],
+['art_lines','Lámina line-art','deco',35,4.4,'nordico japandi','art','w','1234','Galería Pinceladas','art_lines'],
+['art_poster','Póster de concierto','deco',25,3.8,'industrial boho','art','w','12','Vintage Lavapiés','art_poster'],
+['frame_land','Óleo de paisaje con marco dorado','deco',380,4.6,'clasico glam rustico','art','w','123','Rastro de los Domingos','frame_land'],
+['frame_city','Óleo de ciudad holandesa','deco',290,4.4,'clasico','art','w','123','Rastro de los Domingos','frame_city'],
+['frame_oval','Grabado oval de caoba','deco',120,4.0,'clasico rustico','art','w','12','Rastro de los Domingos','frame_oval'],
+['mirror_brass','Espejo redondo de latón','deco',149,4.5,'glam mediterraneo nordico','mirror','w','124','Luxe & Co.','mirror_brass'],
+['mirror_sun','Espejo sol de ratán','deco',69,4.4,'boho mediterraneo','mirror','w','124','Fibras del Sur','mirror_sun',1],
+['mirror_ornate','Espejo dorado de arco','deco',290,4.6,'clasico glam','mirror','w','124','Palacio Deco','mirror_ornate'],
+['vase_w2','Jarrón de cerámica blanca','deco',35,4.5,'japandi nordico all','decor','s','12345','Wabi Store','vase_w2',1],
+['vase_w1','Jarrón cuello de cisne','deco',29,4.4,'japandi nordico all','decor','s','1234','Wabi Store','vase_w1'],
+['vase_w3','Botella de cerámica mate','deco',32,4.3,'japandi mediterraneo all','decor','s','1234','Wabi Store','vase_w3'],
+['vase_blue','Jarrón chinoiserie azul','deco',79,4.4,'clasico mediterraneo','decor','s','1234','Palacio Deco','vase_blue'],
+['vase_brass','Jarrón de latón','deco',45,4.2,'glam clasico','decor','s','123','Luxe & Co.','vase_brass'],
+['jug','Jarra de cerámica con flores','deco',22,4.5,'rustico mediterraneo','decor','s','345','Artesanía La Abuela','jug'],
+['bowl','Cuenco de madera de olivo','deco',35,4.6,'japandi rustico','decor','s','3','Ebanistería Olmo','bowl'],
+['pot_brass','Cazuela de latón','deco',59,4.2,'rustico','decor','s','3','Rastro de los Domingos','pot_brass'],
+['elephant','Elefante tallado','deco',25,3.9,'boho kitsch','decor','s','12','Zoco Market','elephant'],
+['cat_statue','Gato de piedra (no maúlla, no araña)','deco',40,4.8,'all','decor','f','12345','Vivero La Huerta','cat_statue'],
+['bust','Busto romano de mármol','deco',190,4.4,'clasico glam','decor','s','12','Palacio Deco','bust'],
+['ukulele','Ukelele decorativo','deco',59,4.1,'boho','decor','f','12','Vintage Lavapiés','ukulele'],
+['alarm','Despertador vintage','deco',25,4.2,'clasico industrial','decor','s','2','Vintage Lavapiés','alarm'],
+// ---- plantas
+['plant_ficus','Ficus en maceta de barro','planta',59,4.5,'all','plant','f','12345','Vivero La Huerta','plant_ficus',1],
+['plant_big','Singonio XL','planta',45,4.6,'all','plant','f','12345','Vivero La Huerta','plant_big',1],
+['plant_aloe','Aloe vera','planta',15,4.6,'all','plant','s','12345','Vivero La Huerta','plant_aloe'],
+// ---- objeto forzado (evento suegra)
+['suegra','Caballo de porcelana (regalo de tu suegra)','deco',0,1.5,'kitsch','decor locked','s','','Tu suegra','horse']
 ];
 const ITEM={};
-RAW.forEach(r=>{ITEM[r[0]]={id:r[0],n:r[1],tab:r[2],p:r[3],s:r[4],st:r[5].split(' '),f:r[6].split(' '),pl:r[7],sz:r[8],lv:r[9].split('').map(Number),shop:r[10],r:r[11],t:!!r[12]}});
+RAW.forEach(r=>{ITEM[r[0]]={id:r[0],n:r[1],tab:r[2],p:r[3],s:r[4],st:r[5].split(' '),f:r[6].split(' '),pl:r[7],lv:r[8].split('').map(Number),shop:r[9],img:r[10],t:!!r[11]}});
 const TABS=[['mueble','🛋️ Muebles'],['luz','💡 Luz'],['textil','🧶 Textil'],['deco','🖼️ Deco'],['planta','🪴 Plantas'],['wall','🎨 Pared'],['floor','🪵 Suelo']];
 
 /* reseñas (ficticias, del juego) */
@@ -374,43 +441,50 @@ function reviews(it){
  return out.slice(0,3);
 }
 
-/* ---------------------- DIBUJO SVG ---------------------- */
-function shade(hex,p){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const f=v=>clamp(Math.round(p<0?v+v*p/100:v+(255-v)*p/100),0,255);return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
-const GLOW='rgba(255,214,120,.35)';
-const DRAW={
- sofa:([c])=>['0 0 200 100',`<rect x="14" y="12" width="172" height="54" rx="18" fill="${shade(c,-10)}"/><rect x="30" y="20" width="68" height="40" rx="12" fill="${shade(c,8)}"/><rect x="102" y="20" width="68" height="40" rx="12" fill="${shade(c,8)}"/><rect x="18" y="56" width="164" height="28" rx="9" fill="${c}"/><rect x="0" y="38" width="32" height="50" rx="14" fill="${shade(c,-18)}"/><rect x="168" y="38" width="32" height="50" rx="14" fill="${shade(c,-18)}"/><rect x="16" y="86" width="7" height="13" rx="2" fill="#3a2a1a"/><rect x="177" y="86" width="7" height="13" rx="2" fill="#3a2a1a"/>`],
- armchair:([c])=>['0 0 110 100',`<rect x="14" y="6" width="82" height="62" rx="18" fill="${shade(c,-10)}"/><rect x="14" y="56" width="82" height="28" rx="9" fill="${c}"/><rect x="0" y="38" width="26" height="50" rx="12" fill="${shade(c,-20)}"/><rect x="84" y="38" width="26" height="50" rx="12" fill="${shade(c,-20)}"/><rect x="14" y="86" width="6" height="13" fill="#3a2a1a"/><rect x="90" y="86" width="6" height="13" fill="#3a2a1a"/>`],
- coffee:([c])=>['0 0 140 52',`<ellipse cx="70" cy="11" rx="70" ry="10" fill="${c}"/><rect x="0" y="11" width="140" height="6" fill="${shade(c,-18)}"/><rect x="14" y="17" width="7" height="35" fill="${shade(c,-35)}"/><rect x="119" y="17" width="7" height="35" fill="${shade(c,-35)}"/><rect x="62" y="17" width="16" height="35" fill="${shade(c,-25)}" opacity=".5"/>`],
- dining:([c])=>['0 0 200 90',`<rect x="0" y="0" width="200" height="11" rx="3" fill="${c}"/><rect x="8" y="11" width="184" height="7" fill="${shade(c,-20)}"/><rect x="14" y="18" width="9" height="72" fill="${shade(c,-30)}"/><rect x="177" y="18" width="9" height="72" fill="${shade(c,-30)}"/>`],
- chair:([c])=>['0 0 60 110',`<rect x="8" y="0" width="44" height="52" rx="7" fill="${c}"/><rect x="15" y="9" width="30" height="30" rx="4" fill="${shade(c,25)}"/><rect x="2" y="50" width="56" height="11" rx="3" fill="${shade(c,-12)}"/><rect x="6" y="61" width="5" height="49" fill="${shade(c,-30)}"/><rect x="49" y="61" width="5" height="49" fill="${shade(c,-30)}"/>`],
- rug:([a,b,p])=>['0 0 200 36',`<polygon points="22,0 178,0 200,36 0,36" fill="${a}"/><polygon points="34,4 166,4 184,32 16,32" fill="none" stroke="${b}" stroke-width="2"/>`+(p==='d'?`<polyline points="40,18 55,8 70,28 85,8 100,28 115,8 130,28 145,8 160,18" fill="none" stroke="${b}" stroke-width="2.5"/>`:`<polygon points="50,10 150,10 162,26 38,26" fill="${shade(a,-12)}"/><circle cx="100" cy="18" r="6" fill="${b}"/>`)],
- shelf:([c])=>{const bk=['#c56a43','#2f5d8a','#e0b04a','#6f7a5e','#efe6d6','#8b2c2c','#2a211b'];let s='';[10,48,86,124].forEach((y,j)=>{let x=10;for(let i=0;i<6;i++){const w=6+((i*7+j*3)%5),h=24+((i*5+j)%9);s+=`<rect x="${x}" y="${y+34-h}" width="${w}" height="${h}" fill="${bk[(i+j*2)%7]}"/>`;x+=w+1;if(x>60)break}});return ['0 0 90 170',`<rect x="0" y="0" width="90" height="170" rx="2" fill="${shade(c,-15)}"/><rect x="6" y="6" width="78" height="158" fill="${shade(c,-40)}" opacity=".35"/>${s}`+[44,82,120,158].map(y=>`<rect x="0" y="${y}" width="90" height="6" fill="${c}"/>`).join('')+`<rect x="0" y="0" width="6" height="170" fill="${c}"/><rect x="84" y="0" width="6" height="170" fill="${c}"/><rect x="0" y="0" width="90" height="6" fill="${c}"/><circle cx="66" cy="72" r="7" fill="#6f7a5e"/>`]},
- bed:([f,s,b])=>['0 0 220 112',`<rect x="6" y="0" width="208" height="66" rx="14" fill="${f}"/><rect x="0" y="48" width="220" height="32" rx="7" fill="${s}"/><ellipse cx="62" cy="50" rx="32" ry="12" fill="#ffffff"/><ellipse cx="158" cy="50" rx="32" ry="12" fill="#ffffff"/><rect x="0" y="62" width="220" height="34" rx="7" fill="${b}"/><rect x="0" y="62" width="220" height="7" fill="${shade(b,15)}"/><rect x="4" y="94" width="212" height="9" fill="${shade(f,-20)}"/><rect x="10" y="102" width="8" height="10" fill="${shade(f,-35)}"/><rect x="202" y="102" width="8" height="10" fill="${shade(f,-35)}"/>`],
- night:([c])=>['0 0 60 64',`<rect x="0" y="0" width="60" height="6" rx="2" fill="${shade(c,10)}"/><rect x="3" y="6" width="54" height="44" fill="${c}"/><line x1="3" y1="28" x2="57" y2="28" stroke="${shade(c,-30)}"/><circle cx="30" cy="17" r="2.5" fill="#d4af37"/><circle cx="30" cy="39" r="2.5" fill="#d4af37"/><rect x="6" y="50" width="5" height="14" fill="${shade(c,-35)}"/><rect x="49" y="50" width="5" height="14" fill="${shade(c,-35)}"/>`],
- wardrobe:([c])=>['0 0 120 200',`<rect x="0" y="0" width="120" height="190" rx="3" fill="${c}"/><rect x="0" y="0" width="120" height="8" fill="${shade(c,-12)}"/><line x1="60" y1="8" x2="60" y2="190" stroke="${shade(c,-25)}" stroke-width="2"/><rect x="52" y="90" width="3" height="22" rx="1" fill="#555"/><rect x="65" y="90" width="3" height="22" rx="1" fill="#555"/><rect x="6" y="190" width="8" height="10" fill="#333"/><rect x="106" y="190" width="8" height="10" fill="#333"/>`],
- counter:([c,t])=>['0 0 260 150',`<rect x="0" y="0" width="260" height="42" fill="${c}"/>`+[0,65,130,195].map(x=>`<rect x="${x+3}" y="3" width="59" height="36" fill="${shade(c,-6)}"/>`).join('')+`<rect x="0" y="42" width="260" height="36" fill="#f4f1ea"/><path d="M0 60H260M0 51H260M0 69H260" stroke="#ddd6c8"/><rect x="0" y="78" width="260" height="9" fill="${t}"/><rect x="0" y="87" width="260" height="60" fill="${c}"/>`+[0,65,130,195].map(x=>`<rect x="${x+3}" y="90" width="59" height="54" fill="${shade(c,-6)}"/><rect x="${x+26}" y="96" width="14" height="3" fill="#777"/>`).join('')+`<path d="M70 78V62Q70 56 78 56H84" stroke="#999" stroke-width="3" fill="none"/><rect x="170" y="75" width="60" height="4" fill="#222"/><circle cx="186" cy="77" r="2" fill="#555"/><circle cx="214" cy="77" r="2" fill="#555"/>`],
- floorlamp:([c])=>['0 0 70 200',`<circle cx="35" cy="34" r="34" fill="${GLOW}"/><polygon points="15,10 55,10 65,50 5,50" fill="${c}"/><rect x="33" y="50" width="4" height="142" fill="#333"/><ellipse cx="35" cy="194" rx="18" ry="5" fill="#333"/>`],
- pendant:([c])=>['0 0 80 150',`<line x1="40" y1="0" x2="40" y2="92" stroke="#333" stroke-width="2"/><ellipse cx="40" cy="134" rx="38" ry="14" fill="${GLOW}"/><path d="M8 128Q40 70 72 128Z" fill="${c}"/><ellipse cx="40" cy="128" rx="10" ry="4" fill="#fff6d0"/>`],
- bulb:([c])=>['0 0 40 150',`<line x1="20" y1="0" x2="20" y2="110" stroke="${c}" stroke-width="2"/><circle cx="20" cy="128" r="22" fill="${GLOW}"/><rect x="15" y="108" width="10" height="8" fill="#8a6d3b"/><ellipse cx="20" cy="128" rx="9" ry="13" fill="#ffe6a3" stroke="#d6a64a"/>`],
- chand:([c])=>['0 0 120 150',`<line x1="60" y1="0" x2="60" y2="70" stroke="${c}" stroke-width="2"/><circle cx="60" cy="105" r="50" fill="${GLOW}"/><path d="M15 95Q60 130 105 95" stroke="${c}" stroke-width="4" fill="none"/><path d="M30 80Q60 110 90 80" stroke="${c}" stroke-width="3" fill="none"/>`+[15,37,60,83,105].map((x,i)=>`<rect x="${x-2}" y="${i%2?82:92}" width="4" height="10" fill="#fff"/><path d="M${x} ${i%2?100:110}l-4 10l4 8l4-8z" fill="#dff3ff" stroke="#b7d6e6"/>`).join('')],
- tablelamp:([c])=>['0 0 60 80',`<circle cx="30" cy="20" r="26" fill="${GLOW}"/><polygon points="14,4 46,4 54,30 6,30" fill="#f3ead8"/><ellipse cx="30" cy="56" rx="16" ry="20" fill="${c}"/><rect x="18" y="74" width="24" height="6" rx="2" fill="${shade(c,-25)}"/>`],
- curtain:([c])=>['0 0 140 220',`<rect x="0" y="0" width="140" height="5" rx="2" fill="#5a4636"/><path d="M4 5H48Q38 110 52 220H0Z" fill="${c}"/><path d="M136 5H92Q102 110 88 220H140Z" fill="${c}"/><path d="M16 5Q12 110 16 220M30 5Q24 110 32 220M124 5Q128 110 124 220M110 5Q116 110 108 220" stroke="${shade(c,-15)}" stroke-width="2" fill="none"/>`],
- art:([bg,a,b,fr])=>['0 0 100 80',`<rect x="0" y="0" width="100" height="80" fill="${fr}"/><rect x="6" y="6" width="88" height="68" fill="${bg}"/><circle cx="36" cy="34" r="16" fill="${a}"/><path d="M50 74V50Q50 30 70 30Q90 30 90 50V74Z" fill="${b}"/><rect x="14" y="58" width="30" height="5" fill="${b}" opacity=".6"/>`],
- mirror:([c,t])=>['0 0 100 120',(t==='s'?Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2;return `<line x1="${50+Math.cos(a)*36}" y1="${60+Math.sin(a)*44}" x2="${50+Math.cos(a)*50}" y2="${60+Math.sin(a)*60}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`}).join(''):'')+`<ellipse cx="50" cy="60" rx="38" ry="46" fill="${c}"/><ellipse cx="50" cy="60" rx="32" ry="40" fill="#cfe3ea"/><path d="M34 40L52 30M32 56L62 36" stroke="#fff" stroke-width="4" opacity=".7"/>`],
- vanity:([c])=>['0 0 150 130',`<path d="M75 40V24Q75 18 83 18H90" stroke="#bbb" stroke-width="4" fill="none"/><ellipse cx="75" cy="46" rx="34" ry="8" fill="#fff" stroke="#ddd"/><rect x="0" y="48" width="150" height="10" rx="2" fill="${shade(c,8)}"/><rect x="6" y="58" width="138" height="56" fill="${c}"/><line x1="75" y1="58" x2="75" y2="114" stroke="${shade(c,-25)}"/><rect x="62" y="80" width="3" height="12" fill="#d4af37"/><rect x="85" y="80" width="3" height="12" fill="#d4af37"/><rect x="12" y="114" width="6" height="16" fill="#d4af37"/><rect x="132" y="114" width="6" height="16" fill="#d4af37"/>`],
- tub:([c])=>['0 0 220 100',`<path d="M180 18V6Q180 0 188 0H196" stroke="#c9a24a" stroke-width="4" fill="none"/><path d="M8 22H212Q208 86 160 86H60Q12 86 8 22Z" fill="${c}" stroke="#ddd" stroke-width="2"/><rect x="4" y="18" width="212" height="8" rx="4" fill="#fff" stroke="#ddd"/><path d="M30 40Q100 50 190 38" stroke="#e8eef0" stroke-width="5"/><rect x="46" y="84" width="10" height="14" rx="3" fill="#c9a24a"/><rect x="164" y="84" width="10" height="14" rx="3" fill="#c9a24a"/>`],
- shower:([c])=>['0 0 110 200',`<path d="M70 0V20Q70 26 62 26H40" stroke="#888" stroke-width="4" fill="none"/><rect x="22" y="24" width="36" height="6" rx="3" fill="#888"/>`+Array.from({length:8},(_,i)=>`<line x1="${26+i*4.5}" y1="34" x2="${22+i*5}" y2="170" stroke="#9fd3ea" stroke-width="1.5" opacity=".7"/>`).join('')+`<rect x="0" y="20" width="110" height="160" fill="${c}" opacity=".25" stroke="#aaa"/><rect x="0" y="180" width="110" height="20" fill="#f3f3f1" stroke="#ddd"/>`],
- towels:([c])=>['0 0 60 110',`<rect x="4" y="0" width="5" height="110" fill="#888"/><rect x="51" y="0" width="5" height="110" fill="#888"/><rect x="4" y="12" width="52" height="4" fill="#999"/><rect x="10" y="14" width="40" height="44" rx="3" fill="${c}"/><rect x="10" y="48" width="40" height="5" fill="${shade(c,25)}"/><rect x="4" y="66" width="52" height="4" fill="#999"/><rect x="12" y="68" width="36" height="30" rx="3" fill="${shade(c,-12)}"/>`],
- lounger:([c])=>['0 0 220 90',`<polygon points="0,10 30,0 70,56 50,62" fill="${shade(c,-10)}"/><rect x="50" y="50" width="170" height="12" rx="3" fill="${c}"/>`+Array.from({length:9},(_,i)=>`<line x1="${62+i*17}" y1="50" x2="${62+i*17}" y2="62" stroke="${shade(c,-25)}"/>`).join('')+`<rect x="60" y="62" width="6" height="26" fill="${shade(c,-30)}"/><rect x="200" y="62" width="6" height="26" fill="${shade(c,-30)}"/><rect x="60" y="50" width="160" height="6" fill="#f1ece2" opacity=".85"/>`],
- pouf:([c])=>['0 0 80 52',`<ellipse cx="40" cy="30" rx="40" ry="22" fill="${c}"/><ellipse cx="40" cy="18" rx="36" ry="11" fill="${shade(c,15)}"/><path d="M10 30Q40 46 70 30M40 8V52" stroke="${shade(c,-25)}" fill="none"/>`],
- cushions:([a,b,c])=>['0 0 120 50',`<rect x="2" y="12" width="44" height="38" rx="10" fill="${a}" transform="rotate(-8 24 31)"/><rect x="38" y="6" width="44" height="42" rx="10" fill="${b}"/><rect x="74" y="12" width="44" height="38" rx="10" fill="${c}" transform="rotate(8 96 31)"/>`],
- string:([c])=>['0 0 220 50',`<path d="M0 4Q55 44 110 14Q165 44 220 4" stroke="#555" fill="none"/>`+[[14,14],[36,25],[60,30],[86,24],[110,14],[134,24],[160,30],[184,25],[206,14]].map(([x,y])=>`<circle cx="${x}" cy="${y+6}" r="9" fill="${GLOW}"/><circle cx="${x}" cy="${y+6}" r="4" fill="${c}"/>`).join('')],
- neon:([c])=>['0 0 220 70',`<rect x="0" y="0" width="220" height="70" rx="10" fill="rgba(0,0,0,.25)"/><text x="110" y="45" text-anchor="middle" font-family="Brush Script MT,cursive" font-size="30" fill="${c}" style="filter:drop-shadow(0 0 4px ${c})">home sweet home</text>`],
- tv:([c])=>['0 0 200 118',`<rect x="30" y="0" width="140" height="80" rx="3" fill="#111"/><rect x="34" y="4" width="132" height="72" fill="#1d2530"/><path d="M40 70L90 10" stroke="#2c3644" stroke-width="10"/><rect x="0" y="84" width="200" height="28" rx="2" fill="${c}"/><line x1="66" y1="84" x2="66" y2="112" stroke="${shade(c,-25)}"/><line x1="134" y1="84" x2="134" y2="112" stroke="${shade(c,-25)}"/><rect x="8" y="112" width="5" height="6" fill="#333"/><rect x="187" y="112" width="5" height="6" fill="#333"/>`],
- e:([ch])=>['0 0 100 100',`<text x="50" y="86" font-size="86" text-anchor="middle">${ch}</text>`]
+/* ---------------------- ESCENA REALISTA ---------------------- */
+const ROOM_W=5.2;          // metros de pared visibles
+const HORIZON=60;          // % donde la pared toca el suelo
+const imgURL=k=>`img/${k}.webp`;
+const imgTag=(it,cls='')=>`<img src="${imgURL(it.img)}" alt="" draggable="false" loading="lazy" class="${cls}">`;
+const meta=it=>ASSETS[it.img]||{w:.5,h:.5,ar:1};
+function depth(it,y){if(it.pl==='w'||it.pl==='c')return 1;return 1+Math.max(0,y-HORIZON)/(100-HORIZON)*.5}
+function itemW(it,o){return meta(it).w/ROOM_W*100*depth(it,o.y)*(o.s||1)}   // % del ancho
+function itemHpct(it,o){return itemW(it,o)*meta(it).ar*1.25}                 // % del alto (escena 5:4)
+function defaultY(it,n){
+ if(it.pl==='r')return 97;
+ if(it.pl==='c')return itemHpct(it,{y:0,s:1})+1;
+ if(it.pl==='w')return it.id.startsWith('curtain')?HORIZON-1:it.id==='string'?22:44;
+ if(it.pl==='s')return 76;
+ return 78+(n%4)*4;
+}
+/* texturas generadas en canvas (se cachean) */
+const TEXC={};
+function noise(x,w,h,a=.05,n=6000){for(let i=0;i<n;i++){x.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*a})`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}}
+function planks(x,w,h,base,dark,pw=64,gap='rgba(0,0,0,.35)'){for(let i=0;i*pw<w;i++){let y=-(i*97%180);while(y<h){const len=180+((i*31+y)%120);const c=new Color(base).mix(dark,((i*7+y*3)%10)/14);x.fillStyle=c.css();x.fillRect(i*pw,y,pw,len);for(let k=0;k<10;k++){x.strokeStyle=`rgba(60,35,15,${.05+Math.random()*.08})`;x.beginPath();const sx=i*pw+4+Math.random()*(pw-8);x.moveTo(sx,y);x.bezierCurveTo(sx+6,y+len/3,sx-6,y+len*2/3,sx+2,y+len);x.stroke()}x.fillStyle=gap;x.fillRect(i*pw,y,pw,1.5);y+=len}x.fillStyle=gap;x.fillRect(i*pw,0,1.5,h)}}
+class Color{constructor(h){const n=parseInt(h.slice(1),16);this.r=n>>16;this.g=n>>8&255;this.b=n&255}mix(h,t){const o=new Color(h);this.r+=(o.r-this.r)*t;this.g+=(o.g-this.g)*t;this.b+=(o.b-this.b)*t;return this}css(){return `rgb(${this.r|0},${this.g|0},${this.b|0})`}}
+const TEXDRAW={
+ roble:(x,w,h)=>planks(x,w,h,'#d8b88a','#b88d5c'),
+ nogal:(x,w,h)=>planks(x,w,h,'#6b4428','#3f2615'),
+ deck:(x,w,h)=>planks(x,w,h,'#a87a4e','#7b5534',56,'rgba(0,0,0,.6)'),
+ espiga:(x,w,h)=>{x.fillStyle='#b98a55';x.fillRect(0,0,w,h);const L=96,W=24;for(let r=-2;r<h/W+4;r++)for(let c=-2;c<w/L*2+4;c++){x.save();x.translate(c*L/2*1.414,r*W*1.414+ (c%2)*L*.35);x.rotate((c%2?1:-1)*Math.PI/4);const t=((r*7+c*3)%10)/12;x.fillStyle=new Color('#d2a56c').mix('#a97a45',t).css();x.fillRect(0,0,L,W);x.strokeStyle='rgba(0,0,0,.3)';x.strokeRect(0,0,L,W);x.restore()}},
+ micro:(x,w,h)=>{x.fillStyle='#aaa79f';x.fillRect(0,0,w,h);for(let i=0;i<60;i++){const g=x.createRadialGradient(Math.random()*w,Math.random()*h,0,Math.random()*w,Math.random()*h,80+Math.random()*120);g.addColorStop(0,`rgba(${Math.random()<.5?'255,255,255':'60,60,60'},.12)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}noise(x,w,h,.06,20000)},
+ hidraulico:(x,w,h)=>{const s=128;for(let i=0;i<w/s;i++)for(let j=0;j<h/s;j++){x.save();x.translate(i*s,j*s);x.fillStyle='#efe6d4';x.fillRect(0,0,s,s);x.fillStyle='#2f5d8a';for(const [a,b] of [[0,0],[s,0],[0,s],[s,s]]){x.beginPath();x.arc(a,b,40,0,7);x.fill()}x.fillStyle='#c9774f';x.beginPath();x.moveTo(s/2,s/2-34);x.lineTo(s/2+34,s/2);x.lineTo(s/2,s/2+34);x.lineTo(s/2-34,s/2);x.fill();x.fillStyle='#efe6d4';x.beginPath();x.arc(s/2,s/2,12,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.strokeRect(0,0,s,s);x.restore()}noise(x,w,h,.05)},
+ marmol:(x,w,h)=>{const s=256;for(let i=0;i<w/s;i++)for(let j=0;j<h/s;j++){x.fillStyle=(i+j)%2?'#f2f0ec':'#ebe8e2';x.fillRect(i*s,j*s,s,s)}for(let k=0;k<26;k++){x.strokeStyle=`rgba(130,130,130,${.15+Math.random()*.3})`;x.lineWidth=Math.random()*2.5;x.beginPath();let px=Math.random()*w,py=0;x.moveTo(px,py);while(py<h){px+=(Math.random()-.5)*50;py+=20+Math.random()*30;x.lineTo(px,py)}x.stroke()}x.strokeStyle='rgba(0,0,0,.12)';for(let i=0;i<=w;i+=s){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let j=0;j<=h;j+=s){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}},
+ terrazo:(x,w,h)=>{x.fillStyle='#ece6dc';x.fillRect(0,0,w,h);const cs=['#c9774f','#6b7a4b','#2a211b','#d9b38c','#9aa1a8'];for(let i=0;i<1400;i++){x.fillStyle=cs[i%5];x.beginPath();const r=1+Math.random()*5;x.ellipse(Math.random()*w,Math.random()*h,r,r*(.5+Math.random()*.5),Math.random()*3,0,7);x.fill()}},
+ barro:(x,w,h)=>{const s=128;for(let i=0;i<w/s;i++)for(let j=0;j<h/s;j++){x.fillStyle=new Color('#b8623e').mix('#8f4527',Math.random()*.6).css();x.fillRect(i*s+2,j*s+2,s-4,s-4)}x.globalCompositeOperation='destination-over';x.fillStyle='#e0cfb8';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';noise(x,w,h,.08,15000)},
+ cesped:(x,w,h)=>{x.fillStyle='#4f8f3e';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){x.strokeStyle=`rgba(${60+Math.random()*60},${130+Math.random()*60},${40+Math.random()*30},.8)`;const px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-.5)*4,py-6-Math.random()*6);x.stroke()}},
+ ladrillo:(x,w,h)=>{x.fillStyle='#d9cbb8';x.fillRect(0,0,w,h);const bw=64,bh=22;for(let j=0;j*bh<h;j++)for(let i=-1;i*bw<w;i++){x.fillStyle=new Color('#a8573a').mix(Math.random()<.5?'#7a3a24':'#c4744f',Math.random()*.6).css();x.fillRect(i*bw+(j%2)*bw/2+2,j*bh+2,bw-4,bh-4)}noise(x,w,h,.1,12000)},
+ botanico:(x,w,h)=>{x.fillStyle='#efe7d3';x.fillRect(0,0,w,h);for(let i=0;i<70;i++){const px=Math.random()*w,py=Math.random()*h,r=Math.random()*6;x.save();x.translate(px,py);x.rotate(r);x.fillStyle=['#5f7f52','#7c9a63','#3f6b4a'][i%3];x.beginPath();x.ellipse(0,0,10,26,0,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.4)';x.beginPath();x.moveTo(0,-24);x.lineTo(0,24);x.stroke();x.restore();if(i%6==0){x.fillStyle='#e0b04a';x.beginPath();x.arc(px+20,py+10,6,0,7);x.fill()}}},
+ madera:(x,w,h)=>{for(let i=0;i*22<w;i++){x.fillStyle=new Color('#b98d5f').mix('#9a7046',Math.random()*.7).css();x.fillRect(i*22,0,18,h);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(i*22+18,0,4,h)}noise(x,w,h,.05)}
 };
-function itemSVG(it){const i=it.r.indexOf(':');const k=it.r.slice(0,i),args=it.r.slice(i+1).split(',');const [vb,g]=DRAW[k](args);return {vb,svg:`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`}}
-const ASPECT={};function aspect(it){if(!ASPECT[it.id]){const v=itemSVG(it).vb.split(' ').map(Number);ASPECT[it.id]=v[3]/v[2]}return ASPECT[it.id]}
+function texURL(key,base){
+ if(TEXC[key])return TEXC[key];
+ const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ if(TEXDRAW[key])TEXDRAW[key](x,512,512);else{x.fillStyle=base;x.fillRect(0,0,512,512);noise(x,512,512,.035,9000)}
+ return TEXC[key]=c.toDataURL('image/jpeg',.85);
+}
+function surfStyle(kind,key){const o=(kind==='wall'?WALLS:FLOORS)[key];const u=texURL(key,o.base||'#ccc');return `background-image:url(${u});background-color:${o.base||'#ccc'};background-size:${kind==='wall'?(TEXDRAW[key]?'38% auto':'cover'):'9% auto'}`}
+function swatch(kind,key){const o=(kind==='wall'?WALLS:FLOORS)[key];return `background-image:url(${texURL(key,o.base||'#ccc')});background-size:${kind==='wall'?'120%':'200%'};background-color:${o.base}`}
 
 function windowSVG(type,L){
  const sky=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#e8f4fb"/></linearGradient></defs>`;
@@ -427,12 +501,14 @@ function windowSVG(type,L){
  };
  return frames[type]||frames.simple;
 }
-function bgCss(o){return `background:${o.css};${o.bs?`background-size:${o.bs};`:''}`}
+
+
 function sceneHTML(d,L,homeKey,opts={}){
  const h=HOMES[homeKey]||HOMES.nordico;
- const items=(d.items||[]).map((o,idx)=>{const it=ITEM[o.id];if(!it)return '';const w=it.sz*(o.s||1);const z=it.pl==='r'?1:10+Math.round(o.y*10);
-  return `<div class="it ${it.pl==='r'?'rug':''} ${o.fl?'flip':''} ${opts.sel===o.u?'sel':''} ${it.f.includes('locked')?'locked':''}" data-u="${o.u}" style="left:${o.x}%;top:${o.y}%;width:${w}%;z-index:${z}">${itemSVG(it).svg}</div>`}).join('');
- return `<div class="scene" id="${opts.id||''}"><div class="wall" style="${bgCss(WALLS[d.wall]||WALLS.blanco)}"></div>${windowSVG(h.win,L)}<div class="skirt"></div><div class="floor" style="${bgCss(FLOORS[d.floor]||FLOORS.roble)}"></div>${items}${!(d.items||[]).length&&opts.edit?'<div class="empty">Toca un objeto del catálogo para añadirlo ✨</div>':''}<div class="vignette"></div></div>`;
+ const items=(d.items||[]).map(o=>{const it=ITEM[o.id];if(!it)return '';const w=itemW(it,o);
+  const z=it.pl==='r'?1:it.pl==='w'?3:10+Math.round(o.y*10)+(it.pl==='s'?6:0);
+  return `<div class="it ${it.pl==='r'?'rug':''} ${'fs'.includes(it.pl)?'fl':''} ${o.fl?'flip':''} ${opts.sel===o.u?'sel':''} ${it.f.includes('locked')?'locked':''}" data-u="${o.u}" style="left:${o.x}%;top:${o.y}%;width:${w}%;z-index:${z}">${imgTag(it)}</div>`}).join('');
+ return `<div class="scene" id="${opts.id||''}"><div class="wall" style="${surfStyle('wall',d.wall)}"></div><div class="walllight"></div>${windowSVG(h.win,L)}<div class="floor"><div class="ftex" style="${surfStyle('floor',d.floor)}"></div></div><div class="skirt"></div><div class="floorlight"></div>${items}${!(d.items||[]).length&&opts.edit?'<div class="empty">Toca un mueble del catálogo para añadirlo ✨</div>':''}<div class="vignette"></div></div>`;
 }
 
 /* ---------------------- RED: ntfy / local ---------------------- */
@@ -576,6 +652,30 @@ function stars(s){return '★'.repeat(Math.round(s))+'☆'.repeat(5-Math.round(s
 function lvDots(cur){let s='<div class="lvdots">';for(let l=1;l<=NLV;l++)s+=`<i class="${l<cur?'d':l===cur?'c':''}"></i>`;return s+'</div>'}
 function header(){return `<div class="row small mute" style="justify-content:space-between;margin:2px 0 4px"><span><span class="dot ${online?'on':''}"></span> Sala ${esc(ROOM.slice(-6))}</span><span class="${ME?.[0]||''}"><b>${ME||''} ${EMO[ME]||''}</b></span></div>`}
 
+/* ---------------------- INTRO ---------------------- */
+function showIntro(done){
+ const strip=['chester','msofa_green','arm_leather_terra','plant_big','lamp_arc','bed_oak','kit_sage','tub_white','chand1','marm_mustard','cab_vintage','lounger','table_marble','plant_ficus','mirror_sun','rocking'];
+ const S=[
+  `<div class="stage" id="istage"></div><h1>Érase una vez una casa vacía…</h1><p>…dos personas con muy buen gusto (dicen) y una pregunta que lleva demasiado tiempo sin respuesta.</p>`,
+  `<h1>¿Quién decora mejor?</h1><div class="vsx"><div class="bgW">👑<br>Winner</div><span>VS</span><div class="bgL">💅<br>Loser</div></div><p>Hoy se decide, de una vez por todas y con pruebas gráficas, quién tiene la última palabra en la decoración de la casa.</p>`,
+  `<h1>Muebles de verdad</h1><div class="strip"><div class="rail">${[...strip,...strip].map(k=>`<img src="${imgURL(k)}">`).join('')}</div></div><p>Más de 140 piezas reales: sofás Chesterfield, butacas Luis XV, lámparas de araña, cocinas, bañeras exentas… cada una con su <b>precio</b>, sus <b>estrellas</b> y sus <b>reseñas</b>. Todo a escala real.</p>`,
+  `<div style="font-size:84px">🧐</div><h1>Te presento a Don Cojín</h1><p>Crítico de interiores. 40 años de experiencia y cero paciencia. Juzga el estilo, si cumples el reto, la distribución y si has comprado con cabeza.</p><p>Él pone <b>40</b> de los 100 puntos de cada nivel. Los otros <b>60</b> los pone tu pareja… con todo el rencor que quiera.</p>`,
+  `<h1>Las reglas</h1><div class="rules">🏠 Cada uno elige su <b>casa base</b>, con su estilo.<br>🛋️ <b>5 habitaciones</b>: salón, dormitorio, cocina, baño y terraza.<br>💶 Cada una con su <b>presupuesto</b>: cuanto mejor la nota, más dinero para la siguiente.<br>🃏 Un <b>evento sorpresa</b> por nivel (rebajas, la suegra, contrarreloj…).<br>🎯 Un <b>reto</b> y un consejo de interiorista real.<br>👆 <b>Arrastra</b> los muebles: cuanto más abajo, más cerca y más grandes se ven.<br>💬 Y puedes mandar <b>pullas</b> que vibran en el móvil del otro.</div>`
+ ];
+ const el=document.createElement('div');el.className='intro';
+ el.innerHTML=`<div class="slides" id="isl">${S.map(x=>`<div class="sl">${x}</div>`).join('')}</div><div class="nav"><div class="dots">${S.map(()=>'<i></i>').join('')}</div><button class="skip" id="iskip">Saltar</button><button class="btn acc" style="width:auto;padding:12px 20px" id="inext">Siguiente →</button></div>`;
+ document.body.appendChild(el);let i=0;
+ // escena que se va llenando sola
+ const demo={wall:'arena',floor:'roble',items:[]};const seq=[['rug_berber',47,97],['msofa_sand',47,86],['coffee_oak',47,96],['plant_big',10,80],['lamp_arc',84,80],['art_terra',30,42],['pend_rattan',47,0],['marm_mustard',84,95]];let k=0;
+ const fill=()=>{const st=el.querySelector('#istage');if(!st)return;if(k<seq.length){const [id,x,y]=seq[k++];const it=ITEM[id];demo.items.push({u:'i'+k,id,x,y:it.pl==='c'?defaultY(it,0):y,s:1});st.innerHTML=sceneHTML(demo,1,'nordico');const last=st.querySelector(`[data-u="i${k}"]`);last&&last.classList.add('pop');beep(500+k*60,.05,'sine',.02)}};
+ el.querySelector('#istage').innerHTML=sceneHTML(demo,1,'nordico');const iv=setInterval(()=>{if(k>=seq.length)clearInterval(iv);else fill()},700);
+ const go=n=>{i=n;el.querySelector('#isl').style.transform=`translateX(-${i*100}%)`;el.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));el.querySelector('#inext').textContent=i===S.length-1?'¡Que empiece el duelo! 🔥':'Siguiente →';buzz(10)};
+ const end=()=>{clearInterval(iv);localStorage.setItem('dd_intro_seen','1');el.style.transition='.4s';el.style.opacity=0;setTimeout(()=>{el.remove();done&&done()},400)};
+ el.querySelector('#inext').onclick=()=>{if(i<S.length-1)go(i+1);else{coin();end()}};el.querySelector('#iskip').onclick=end;
+ let sx=null;el.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(dx<-50&&i<S.length-1)go(i+1);if(dx>50&&i>0)go(i-1);sx=null});
+ go(0);
+}
+
 /* ---------------------- ROUTER ---------------------- */
 let curKey=null;
 function route(){
@@ -608,7 +708,7 @@ function fab(){
 function vLogin(app){
  app.innerHTML=`<div class="hero"><div class="logo">🛋️</div><h1>Duelo Deco</h1><div class="sub">Dos personas. Una casa. Solo una sabe decorar.</div></div>
  <div class="card"><b>Cómo se juega</b><ol class="small" style="padding-left:18px;margin:6px 0;line-height:1.5">
- <li>Cada uno elige su casa base.</li><li>5 niveles: salón, dormitorio, cocina-comedor, baño y terraza.</li>
+ <li>Cada uno elige su casa base y la amuebla con <b>muebles reales a escala</b>.</li><li>5 niveles: salón, dormitorio, cocina-comedor, baño y terraza.</li>
  <li>Cada nivel tiene presupuesto, un <b>reto</b> y un <b>evento sorpresa</b>.</li>
  <li>Al entregar, el otro puntúa tu diseño (60 pts) y <b>Don Cojín</b>, crítico implacable, pone el resto (40 pts).</li>
  <li>Cuanto mejor la nota, más presupuesto en el siguiente nivel. 💸</li></ol></div>
@@ -624,8 +724,8 @@ function vHome(app){
  app.querySelectorAll('.home').forEach(b=>b.onclick=()=>{sel=b.dataset.h;app.querySelectorAll('.home').forEach(x=>x.classList.toggle('sel',x===b));const g=$('#go');g.disabled=false;g.textContent=`Me quedo con ${HOMES[sel].n} →`;beep(700)});
  $('#go').onclick=()=>{if(sel){send('home',{home:sel});coin()}};
 }
-function demoItems(k){const m={industrial:['sofa_chester','lamp_arc','shelf_metal'],nordico:['sofa_nord','lamp_paper','monstera'],mediterraneo:['sofa_lino','olive','mirror_sun'],rustico:['arm_leather','shelf_oak','sunflower'],japandi:['sofa_lino','bamboo','lamp_paper'],glam:['sofa_velvet','chandelier','palm'],boho:['sofa_terra','arm_rattan','monstera']}[k];
- const pos=[[40,92],[80,88],[12,90]];return m.map((id,i)=>{const it=ITEM[id];return {u:'d'+i,id,x:pos[i][0],y:it.pl==='c'?(it.sz*aspect(it)/.8):pos[i][1],s:1}})}
+function demoItems(k){const m={industrial:['chester','shelf_steel_big','pend_black','rug_geo'],nordico:['msofa_grey','shelf_oak','ceil_globe','rug_berber'],mediterraneo:['msofa_sand','plant_ficus','pend_rattan','rug_jute'],rustico:['sofa_painted','cab_vintage','lantern_chand','rug_persian'],japandi:['msofa_sand','display_shelf','lamp_paper','rug_jute'],glam:['msofa_green','plant_big','chand1','rug_persian'],boho:['msofa_terra','plant_big','pend_rattan','rug_berber']}[k];
+ const pos=[[42,86],[85,80],[42,0],[42,97]];return m.map((id,i)=>{const it=ITEM[id];return {u:'d'+i,id,x:pos[i][0],y:it.pl==='c'?defaultY(it,0):pos[i][1],s:1}})}
 
 function vIntro(L){
  const app=$('#app');const lv=LEVELS[L],ek=eventFor(GAME,L),ev=EVENTS[ek];const b=budgetFor(ME,L);
@@ -673,7 +773,7 @@ function drawScene(){
   if(ED.sel!==u){ED.sel=u;sc.querySelectorAll('.it').forEach(x=>x.classList.toggle('sel',x.dataset.u===u));drawTools();beep(600,.03)}
   const r=sc.getBoundingClientRect();const ox=e.clientX-(o.x/100*r.width),oy=e.clientY-(o.y/100*r.height);
   el.setPointerCapture(e.pointerId);
-  const mv=ev=>{o.x=clamp((ev.clientX-ox)/r.width*100,2,98);o.y=clamp((ev.clientY-oy)/r.height*100,8,100);el.style.left=o.x+'%';el.style.top=o.y+'%';if(ITEM[o.id].pl!=='r')el.style.zIndex=10+Math.round(o.y*10)};
+  const mv=ev=>{o.x=clamp((ev.clientX-ox)/r.width*100,2,98);o.y=clamp((ev.clientY-oy)/r.height*100,4,100);const it2=ITEM[o.id];el.style.left=o.x+'%';el.style.top=o.y+'%';el.style.width=itemW(it2,o)+'%';if(!'rw'.includes(it2.pl))el.style.zIndex=10+Math.round(o.y*10)+(it2.pl==='s'?6:0)};
   const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);persist()};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  });
@@ -696,18 +796,18 @@ function drawCat(){
  const L=ED.L;
  if(ED.tab==='wall'||ED.tab==='floor'){
   const src=ED.tab==='wall'?WALLS:FLOORS;const h=HOMES[P[ME].home];const def=ED.tab==='wall'?h.wall:defaultFloor(h,L);
-  c.innerHTML=Object.entries(src).filter(([k,o])=>!o.lv||o.lv.includes(L)||k===def).map(([k,o])=>`<button class="item sw ${ED.d[ED.tab]===k?'cur':''}" data-k="${k}"><div class="pic" style="${bgCss(o)}"></div>${o.t?'<span class="trend">🔥</span>':''}<div class="nm">${o.n}</div><div class="pr">${k===def?'<span class="small">De serie</span>':eur(surfPrice(o,L))}</div><div class="small mute">${o.st.map(s=>STYLES[s]||(s==='all'?'Neutro':'Kitsch')).join(', ')}</div></button>`).join('');
+  c.innerHTML=Object.entries(src).filter(([k,o])=>!o.lv||o.lv.includes(L)||k===def).map(([k,o])=>`<button class="item sw ${ED.d[ED.tab]===k?'cur':''}" data-k="${k}"><div class="pic" style="${swatch(ED.tab,k)}"></div>${o.t?'<span class="trend">🔥</span>':''}<div class="nm">${o.n}</div><div class="pr">${k===def?'<span class="small">De serie</span>':eur(surfPrice(o,L))}</div><div class="small mute">${o.st.map(s=>STYLES[s]||(s==='all'?'Neutro':'Kitsch')).join(', ')}</div></button>`).join('');
   c.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const prev=ED.d[ED.tab];ED.d[ED.tab]=k;if(spentOf(ED.d,L,ME)>ED.budget){ED.d[ED.tab]=prev;noMoney(b);return}coin();persist();drawScene();drawCat();drawMoney()});
   return;
  }
  const list=Object.values(ITEM).filter(it=>it.tab===ED.tab&&it.lv.includes(L)).sort((a,b)=>a.p-b.p);
- c.innerHTML=list.map(it=>{const p=priceOf(it,L,ME);const own=ED.d.items.filter(o=>o.id===it.id).length;return `<button class="item" data-id="${it.id}">${own?`<span class="owned">x${own}</span>`:''}${it.t?'<span class="trend">🔥</span>':''}<div class="pic">${itemSVG(it).svg}</div><div class="nm">${it.n}</div><div class="pr">${p?eur(p):'Gratis'}${p!==it.p?`<span class="old">${eur(it.p)}</span>`:''}</div><div class="st">${stars(it.s)} <span class="mute">${it.s.toFixed(1)}</span></div></button>`}).join('');
+ c.innerHTML=list.map(it=>{const p=priceOf(it,L,ME);const own=ED.d.items.filter(o=>o.id===it.id).length;return `<button class="item" data-id="${it.id}">${own?`<span class="owned">x${own}</span>`:''}${it.t?'<span class="trend">🔥</span>':''}<div class="pic">${imgTag(it)}</div><div class="nm">${it.n}</div><div class="pr">${p?eur(p):'Gratis'}${p!==it.p?`<span class="old">${eur(it.p)}</span>`:''}</div><div class="st">${stars(it.s)} <span class="mute">${it.s.toFixed(1)}</span></div></button>`}).join('');
  c.querySelectorAll('.item').forEach(b=>b.onclick=()=>showItem(ITEM[b.dataset.id]));
 }
 function noMoney(el){el?.classList.add('shake');setTimeout(()=>el?.classList.remove('shake'),400);buzz([30,30,30]);beep(180,.2,'sawtooth',.04);toast('💸 No te llega el presupuesto. Vende algo o elige otra cosa.')}
 function showItem(it,owned){
  const p=priceOf(it,ED.L,ME);
- const o=overlay(`<div class="row"><div style="width:120px;flex:none;background:radial-gradient(circle,#f3ece0,#fff 70%);border-radius:14px;padding:8px">${itemSVG(it).svg.replace('<svg','<svg style="width:100%;height:auto;max-height:110px"')}</div><div class="grow"><h3>${it.n}</h3><div class="small mute">${it.shop}</div><div class="money">${p?eur(p):'Gratis'}</div><div class="st" style="color:#b8860b">${stars(it.s)} <b>${it.s.toFixed(1)}</b> <span class="small mute">(${30+hash(it.id)%900} reseñas)</span></div><div class="small" style="margin-top:4px">${it.st.map(s=>`<span class="pill">${STYLES[s]||(s==='all'?'Combina con todo':'Kitsch 🤡')}</span>`).join(' ')} ${it.t?'<span class="pill">🔥 Tendencia 2026</span>':''}</div></div></div>
+ const o=overlay(`<div class="row"><div style="width:120px;flex:none;background:radial-gradient(circle,#f3ece0,#fff 70%);border-radius:14px;padding:8px"><img src="${imgURL(it.img)}" style="width:100%;max-height:130px;object-fit:contain"><div class="small mute center">${meta(it).w.toFixed(2)} m de ancho</div></div><div class="grow"><h3>${it.n}</h3><div class="small mute">${it.shop}</div><div class="money">${p?eur(p):'Gratis'}</div><div class="st" style="color:#b8860b">${stars(it.s)} <b>${it.s.toFixed(1)}</b> <span class="small mute">(${30+hash(it.id)%900} reseñas)</span></div><div class="small" style="margin-top:4px">${it.st.map(s=>`<span class="pill">${STYLES[s]||(s==='all'?'Combina con todo':'Kitsch 🤡')}</span>`).join(' ')} ${it.t?'<span class="pill">🔥 Tendencia 2026</span>':''}</div></div></div>
  <div style="margin-top:10px">${reviews(it).map(r=>`<div class="rev"><span style="color:#b8860b">${stars(r.s)}</span> “${r.t}”<br><b>— ${r.a}</b></div>`).join('')}</div>
  ${owned?'':`<button class="btn acc" id="buy" style="margin-top:10px">Añadir a mi ${LEVELS[ED.L].n.toLowerCase()} · ${p?eur(p):'Gratis'}</button>`}<button class="btn ghost" style="margin-top:8px" onclick="closeOv()">Cerrar</button>`);
  if(!owned)o.querySelector('#buy').onclick=()=>{if(buy(it))closeOv();else noMoney(o.querySelector('#buy'))};
@@ -716,7 +816,7 @@ function buy(it,pos={}){
  const L=ED.L;const p=priceOf(it,L,ME);
  if(spentOf(ED.d,L,ME)+p>ED.budget){noMoney();return false}
  const n=ED.d.items.length;
- let y=it.pl==='r'?94:it.pl==='w'?(it.id.startsWith('curtain')?62:44):it.pl==='c'?(it.sz*aspect(it)/.8+1):80+(n%4)*4;
+ let y=defaultY(it,n);
  const o={u:rnd(),id:it.id,x:pos.x??(30+(n*17)%45),y:pos.y??y,s:pos.s||1,fl:pos.fl,pp:p};
  ED.d.items.push(o);ED.sel=o.u;coin();buzz(15);persist();drawScene();drawCat();drawMoney();
  toast(`🛒 ${esc(it.n)} añadido`,false,1500,'tbuy');return true;
@@ -820,15 +920,17 @@ function vMenu(){
  const o=overlay(`<h3>Partida</h3>${sum}<p class="small mute">Conexión: <span class="dot ${online?'on':''}"></span> ${online?'en línea':'reconectando…'}${outbox.length?` · ${outbox.length} pendiente(s) de enviar`:''}</p>
  <button class="btn ghost" id="share">📲 Compartir enlace</button>
  <button class="btn ghost" style="margin-top:8px" id="sw">🔁 Cambiar de jugador (${OTHER(ME)})</button>
+ <button class="btn ghost" style="margin-top:8px" id="intro">🎬 Ver la intro</button>
  <button class="btn ghost" style="margin-top:8px" id="ng">🆕 Nueva partida</button>
  <button class="btn" style="margin-top:8px" onclick="closeOv()">Cerrar</button>`);
  o.querySelector('#share').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'Duelo Deco',text:'¿Quién decora mejor? Entra y elige "Loser" 💅',url});else{await navigator.clipboard.writeText(url);toast('Enlace copiado 📋')}}catch(e){}};
  o.querySelector('#sw').onclick=()=>{if(!confirm('¿Seguro? Solo si estás en el móvil equivocado.'))return;ME=OTHER(ME);localStorage.setItem('dd_me_'+ROOM+PK,ME);closeOv();curKey=null;route()};
- o.querySelector('#ng').onclick=newGame;
+ o.querySelector('#ng').onclick=newGame;o.querySelector('#intro').onclick=()=>{closeOv();showIntro()};
 }
 
 /* ---------------------- START ---------------------- */
 rebuild();connect();
+if(!localStorage.getItem('dd_intro_seen'))showIntro();
 setInterval(()=>{if(outbox.length)flush()},6000);
 </script>
 </body>
