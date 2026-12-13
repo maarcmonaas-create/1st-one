@@ -33,12 +33,16 @@ button{font:inherit;cursor:pointer;border:0}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .who button{border-radius:20px;padding:22px 8px;color:#fff;font-weight:800;font-size:22px;font-family:'Fraunces',serif;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 .who button span{display:block;font-size:40px}
+.who button img{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 8px;border:4px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.avi{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.avi.big{width:72px;height:72px;border-width:3px}
+.donimg{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #d4a017}
 .who button small{display:block;font-family:'DM Sans';font-weight:500;font-size:12px;opacity:.9;margin-top:4px}
 /* homes */
 .homes{display:grid;gap:12px}
 .home{display:flex;gap:12px;align-items:stretch;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;width:100%}
 .home.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(196,97,58,.2)}
-.home .thumb{width:118px;flex:none;border-radius:12px;overflow:hidden}
+.home{flex-direction:column;padding:0;overflow:hidden}.home .photo{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}.home .txt{padding:10px 12px 12px}
 .home b{font-family:'Fraunces';font-size:17px}
 /* topbar */
 .top{position:sticky;top:0;z-index:50;background:var(--bg);padding:6px 0 8px;margin:-12px 0 0}
@@ -102,12 +106,13 @@ button{font:inherit;cursor:pointer;border:0}
 .chips button.on{background:var(--ink);color:#fff}
 textarea,input{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
 /* event card */
-.evcard{perspective:900px;height:190px;margin:12px 0}
+.evcard{perspective:900px;width:min(62vw,230px);aspect-ratio:2/3;margin:14px auto 6px}
 .evinner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
 .evcard.flip .evinner{transform:rotateY(180deg)}
 .evface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
 .evback{background:repeating-linear-gradient(45deg,#2a211b 0 14px,#3a2e25 14px 28px);color:#fff;font-family:'Fraunces';font-size:22px}
-.evfront{transform:rotateY(180deg);background:linear-gradient(135deg,#fff6e6,#ffe3d3);border:2px solid var(--acc)}
+.evfront{transform:rotateY(180deg);padding:0;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.3)}.evfront img{width:100%;height:100%;object-fit:cover}.evback{box-shadow:0 12px 30px rgba(0,0,0,.3);border:6px solid #f6f1e9}
+.evtxt{text-align:center;opacity:0;transform:translateY(8px);transition:.5s .6s}.evtxt.on{opacity:1;transform:none}
 .evfront .e{font-size:44px}.evfront h3{font-size:20px}
 /* score */
 .score{font-family:'Fraunces';font-weight:800;font-size:40px;line-height:1}
@@ -172,6 +177,8 @@ const PK=QS.get('p')||''; // solo para pruebas en el mismo navegador
 const PLAYERS=['Winner','Loser'];
 const OTHER=w=>w==='Winner'?'Loser':'Winner';
 const EMO={Winner:'👑',Loser:'💅'};
+const av=(w,big)=>`<img class="avi ${big?'big':''}" src="art/av_${w}.webp" alt="${w}">`;
+const DON='<img class="donimg" src="art/don.webp" alt="Don Cojín">';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -637,7 +644,7 @@ let actx;function beep(f=660,d=.08,type='sine',v=.05){try{actx=actx||new (window
 const coin=()=>{beep(880,.07,'square',.03);setTimeout(()=>beep(1320,.12,'square',.03),70)};
 const buzz=(p=40)=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function notify(m){
- const n=`<b class="${m.from[0]}">${m.from} ${EMO[m.from]}</b>`;
+ const n=`<b class="${m.from[0]}">${av(m.from)} ${m.from}</b>`;
  if(m.type==='taunt'){toast(`${n}: ${esc(m.txt)}`,true,4200);buzz([60,40,60]);beep(520,.15,'triangle')}
  if(m.type==='join')toast(`${n} ha entrado en la partida 👀`);
  if(m.type==='home')toast(`${n} ha elegido: ${HOMES[m.home]?.e} ${HOMES[m.home]?.n}`);
@@ -650,16 +657,16 @@ function closeOv(){$('#ov')?.remove()}
 function confetti(n=160){const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#c4613a','#6b7a4b','#d4a017','#2f6fb0','#d14d72','#f6f1e9'];const ps=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6,c:cols[Math.random()*6|0],a:Math.random()*6}));let f=0;(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-4,-2,8+p.r,5);x.restore()});if(++f<260)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
 function stars(s){return '★'.repeat(Math.round(s))+'☆'.repeat(5-Math.round(s))}
 function lvDots(cur){let s='<div class="lvdots">';for(let l=1;l<=NLV;l++)s+=`<i class="${l<cur?'d':l===cur?'c':''}"></i>`;return s+'</div>'}
-function header(){return `<div class="row small mute" style="justify-content:space-between;margin:2px 0 4px"><span><span class="dot ${online?'on':''}"></span> Sala ${esc(ROOM.slice(-6))}</span><span class="${ME?.[0]||''}"><b>${ME||''} ${EMO[ME]||''}</b></span></div>`}
+function header(){return `<div class="row small mute" style="justify-content:space-between;margin:2px 0 4px"><span><span class="dot ${online?'on':''}"></span> Sala ${esc(ROOM.slice(-6))}</span><span class="${ME?.[0]||''}"><b>${ME?av(ME):''} ${ME||''}</b></span></div>`}
 
 /* ---------------------- INTRO ---------------------- */
 function showIntro(done){
  const strip=['chester','msofa_green','arm_leather_terra','plant_big','lamp_arc','bed_oak','kit_sage','tub_white','chand1','marm_mustard','cab_vintage','lounger','table_marble','plant_ficus','mirror_sun','rocking'];
  const S=[
   `<div class="stage" id="istage"></div><h1>Érase una vez una casa vacía…</h1><p>…dos personas con muy buen gusto (dicen) y una pregunta que lleva demasiado tiempo sin respuesta.</p>`,
-  `<h1>¿Quién decora mejor?</h1><div class="vsx"><div class="bgW">👑<br>Winner</div><span>VS</span><div class="bgL">💅<br>Loser</div></div><p>Hoy se decide, de una vez por todas y con pruebas gráficas, quién tiene la última palabra en la decoración de la casa.</p>`,
+  `<h1>¿Quién decora mejor?</h1><div class="vsx"><div class="bgW"><img src="art/av_Winner.webp" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;border:3px solid #fff">Winner 👑</div><span>VS</span><div class="bgL"><img src="art/av_Loser.webp" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;border:3px solid #fff">Loser 💅</div></div><p>Hoy se decide, de una vez por todas y con pruebas gráficas, quién tiene la última palabra en la decoración de la casa.</p>`,
   `<h1>Muebles de verdad</h1><div class="strip"><div class="rail">${[...strip,...strip].map(k=>`<img src="${imgURL(k)}">`).join('')}</div></div><p>Más de 140 piezas reales: sofás Chesterfield, butacas Luis XV, lámparas de araña, cocinas, bañeras exentas… cada una con su <b>precio</b>, sus <b>estrellas</b> y sus <b>reseñas</b>. Todo a escala real.</p>`,
-  `<div style="font-size:84px">🧐</div><h1>Te presento a Don Cojín</h1><p>Crítico de interiores. 40 años de experiencia y cero paciencia. Juzga el estilo, si cumples el reto, la distribución y si has comprado con cabeza.</p><p>Él pone <b>40</b> de los 100 puntos de cada nivel. Los otros <b>60</b> los pone tu pareja… con todo el rencor que quiera.</p>`,
+  `<img src="art/don.webp" style="width:min(62vw,240px);border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.4);border:4px solid #d4a017"><h1>Te presento a Don Cojín</h1><p>Crítico de interiores. 40 años de experiencia y cero paciencia. Juzga el estilo, si cumples el reto, la distribución y si has comprado con cabeza.</p><p>Él pone <b>40</b> de los 100 puntos de cada nivel. Los otros <b>60</b> los pone tu pareja… con todo el rencor que quiera.</p>`,
   `<h1>Las reglas</h1><div class="rules">🏠 Cada uno elige su <b>casa base</b>, con su estilo.<br>🛋️ <b>5 habitaciones</b>: salón, dormitorio, cocina, baño y terraza.<br>💶 Cada una con su <b>presupuesto</b>: cuanto mejor la nota, más dinero para la siguiente.<br>🃏 Un <b>evento sorpresa</b> por nivel (rebajas, la suegra, contrarreloj…).<br>🎯 Un <b>reto</b> y un consejo de interiorista real.<br>👆 <b>Arrastra</b> los muebles: cuanto más abajo, más cerca y más grandes se ven.<br>💬 Y puedes mandar <b>pullas</b> que vibran en el móvil del otro.</div>`
  ];
  const el=document.createElement('div');el.className='intro';
@@ -713,13 +720,13 @@ function vLogin(app){
  <li>Al entregar, el otro puntúa tu diseño (60 pts) y <b>Don Cojín</b>, crítico implacable, pone el resto (40 pts).</li>
  <li>Cuanto mejor la nota, más presupuesto en el siguiente nivel. 💸</li></ol></div>
  <h3 class="center" style="margin-top:16px">¿Quién eres?</h3>
- <div class="who"><button class="bgW" data-w="Winner"><span>👑</span>Winner<small>El que va a ganar</small></button><button class="bgL" data-w="Loser"><span>💅</span>Loser<small>(el nombre no lo elegí yo)</small></button></div>`;
+ <div class="who"><button class="bgW" data-w="Winner"><img src="art/av_Winner.webp">Winner 👑<small>El que va a ganar</small></button><button class="bgL" data-w="Loser"><img src="art/av_Loser.webp">Loser 💅<small>(el nombre no lo elegí yo)</small></button></div>`;
  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ME=b.dataset.w;localStorage.setItem('dd_me_'+ROOM+PK,ME);buzz();send('join');curKey=null;route()});
 }
 function vHome(app){
  let sel=null;
  app.innerHTML=header()+`<h2>Elige tu casa base</h2><p class="mute small">Cada casa tiene un estilo propio. Don Cojín premia que seas fiel a él (o que lo mezcles con gracia).</p>
- <div class="homes">${Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}"><div class="thumb mini">${sceneHTML({wall:h.wall,floor:h.floor,items:demoItems(k)},1,k)}</div><div><b>${h.e} ${h.n}</b><div class="small mute">${h.d}</div><div class="small" style="margin-top:4px"><span class="pill">${STYLES[h.st]}</span> <span class="pill">x${h.mult} 💰</span></div><div class="small" style="margin-top:4px">⭐ ${h.perk}</div></div></button>`).join('')}</div>
+ <div class="homes">${Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}"><img class="photo" src="art/casa_${k}.webp" alt=""><div class="txt"><b>${h.e} ${h.n}</b><div class="small mute">${h.d}</div><div class="small" style="margin-top:4px"><span class="pill">${STYLES[h.st]}</span> <span class="pill">x${h.mult} 💰</span></div><div class="small" style="margin-top:4px">⭐ ${h.perk}</div></div></button>`).join('')}</div>
  <div style="position:sticky;bottom:12px;margin-top:12px"><button class="btn acc" id="go" disabled>Elige una casa</button></div>`;
  app.querySelectorAll('.home').forEach(b=>b.onclick=()=>{sel=b.dataset.h;app.querySelectorAll('.home').forEach(x=>x.classList.toggle('sel',x===b));const g=$('#go');g.disabled=false;g.textContent=`Me quedo con ${HOMES[sel].n} →`;beep(700)});
  $('#go').onclick=()=>{if(sel){send('home',{home:sel});coin()}};
@@ -729,13 +736,13 @@ function demoItems(k){const m={industrial:['chester','shelf_steel_big','pend_bla
 
 function vIntro(L){
  const app=$('#app');const lv=LEVELS[L],ek=eventFor(GAME,L),ev=EVENTS[ek];const b=budgetFor(ME,L);
- const prev=L>1?P[ME].sub[L-1]:null;
+ const prev=L>1?P[ME].sub[L-1]:null;new Image().src=`art/ev_${ek}.webp`;
  app.innerHTML=header()+lvDots(L)+`<div class="center"><div style="font-size:60px">${lv.e}</div><div class="mute small">NIVEL ${L} DE ${NLV}</div><h1 style="font-size:36px">${lv.n}</h1>
  <div class="money" style="font-size:30px">${eur(b)}</div><div class="small mute">de presupuesto${prev?` (incluye bonus de ${eur(b-Math.round(lv.base*HOMES[P[ME].home].mult)-(ek==='herencia'?250:0)-(L===5&&P[ME].home==='mediterraneo'?300:0))} por tu nota y lo que ahorraste)`:''}</div></div>
- <div class="evcard" id="evc"><div class="evinner"><div class="evface evback">🃏<br>Toca para descubrir<br>el evento sorpresa</div><div class="evface evfront"><div class="e">${ev.e}</div><h3>${ev.n}</h3><div class="small">${ev.d}</div></div></div></div>
+ <div class="evcard" id="evc"><div class="evinner"><div class="evface evback">🃏<br>Toca para descubrir<br>el evento sorpresa</div><div class="evface evfront"><img src="art/ev_${ek}.webp" alt=""></div></div></div><div class="evtxt" id="evt"><h3>${ev.e} ${ev.n}</h3><div class="small">${ev.d}</div></div>
  <div class="reto">🎯 <b>Reto:</b> ${lv.reto}</div><div class="tip">💡 <b>Tip de interiorista:</b> ${lv.tip}</div>
  <button class="btn acc" id="go" style="margin-top:8px" disabled>Descubre el evento primero</button>`;
- $('#evc').onclick=()=>{if($('#evc').classList.contains('flip'))return;$('#evc').classList.add('flip');beep(400,.1,'triangle');setTimeout(()=>{beep(900,.2,'triangle');buzz(50)},500);const g=$('#go');g.disabled=false;g.textContent='¡A decorar! 🎨'};
+ $('#evc').onclick=()=>{if($('#evc').classList.contains('flip'))return;$('#evc').classList.add('flip');$('#evt').classList.add('on');beep(400,.1,'triangle');setTimeout(()=>{beep(900,.2,'triangle');buzz(50)},500);const g=$('#go');g.disabled=false;g.textContent='¡A decorar! 🎨'};
  $('#go').onclick=()=>{const l=loc();l.intro[L]=1;if(ek==='reloj'&&!l.timer[L])l.timer[L]=Date.now();saveLoc(l);curKey=null;route()};
 }
 
@@ -842,7 +849,7 @@ function vWait(L,what){
  const app=$('#app');const O=OTHER(ME);
  const ph=what==='sub'?[`${O} sigue decorando su ${LEVELS[L].n.toLowerCase()}…`,'Seguro que está poniendo otro cojín.','Mientras tanto, mándale una pulla 💬']:[`${O} está puntuando tu ${LEVELS[L].n.toLowerCase()}…`,'Ojalá sea justa/o. (No lo será).','Puedes intentar sobornar con una pulla 💬'];
  const mine=P[ME].sub[L];
- app.innerHTML=header()+lvDots(L)+`<div class="wait"><div class="big">${what==='sub'?'🪚':'🧐'}</div><h2>${ph[0]}</h2><p class="mute">${ph[1]}<br>${ph[2]}</p></div>
+ app.innerHTML=header()+lvDots(L)+`<div class="wait"><div class="big">${what==='sub'?av(OTHER(ME),1):DON.replace('donimg','avi big')}</div><h2>${ph[0]}</h2><p class="mute">${ph[1]}<br>${ph[2]}</p></div>
  ${mine?`<div class="card"><b>Tu ${LEVELS[L].n.toLowerCase()} entregado</b><div class="mini" style="margin-top:8px">${sceneHTML(mine.d,L,P[ME].home)}</div><p class="small mute">Don Cojín ya lo ha visto… pero su veredicto se revela al final del nivel. 🤐</p></div>`:''}
  ${!P[O].home?`<p class="center small mute">(${O} aún no ha entrado o no ha elegido casa. ¡Mándale el enlace!)</p>`:''}`;
 }
@@ -870,7 +877,7 @@ function vRate(L){
 function vResults(L){
  const app=$('#app');const O=OTHER(ME);
  const card=who=>{const s=P[who].sub[L],r=P[OTHER(who)].rate[L],a=s.auto;const sc=levelScore(who,L);
-  return `<div class="card" style="padding:10px;border-top:5px solid var(--${who[0]})"><div class="row" style="justify-content:space-between"><b class="${who[0]}">${who} ${EMO[who]}</b>${crown===who?'<span class="crown">👑</span>':''}</div>
+  return `<div class="card" style="padding:10px;border-top:5px solid var(--${who[0]})"><div class="row" style="justify-content:space-between"><b class="${who[0]}">${av(who)} ${who}</b>${crown===who?'<span class="crown">👑</span>':''}</div>
   <div class="mini" style="margin:6px 0">${sceneHTML(s.d,L,P[who].home)}</div>
   <div class="score count" data-v="${sc}">0</div><div class="small mute">puntos</div>
   <div class="part"><span>❤️ Pareja</span><b>${r.r.reduce((x,y)=>x+y)*3}/60</b></div><div class="small mute">${r.r.map(v=>'⭐'.repeat(v)).join('<br>')}</div>
@@ -883,7 +890,7 @@ function vResults(L){
  const tW=total('Winner'),tL=total('Loser');
  app.innerHTML=header()+lvDots(L+1)+`<div class="center"><div class="small mute">RESULTADOS · NIVEL ${L}</div><h1>${LEVELS[L].e} ${LEVELS[L].n}</h1><h3>${crown?`Gana <span class="${crown[0]}">${crown} ${EMO[crown]}</span>`:'¡Empate técnico! 🤝'}</h3></div>
  <div class="vs">${card('Winner')}${card('Loser')}</div>
- ${['Winner','Loser'].map(w=>`<div class="don"><div class="av">🧐</div><div><b>Don Cojín sobre ${w}:</b><div class="small">${P[w].sub[L].auto.lines.map(esc).join(' ')}</div></div></div>`).join('')}
+ ${['Winner','Loser'].map(w=>`<div class="don">${DON}<div><b>Don Cojín sobre ${w}:</b><div class="small">${P[w].sub[L].auto.lines.map(esc).join(' ')}</div></div></div>`).join('')}
  <div class="card"><b>Marcador general</b>${['Winner','Loser'].map(w=>{const t=total(w);return `<div class="row" style="margin-top:6px"><b class="${w[0]}" style="width:80px">${w}</b><div class="bar grow"><i style="width:${Math.round(t/(NLV*100)*100)}%;background:var(--${w[0]})"></i></div><b style="width:40px;text-align:right">${t}</b></div>`}).join('')}
  ${L<NLV?`<p class="small mute" style="margin-bottom:0">Tu presupuesto para ${LEVELS[L+1].n.toLowerCase()}: <b>${eur(budgetFor(ME,L+1))}</b></p>`:''}</div>
  <button class="btn acc" id="next">${L<NLV?`Siguiente: ${LEVELS[L+1].e} ${LEVELS[L+1].n} →`:'Ver el veredicto final 🏆'}</button>`;
@@ -896,8 +903,8 @@ function vResults(L){
 function vFinal(app){
  const tW=total('Winner'),tL=total('Loser');const win=tW===tL?null:tW>tL?'Winner':'Loser';const lose=win?OTHER(win):null;
  const best=w=>{let b=1;for(let L=2;L<=NLV;L++)if(levelScore(w,L)>levelScore(w,b))b=L;return b};
- app.innerHTML=header()+`<div class="hero"><div class="logo">${win?'🏆':'🤝'}</div><div class="small mute">VEREDICTO FINAL</div><h1>${win?`<span class="${win[0]}">${win} ${EMO[win]}</span>`:'¡Empate!'}</h1><div class="sub">${win?'decora mejor. Es oficial. Hay pruebas.':'Tendréis que decorar juntos. Qué horror.'}</div></div>
- <div class="vs">${['Winner','Loser'].map(w=>`<div class="card center" style="border-top:5px solid var(--${w[0]})"><b class="${w[0]}">${w} ${EMO[w]}</b><div class="score">${total(w)}</div><div class="small mute">de ${NLV*100}</div><div class="small">Mejor nivel: ${LEVELS[best(w)].e} ${LEVELS[best(w)].n}</div></div>`).join('')}</div>
+ app.innerHTML=header()+`<div class="hero">${win?`<img src="art/av_${win}.webp" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.25)"><div class="logo" style="margin-top:-30px">🏆</div>`:'<div class="logo">🤝</div>'}<div class="small mute">VEREDICTO FINAL</div><h1>${win?`<span class="${win[0]}">${win} ${EMO[win]}</span>`:'¡Empate!'}</h1><div class="sub">${win?'decora mejor. Es oficial. Hay pruebas.':'Tendréis que decorar juntos. Qué horror.'}</div></div>
+ <div class="vs">${['Winner','Loser'].map(w=>`<div class="card center" style="border-top:5px solid var(--${w[0]})">${av(w,1)}<br><b class="${w[0]}">${w} ${EMO[w]}</b><div class="score">${total(w)}</div><div class="small mute">de ${NLV*100}</div><div class="small">Mejor nivel: ${LEVELS[best(w)].e} ${LEVELS[best(w)].n}</div></div>`).join('')}</div>
  ${win?`<div class="contract"><b>📜 Contrato vinculante</b><br><br>Yo, <b>${lose}</b>, reconozco ante notario (Don Cojín) que <b>${win}</b> tiene mejor gusto decorando, y le cedo la última palabra en la decoración de nuestra casa durante un año, salvo veto justificado con un cojín bonito.<br><br><span class="small">Firmado: ${lose} ✍️ &nbsp;·&nbsp; Testigo: el gato del vecino 🐈</span></div>`:''}
  <h3 style="margin-top:16px">Galería de la casa</h3>
  ${[1,2,3,4,5].map(L=>`<div class="card"><b>${LEVELS[L].e} ${LEVELS[L].n}</b><div class="vs" style="margin-top:6px">${['Winner','Loser'].map(w=>`<div class="mini"><div class="small"><b class="${w[0]}">${w}</b> · ${levelScore(w,L)} pts</div>${sceneHTML(P[w].sub[L].d,L,P[w].home)}</div>`).join('')}</div></div>`).join('')}
