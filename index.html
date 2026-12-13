@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a211b">
+<title>Duelo Deco · ¿Quién decora mejor?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e9;--card:#fffdf9;--ink:#2a211b;--mute:#7b6e63;--line:#e6ddd0;--acc:#c4613a;--ol:#6b7a4b;--W:#2f6fb0;--L:#d14d72;--gold:#d4a017}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:.2em 0;line-height:1.1}
+button{font:inherit;cursor:pointer;border:0}
+#app{max-width:560px;margin:0 auto;padding:12px 12px 90px}
+.btn{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;width:100%;font-size:16px;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.acc{background:var(--acc)}.btn.ol{background:var(--ol)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.mute{color:var(--mute)}.small{font-size:13px}.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#efe7da}
+.W{color:var(--W)}.L{color:var(--L)}.bgW{background:var(--W)!important;color:#fff}.bgL{background:var(--L)!important;color:#fff}
+/* hero */
+.hero{text-align:center;padding:26px 6px 6px}
+.hero h1{font-size:44px;font-weight:800;letter-spacing:-1px}
+.hero .sub{font-size:16px;color:var(--mute)}
+.logo{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.who button{border-radius:20px;padding:22px 8px;color:#fff;font-weight:800;font-size:22px;font-family:'Fraunces',serif;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.who button span{display:block;font-size:40px}
+.who button small{display:block;font-family:'DM Sans';font-weight:500;font-size:12px;opacity:.9;margin-top:4px}
+/* homes */
+.homes{display:grid;gap:12px}
+.home{display:flex;gap:12px;align-items:stretch;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;width:100%}
+.home.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(196,97,58,.2)}
+.home .thumb{width:118px;flex:none;border-radius:12px;overflow:hidden}
+.home b{font-family:'Fraunces';font-size:17px}
+/* topbar */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);padding:6px 0 8px;margin:-12px 0 0}
+.top .lv{font-family:'Fraunces';font-weight:800;font-size:20px}
+.money{font-family:'Fraunces';font-weight:800;font-size:22px}
+.money.neg{color:#c0392b}
+.chip{font-size:12px;background:#2a211b;color:#fff;border-radius:99px;padding:4px 10px;display:inline-flex;gap:4px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block}.dot.on{background:#3bb26b}
+/* scene */
+.scene{position:relative;width:100%;aspect-ratio:5/4;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px rgba(60,40,20,.18);container-type:inline-size}
+.scene .wall{position:absolute;left:0;right:0;top:0;height:60%}
+.scene .floor{position:absolute;left:0;right:0;bottom:0;height:40%}
+.scene .floor:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 45%,rgba(255,255,255,.06))}
+.scene .skirt{position:absolute;left:0;right:0;top:59%;height:1.6%;background:rgba(255,255,255,.75);box-shadow:0 2px 3px rgba(0,0,0,.15)}
+.scene .win{position:absolute;pointer-events:none}
+.scene .it{position:absolute;transform:translate(-50%,-100%);touch-action:none}
+.scene .it svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.scene .it.rug svg{filter:none}
+.scene .it.sel{outline:2px dashed var(--acc);outline-offset:3px;border-radius:6px}
+.scene .it.flip svg{transform:scaleX(-1)}
+.scene .it.locked:after{content:"🔒";position:absolute;top:-6px;right:-6px;font-size:12px}
+.scene .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(0,0,0,.18)}
+.scene .empty{position:absolute;left:0;right:0;top:40%;text-align:center;color:rgba(0,0,0,.35);font-weight:700;pointer-events:none}
+.mini .scene{border-radius:12px;box-shadow:none}
+/* tools */
+.tools{display:flex;gap:6px;justify-content:center;margin:8px 0;min-height:42px}
+.tools button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.tools button.del{background:#fde8e3;border-color:#f3c3b6;color:#a23a1c}
+/* tabs & catalog */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.cat::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:#efe7da;border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+.tabs button.on{background:var(--ink);color:#fff}
+.cat{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 12px;scroll-snap-type:x mandatory}
+.item{flex:none;width:122px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left;position:relative}
+.item .pic{height:74px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,#f3ece0,#fff 70%);border-radius:10px;padding:4px}
+.item .pic svg{max-height:66px;max-width:100%;width:auto;height:auto}
+.item .nm{font-size:12.5px;font-weight:700;line-height:1.15;margin-top:6px;height:30px;overflow:hidden}
+.item .pr{font-family:'Fraunces';font-weight:800;font-size:16px}
+.item .st{font-size:11px;color:#b8860b}
+.item .owned{position:absolute;top:6px;left:6px;background:var(--ol);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
+.item .trend{position:absolute;top:6px;right:6px;font-size:11px}
+.item .old{text-decoration:line-through;color:var(--mute);font-size:11px;margin-left:4px;font-family:'DM Sans'}
+.item.sw .pic{height:60px}
+.item.cur{border:2px solid var(--acc)}
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(30,20,10,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s cubic-bezier(.2,.9,.3,1.2)}
+.overlay.mid{align-items:center;padding:16px}.overlay.mid .sheet{border-radius:22px}
+@keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes fade{from{opacity:0}}
+.rev{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.rev b{font-size:12px;color:var(--mute);font-weight:500}
+/* stars */
+.stars{display:flex;gap:4px}.stars button{font-size:30px;background:none;padding:0 2px;filter:grayscale(1);opacity:.35;transition:transform .15s}
+.stars button.on{filter:none;opacity:1;transform:scale(1.1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{background:#efe7da;border-radius:99px;padding:7px 11px;font-size:13px;font-weight:600}
+.chips button.on{background:var(--ink);color:#fff}
+textarea,input{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+/* event card */
+.evcard{perspective:900px;height:190px;margin:12px 0}
+.evinner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.evcard.flip .evinner{transform:rotateY(180deg)}
+.evface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+.evback{background:repeating-linear-gradient(45deg,#2a211b 0 14px,#3a2e25 14px 28px);color:#fff;font-family:'Fraunces';font-size:22px}
+.evfront{transform:rotateY(180deg);background:linear-gradient(135deg,#fff6e6,#ffe3d3);border:2px solid var(--acc)}
+.evfront .e{font-size:44px}.evfront h3{font-size:20px}
+/* score */
+.score{font-family:'Fraunces';font-weight:800;font-size:40px;line-height:1}
+.bar{height:8px;background:#eee3d4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width 1s}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crown{font-size:28px;animation:bob 1.6s infinite}
+.toastbox{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:400;width:min(92vw,480px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#2a211b;color:#fff;border-radius:16px;padding:12px 14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .35s cubic-bezier(.2,1.4,.4,1)}
+.toast.big{font-size:18px;text-align:center}
+@keyframes tin{from{transform:translateY(-30px) scale(.9);opacity:0}}
+.fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;box-shadow:0 8px 20px rgba(196,97,58,.45)}
+.fab.menu{right:auto;left:14px;background:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.3);font-size:22px}
+.wait{text-align:center;padding:30px 10px}
+.wait .big{font-size:70px;animation:spin 3s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(-12deg) scale(1.1)}}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tip{background:#eef0e6;border-left:4px solid var(--ol);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.reto{background:#fff3e8;border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.timer{font-family:'Fraunces';font-weight:800;color:#c0392b}
+.lvdots{display:flex;gap:5px;justify-content:center;margin:6px 0}.lvdots i{width:26px;height:6px;border-radius:9px;background:#e3d8c8}.lvdots i.d{background:var(--ol)}.lvdots i.c{background:var(--acc)}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:500}
+.don{display:flex;gap:10px;align-items:flex-start;background:#2a211b;color:#f6f1e9;border-radius:16px;padding:12px;margin:8px 0}
+.don .av{font-size:34px}
+.part{display:flex;justify-content:space-between;font-size:13px;margin:3px 0}
+.contract{border:2px dashed var(--ink);border-radius:14px;padding:14px;font-family:'Fraunces';font-size:16px;background:#fffaf0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toastbox" id="toasts"></div>
+<canvas id="conf"></canvas>
+<script>
+/* =====================================================================
+   DUELO DECO — juego de decoración para 2 (Winner vs Loser)
+   Sincronización: ntfy.sh (pub/sub público, sin registro) por "sala".
+   ?local=1 → modo prueba entre pestañas del mismo navegador.
+   ===================================================================== */
+const QS=new URLSearchParams(location.search);
+const ROOM=(QS.get('sala')||'duelodeco-wl-7q3k9xz2').replace(/[^-_A-Za-z0-9]/g,'').slice(0,60);
+const LOCAL=QS.has('local');
+const NTFY='https://ntfy.sh/'+ROOM;
+const LOAD_T=Date.now();
+const PK=QS.get('p')||''; // solo para pruebas en el mismo navegador
+const PLAYERS=['Winner','Loser'];
+const OTHER=w=>w==='Winner'?'Loser':'Winner';
+const EMO={Winner:'👑',Loser:'💅'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=()=>Math.random().toString(36).slice(2,9);
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const eur=n=>(Math.round(n)).toLocaleString('es-ES')+' €';
+
+/* ---------------------- DATOS: CASAS ---------------------- */
+const STYLES={nordico:'Nórdico',industrial:'Industrial',mediterraneo:'Mediterráneo',rustico:'Rústico',japandi:'Japandi',glam:'Glam / Art Déco',boho:'Boho',clasico:'Clásico'};
+const HOMES={
+ industrial:{n:'Loft industrial en Poblenou',e:'🏭',st:'industrial',mult:1,wall:'ladrillo',floor:'micro',win:'grid',d:'Techos de 4 m, ladrillo visto y ventanales de fábrica. 85 m².',perk:'Sin trampa ni cartón: presupuesto estándar.'},
+ nordico:{n:'Piso luminoso en Chamberí',e:'🌤️',st:'nordico',mult:1,wall:'blanco',floor:'roble',win:'simple',d:'Exterior, mucha luz y suelo de roble. 78 m².',perk:'Presupuesto estándar.'},
+ mediterraneo:{n:'Ático con terraza en Cádiz',e:'🌊',st:'mediterraneo',mult:.95,wall:'blanco',floor:'hidraulico',win:'arch',d:'Vistas al mar, arcos y baldosa hidráulica. 70 m² + terraza.',perk:'-5% presupuesto, pero +300 € en el nivel Terraza.'},
+ rustico:{n:'Casa de pueblo en Asturias',e:'🌲',st:'rustico',mult:1.1,wall:'arena',floor:'barro',win:'shutters',d:'Vigas de madera, piedra y contraventanas verdes. 120 m².',perk:'+10% presupuesto (la vida en el pueblo es más barata).'},
+ japandi:{n:'Estudio de 35 m² en Gràcia',e:'🍵',st:'japandi',mult:.85,wall:'arena',floor:'roble',win:'shoji',d:'Pequeño pero con encanto. Cada centímetro cuenta.',perk:'-15% presupuesto, pero Don Cojín da +3 si usas ≤10 objetos.'},
+ glam:{n:'Piso señorial en Salamanca',e:'💎',st:'glam',mult:1.2,wall:'azul',floor:'espiga',win:'tall',d:'Molduras, balcones y parquet en espiga. 140 m².',perk:'+20% presupuesto, pero Don Cojín es más exigente (-2).'},
+ boho:{n:'Casita blanca en Ibiza',e:'🌴',st:'boho',mult:1,wall:'terracota',floor:'terrazo',win:'round',d:'Paredes encaladas, fibras naturales y atardeceres.',perk:'Plantas un 20% más baratas.'}
+};
+
+/* ---------------------- DATOS: NIVELES ---------------------- */
+const LEVELS=[null,
+ {n:'Salón',a:'el',e:'🛋️',base:1600,tip:'Iluminación en capas: combina luz general, puntual y ambiental (3-5 fuentes a distintas alturas). Y que la alfombra no "flote": al menos las patas delanteras del sofá encima.',reto:'Ilumina en capas: al menos 3 fuentes de luz.',
+  rules:[['Hay sofá',3,h=>h('sofa')],['La alfombra ancla el salón',3,h=>h('rug')],['Algo verde',2,h=>h('plant')],['Arte en la pared',2,h=>h('art')||h('mirror')]],
+  retoF:(h)=>Math.min(1,h('light')/3)},
+ {n:'Dormitorio',a:'el',e:'🛏️',base:1300,tip:'Dormitorio: menos es más. Mesitas a ambos lados, luz cálida y textiles naturales (lino, algodón). Los tonos tierra y el verde oliva son tendencia en 2026.',reto:'Dormitorio zen: una cama y como mucho 8 objetos en total.',
+  rules:[['Hay cama',4,h=>h('bed')],['Mesita de noche',2,h=>h('night')],['Luz de lectura',2,h=>h('light')],['Textiles acogedores',2,h=>h('textile')]],
+  retoF:(h,n)=>(h('bed')?1:.3)*(n<=8?1:Math.max(0,1-(n-8)*.2))},
+ {n:'Cocina-comedor',a:'la',e:'🍽️',base:2300,tip:'Una lámpara colgante sobre la mesa define la zona de comedor. Para el color, la regla 60-30-10: 60% dominante, 30% secundario, 10% acentos.',reto:'Cena para 4: mesa y al menos 4 sillas.',
+  rules:[['Muebles de cocina',3,h=>h('counter')],['Mesa de comedor',3,h=>h('table')],['Colgante sobre la mesa',2,h=>h('pendant')],['Detalles con vida',2,h=>h('plant')||h('decor')]],
+  retoF:(h)=>Math.min(1,h('chair')/4)*(h('table')?1:.5)},
+ {n:'Baño',a:'el',e:'🛁',base:1100,tip:'El espejo amplía, la madera calienta y una planta que aguante la humedad convierte el baño en un spa. Las superficies mate y sin plástico son tendencia.',reto:'Modo spa: velas + planta + toallas.',
+  rules:[['Bañera o ducha',4,h=>h('bath')],['Lavabo',3,h=>h('vanity')],['Espejo',3,h=>h('mirror')]],
+  retoF:(h)=>((h('candle')?1:0)+(h('plant')?1:0)+(h('towel')?1:0))/3},
+ {n:'Terraza',a:'la',e:'🌅',base:1000,tip:'Crea "habitaciones" al aire libre: zona para sentarse, luz cálida para la noche y verde, mucho verde.',reto:'Chill-out: algo para sentarse, algo de luz y 3 plantas.',
+  rules:[['Zona para sentarse',3,h=>h('seat')],['Luz para la noche',3,h=>h('light')],['Textiles exteriores',2,h=>h('textile')],['Mesita para el vermú',2,h=>h('table')]],
+  retoF:(h)=>((h('seat')?1:0)+(h('light')?1:0)+Math.min(1,h('plant')/3))/3}
+];
+const NLV=5;
+
+/* ---------------------- DATOS: EVENTOS ---------------------- */
+const EVENTS={
+ rebajas:{e:'🏷️',n:'¡Rebajas de iluminación!',d:'Todas las lámparas y luces un 30% más baratas.'},
+ inflacion:{e:'📈',n:'Inflación textil',d:'Alfombras, cortinas y cojines suben un 25%. Gracias, economía.'},
+ suegra:{e:'👵',n:'Regalo de la suegra',d:'Te regala una figura de flamenca de porcelana. Es OBLIGATORIO colocarla (puedes moverla y encogerla… pero no venderla).'},
+ herencia:{e:'💰',n:'Herencia del tío Paco',d:'+250 € de presupuesto extra. Descanse en paz.'},
+ viral:{e:'📱',n:'Las plantas son virales',d:'Cada planta da +1 punto extra con Don Cojín (máx. +4).'},
+ reloj:{e:'⏱️',n:'Contrarreloj',d:'Tienes 4 minutos. Si entregas a tiempo, +2 puntos. Si se acaba, se entrega solo.'},
+ outlet:{e:'🛒',n:'Outlet de muebles',d:'Muebles grandes un 15% más baratos.'}
+};
+function eventFor(game,L){
+ const keys=Object.keys(EVENTS);const used=[];
+ for(let l=1;l<=L;l++){let i=hash(game+'|'+l)%keys.length;while(used.includes(keys[i]))i=(i+1)%keys.length;used.push(keys[i])}
+ return used[L-1];
+}
+
+/* ---------------------- DATOS: PARED Y SUELO ---------------------- */
+const WALLS={
+ blanco:{n:'Blanco roto',p:90,st:['all'],css:'#f3efe7'},
+ oliva:{n:'Verde oliva',p:140,st:['japandi','boho','mediterraneo','rustico'],t:1,css:'#8a8f5c'},
+ terracota:{n:'Terracota',p:140,st:['boho','mediterraneo','rustico'],t:1,css:'#c9774f'},
+ arena:{n:'Beige arena cálido',p:120,st:['japandi','nordico','mediterraneo','rustico'],t:1,css:'#e2d2b8'},
+ azul:{n:'Azul noche',p:150,st:['glam','clasico','nordico'],css:'#25344d'},
+ gris:{n:'Gris perla',p:110,st:['nordico','industrial'],css:'#c9cacb'},
+ rosa:{n:'Rosa empolvado',p:130,st:['glam','boho'],css:'#e6c3bd'},
+ negro:{n:'Negro carbón',p:160,st:['industrial','glam'],css:'#2b2b2d'},
+ ladrillo:{n:'Ladrillo visto',p:380,st:['industrial','rustico'],css:'repeating-linear-gradient(0deg,#e8dccd 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,transparent 0 46px,#e8dccd 46px 48px),linear-gradient(#a8573a,#9a4c33)',bs:'auto,auto,auto'},
+ botanico:{n:'Papel pintado botánico',p:320,st:['boho','glam','clasico'],css:'radial-gradient(ellipse 8px 18px at 20px 20px,#5f7f52 60%,transparent 62%),radial-gradient(ellipse 18px 8px at 60px 52px,#7c9a63 60%,transparent 62%),radial-gradient(circle at 44px 18px,#e0b04a 4px,transparent 5px),#f1ead8',bs:'80px 80px'},
+ madera:{n:'Listones de madera',p:450,st:['japandi','nordico'],t:1,css:'repeating-linear-gradient(90deg,#b98d5f 0 14px,#8a6440 14px 17px)'}
+};
+const FLOORS={
+ roble:{n:'Parquet roble claro',p:600,st:['nordico','japandi'],t:1,css:'repeating-linear-gradient(90deg,#d9b98a 0 46px,#c9a674 46px 48px),#d9b98a'},
+ nogal:{n:'Tarima nogal oscuro',p:700,st:['clasico','glam','rustico'],css:'repeating-linear-gradient(90deg,#6b4428 0 50px,#55351f 50px 52px)'},
+ micro:{n:'Microcemento',p:550,st:['industrial','japandi'],css:'radial-gradient(circle at 30% 40%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 80% 70%,rgba(0,0,0,.08),transparent 40%),#a9a6a0'},
+ hidraulico:{n:'Baldosa hidráulica',p:480,st:['mediterraneo','boho','rustico'],css:'conic-gradient(from 45deg,#2f5d8a 25%,#f1e9da 0 50%,#c9774f 0 75%,#f1e9da 0)',bs:'34px 34px'},
+ marmol:{n:'Mármol blanco',p:1100,st:['glam','clasico'],css:'linear-gradient(115deg,transparent 40%,rgba(150,150,150,.35) 41%,transparent 43%),linear-gradient(60deg,transparent 60%,rgba(170,170,170,.3) 61%,transparent 62%),repeating-linear-gradient(90deg,#f2f0ec 0 70px,#dedbd5 70px 71px)'},
+ terrazo:{n:'Terrazo',p:650,st:['mediterraneo','glam'],css:'radial-gradient(circle at 20% 30%,#c9774f 3px,transparent 4px),radial-gradient(circle at 70% 60%,#6b7a4b 3px,transparent 4px),radial-gradient(circle at 45% 80%,#2a211b 2px,transparent 3px),#ece6dc',bs:'40px 40px'},
+ barro:{n:'Barro cocido',p:380,st:['rustico','mediterraneo'],css:'repeating-linear-gradient(0deg,#e6d7c3 0 2px,transparent 2px 36px),repeating-linear-gradient(90deg,#e6d7c3 0 2px,transparent 2px 36px),#b8623e'},
+ espiga:{n:'Parquet en espiga',p:850,st:['clasico','nordico','glam'],css:'repeating-linear-gradient(45deg,#c79a63 0 12px,#b98a55 12px 13px,#d4a870 13px 25px,#b98a55 25px 26px)'},
+ deck:{n:'Tarima exterior de teca',p:520,st:['all'],lv:[5],css:'repeating-linear-gradient(90deg,#a87a4e 0 30px,#7b5534 30px 33px)'},
+ cesped:{n:'Césped artificial',p:150,st:['kitsch'],lv:[5],css:'repeating-linear-gradient(90deg,#5fa04a 0 3px,#4f8f3e 3px 6px)'}
+};
+const LVF=[0,1,.9,.8,.6,.7]; // factor precio pintura/suelo por nivel
+
+/* ---------------------- DATOS: CATÁLOGO ---------------------- */
+// [id, nombre, pestaña, precio, estrellas, estilos, flags, colocación(f suelo/w pared/c techo/r alfombra), tamaño %, niveles, tienda, render, tendencia]
+const RAW=[
+// salón
+['sofa_nord','Sofá Copenhague 3 plazas','mueble',649,4.4,'nordico japandi','seat sofa big','f',46,'1','Nórdika Home','sofa:#a7b0b8'],
+['sofa_chester','Sofá Chester de cuero envejecido','mueble',1190,4.7,'industrial clasico','seat sofa big','f',48,'1','Vintage Lavapiés','sofa:#7a4a2a'],
+['sofa_velvet','Sofá curvo terciopelo verde botella','mueble',990,4.5,'glam','seat sofa big','f',46,'1','Luxe & Co.','sofa:#1f5c4a'],
+['sofa_lino','Sofá modular de lino arena','mueble',820,4.3,'japandi mediterraneo','seat sofa big','f',48,'15','Casa Albar','sofa:#d9c8a9',1],
+['sofa_terra','Sofá bouclé terracota','mueble',760,4.2,'boho mediterraneo','seat sofa big','f',45,'1','Casa Albar','sofa:#c56a43',1],
+['sofa_palet','Sofá de palets con cojines','mueble',120,3.1,'boho rustico','seat sofa big','f',44,'15','Bricomanía','sofa:#c9a36b'],
+['arm_rattan','Butaca de ratán','mueble',189,4.2,'boho mediterraneo','seat big','f',22,'125','Fibras del Sur','armchair:#c89b5d',1],
+['arm_velvet','Butaca terciopelo mostaza','mueble',299,4.4,'glam clasico','seat big','f',22,'12','Luxe & Co.','armchair:#d4a017'],
+['arm_leather','Butaca de cuero cognac','mueble',450,4.6,'industrial clasico','seat big','f',22,'12','Vintage Lavapiés','armchair:#9c5a2c'],
+['coffee_oak','Mesa de centro de roble','mueble',179,4.3,'nordico japandi','table big','f',26,'1','Nórdika Home','coffee:#caa472',1],
+['coffee_marble','Mesa de centro de mármol','mueble',420,4.5,'glam clasico','table big','f',26,'1','Luxe & Co.','coffee:#e9e4dc'],
+['coffee_iron','Mesa de centro hierro y madera','mueble',139,4.0,'industrial rustico','table big','f',26,'1','Bricomanía','coffee:#6b4a2e'],
+['tv','Mueble TV + tele de 55"','mueble',690,4.1,'all','big','f',38,'12','MegaTech','tv:#d8c3a0'],
+['shelf_oak','Estantería de roble','mueble',159,4.2,'nordico japandi rustico','storage big','f',17,'123','Nórdika Home','shelf:#c9a06a'],
+['shelf_metal','Estantería industrial de metal','mueble',129,4.0,'industrial','storage big','f',17,'123','Bricomanía','shelf:#3a3a3a'],
+['pouf','Puf marroquí de cuero','mueble',69,4.3,'boho mediterraneo','seat','f',13,'125','Zoco Market','pouf:#b9783f'],
+// textiles
+['rug_berber','Alfombra bereber','textil',230,4.6,'boho nordico mediterraneo','rug textile','r',60,'125','Zoco Market','rug:#efe6d6,#2f2f2f,d'],
+['rug_persian','Alfombra persa vintage','textil',540,4.7,'clasico glam rustico','rug textile','r',60,'12','Vintage Lavapiés','rug:#8b2c2c,#d9b36c,s'],
+['rug_jute','Alfombra de yute','textil',89,4.1,'japandi mediterraneo boho rustico','rug textile','r',58,'12345','Fibras del Sur','rug:#c7a873,#a98552,s',1],
+['rug_geo','Alfombra geométrica','textil',140,3.9,'industrial glam','rug textile','r',58,'12','Bricomanía','rug:#2d3e50,#e0b04a,d'],
+['curtain_linen','Cortinas de lino','textil',79,4.3,'nordico japandi mediterraneo','textile','w',30,'123','Casa Albar','curtain:#efe8dc',1],
+['curtain_velvet','Cortinas de terciopelo','textil',189,4.4,'glam clasico','textile','w',30,'12','Luxe & Co.','curtain:#5b2340'],
+['cushions','Cojines tierra (x3)','textil',39,4.3,'all boho','textile','f',18,'125','Casa Albar','cushions:#c56a43,#6f7a5e,#e0b04a',1],
+['cushions_out','Cojines de exterior','textil',45,4.2,'all','textile','f',18,'5','Fibras del Sur','cushions:#2f6f8f,#f1e9da,#e0b04a'],
+// dormitorio
+['bed_nord','Cama de roble + lino blanco','mueble',520,4.4,'nordico japandi','bed big','f',62,'2','Nórdika Home','bed:#c9a06a,#f4f1ea,#b9c4b0',1],
+['bed_velvet','Cama con cabecero capitoné','mueble',890,4.5,'glam clasico','bed big','f',62,'2','Luxe & Co.','bed:#6d2f4f,#fbf7f2,#d9b8c4'],
+['bed_iron','Cama de forja','mueble',360,4.0,'rustico industrial','bed big','f',62,'2','Herrería Ruiz','bed:#2d2d2d,#f2efe8,#9c8f7a'],
+['bed_rattan','Cama con cabecero de ratán','mueble',470,4.3,'boho mediterraneo','bed big','f',62,'2','Fibras del Sur','bed:#c89b5d,#fbf7f0,#d97a52',1],
+['bed_tatami','Cama baja tipo tatami','mueble',640,4.6,'japandi','bed big','f',62,'2','Wabi Store','bed:#8a6a4a,#f3efe6,#6f7a5e',1],
+['night_oak','Mesita de noche de roble','mueble',79,4.2,'nordico japandi rustico','night storage','f',14,'2','Nórdika Home','night:#c9a06a'],
+['night_gold','Mesita lacada con tirador dorado','mueble',199,4.4,'glam clasico','night storage','f',14,'2','Luxe & Co.','night:#1d1d1d'],
+['ward_white','Armario blanco 2 puertas','mueble',299,3.9,'nordico all','storage big','f',26,'2','Mueblix','wardrobe:#f1f0ec'],
+['ward_oak','Armario de roble macizo','mueble',780,4.6,'rustico clasico japandi','storage big','f',26,'2','Ebanistería Olmo','wardrobe:#a0764a'],
+['teddy','Peluche gigante','deco',45,3.2,'kitsch','textile','f',16,'2','Todo a 1€ Deluxe','e:🧸'],
+// cocina
+['kit_white','Cocina lineal blanca + encimera madera','mueble',990,4.1,'nordico japandi','counter big','f',70,'3','Mueblix','counter:#f2f0ea,#c9a06a'],
+['kit_sage','Cocina verde salvia + mármol','mueble',1490,4.6,'mediterraneo clasico boho glam','counter big','f',70,'3','Casa Albar','counter:#9aa88a,#efe9e1',1],
+['kit_black','Cocina negra mate + roble','mueble',1290,4.5,'industrial japandi glam','counter big','f',70,'3','Wabi Store','counter:#2a2a2a,#c9a06a'],
+['kit_rustic','Cocina de obra con azulejos','mueble',790,4.0,'rustico mediterraneo','counter big','f',70,'3','Albañilería Pepe','counter:#e8dfcf,#b8623e'],
+['table_oak','Mesa de comedor de roble','mueble',390,4.4,'nordico japandi','table big','f',40,'3','Nórdika Home','dining:#c9a06a',1],
+['table_marble','Mesa redonda de mármol','mueble',690,4.5,'glam clasico','table big','f',36,'3','Luxe & Co.','dining:#ece7df'],
+['table_rustic','Mesa de madera recuperada','mueble',450,4.3,'rustico industrial','table big','f',42,'3','Vintage Lavapiés','dining:#7b5534'],
+['chair_nord','Silla de madera nórdica','mueble',89,4.3,'nordico japandi','chair seat','f',11,'35','Nórdika Home','chair:#c9a06a'],
+['chair_metal','Silla metálica industrial','mueble',45,3.8,'industrial','chair seat','f',11,'35','Bricomanía','chair:#3d4a52'],
+['chair_velvet','Silla de terciopelo rosa','mueble',119,4.2,'glam','chair seat','f',11,'3','Luxe & Co.','chair:#d99aa5'],
+['chair_enea','Silla de enea','mueble',59,4.4,'rustico mediterraneo boho','chair seat','f',11,'35','Artesanía La Abuela','chair:#b48a4f',1],
+['teapot','Tetera y tazas','deco',49,4.4,'all','decor','f',8,'3','Casa Albar','e:🫖'],
+['wine','Vino y copas','deco',35,4.6,'all','decor','f',8,'35','Bodegas Amigos','e:🍷'],
+['lemons','Frutero con limones','deco',20,4.5,'mediterraneo rustico all','decor','f',8,'3','Mercado Central','e:🍋'],
+// baño
+['tub','Bañera exenta','mueble',990,4.6,'glam clasico japandi','bath big','f',52,'4','Luxe & Co.','tub:#f7f7f5'],
+['shower','Ducha de lluvia con mampara','mueble',420,4.2,'all industrial nordico','bath big','f',26,'4','Mueblix','shower:#b8c4c9'],
+['van_wood','Mueble de lavabo de madera','mueble',380,4.4,'japandi nordico rustico','vanity big','f',34,'4','Wabi Store','vanity:#b98a5a',1],
+['van_marble','Lavabo de mármol con patas doradas','mueble',790,4.6,'glam clasico','vanity big','f',34,'4','Luxe & Co.','vanity:#efe9e1'],
+['van_micro','Lavabo de microcemento','mueble',520,4.3,'industrial japandi mediterraneo','vanity big','f',34,'4','Casa Albar','vanity:#b9b5ad'],
+['toilet','Inodoro suspendido','mueble',290,4.1,'all','big','f',16,'4','Mueblix','e:🚽'],
+['towels','Toallero con toallas','textil',59,4.2,'all','towel textile','f',12,'4','Casa Albar','towels:#c9b8a6'],
+['towels_t','Toallas de lino terracota','textil',49,4.5,'boho mediterraneo rustico','towel textile','f',12,'4','Fibras del Sur','towels:#c56a43',1],
+['soap','Set de jabones artesanos','deco',25,4.7,'all','decor','f',7,'4','Artesanía La Abuela','e:🧴'],
+['basket','Cesta de mimbre','deco',29,4.4,'boho rustico japandi','decor','f',10,'24','Fibras del Sur','e:🧺',1],
+// terraza
+['lounger','Tumbona de teca','mueble',290,4.4,'mediterraneo japandi nordico','seat big','f',44,'5','Fibras del Sur','lounger:#b98a5a',1],
+['sofa_rope','Sofá de exterior de cuerda','mueble',690,4.5,'mediterraneo boho','seat sofa big','f',46,'5','Casa Albar','sofa:#ece6d8'],
+['bistro','Mesita bistró de forja','mueble',99,4.0,'rustico mediterraneo clasico','table','f',18,'5','Herrería Ruiz','dining:#3f5a46'],
+['parasol','Sombrilla','mueble',120,4.1,'all','big','f',34,'5','Fibras del Sur','e:⛱️'],
+['firepit','Brasero exterior','luz',230,4.3,'rustico industrial','light','f',16,'5','Herrería Ruiz','e:🔥'],
+['flamingo','Flamenco hinchable','deco',15,3.5,'kitsch','decor','f',16,'5','Todo a 1€ Deluxe','e:🦩'],
+// luz
+['lamp_arc','Lámpara de pie arco dorada','luz',189,4.4,'glam nordico industrial','light','f',18,'125','Luxe & Co.','floorlamp:#c9a24a'],
+['lamp_paper','Lámpara de pie papel de arroz','luz',89,4.5,'japandi nordico','light','f',14,'1235','Wabi Store','floorlamp:#f3ead8',1],
+['lamp_tripod','Lámpara trípode de madera','luz',99,4.2,'nordico rustico','light','f',15,'125','Nórdika Home','floorlamp:#e8dcc6'],
+['pend_rattan','Lámpara de techo de ratán','luz',79,4.4,'boho mediterraneo','light pendant','c',18,'1234','Fibras del Sur','pendant:#c89b5d',1],
+['pend_glass','Colgante de cristal ahumado','luz',149,4.3,'glam industrial','light pendant','c',15,'1234','Luxe & Co.','pendant:#6b6f73'],
+['pend_bulb','Bombilla Edison vintage','luz',25,3.9,'industrial rustico','light pendant','c',9,'12345','Bricomanía','bulb:#2b2b2b'],
+['chandelier','Lámpara de araña de cristal','luz',590,4.6,'glam clasico','light pendant','c',22,'1234','Palacio Deco','chand:#d4af37'],
+['tlamp_cer','Lámpara de mesa cerámica','luz',59,4.3,'mediterraneo boho japandi','light','f',9,'1234','Casa Albar','tablelamp:#c56a43',1],
+['tlamp_brass','Lámpara de mesa de latón','luz',129,4.4,'glam clasico','light','f',9,'1234','Luxe & Co.','tablelamp:#c9a24a'],
+['candles','Velas (pack de 6)','luz',18,4.7,'all','light candle','f',8,'12345','Artesanía La Abuela','e:🕯️'],
+['string','Guirnalda de luces','luz',29,4.5,'boho all','light','w',40,'1245','Fibras del Sur','string:#ffd76a'],
+['neon','Neón LED "home sweet home"','luz',89,3.7,'glam boho kitsch','light','w',34,'12','Todo a 1€ Deluxe','neon:#ff5fa2'],
+// deco
+['art_terra','Cuadro abstracto terracota','deco',120,4.3,'boho mediterraneo japandi','art','w',18,'1234','Galería Pinceladas','art:#f3e9dc,#c56a43,#6f7a5e,#c9a06a',1],
+['art_klein','Lámina azul Klein','deco',45,4.1,'nordico glam industrial','art','w',16,'1234','Galería Pinceladas','art:#ffffff,#1f3fbf,#e9e4dc,#111111'],
+['art_oil','Bodegón al óleo con marco dorado','deco',380,4.6,'clasico glam rustico','art','w',20,'123','Rastro de los Domingos','art:#3b2f22,#b8862e,#7a2e1e,#d4af37'],
+['art_poster','Póster de concierto enmarcado','deco',25,3.8,'industrial boho','art','w',14,'12','Vintage Lavapiés','art:#f2c94c,#2a211b,#d14d72,#111111'],
+['mirror_round','Espejo redondo de latón','deco',149,4.5,'glam mediterraneo nordico','mirror','w',16,'124','Luxe & Co.','mirror:#c9a24a'],
+['mirror_sun','Espejo sol de ratán','deco',69,4.4,'boho mediterraneo','mirror','w',18,'124','Fibras del Sur','mirror:#c89b5d,s',1],
+['books','Libros de diseño','deco',60,4.5,'all','decor','f',9,'12','Librería Gutenberg','e:📚'],
+['vase','Jarrón de barro','deco',35,4.4,'rustico mediterraneo boho japandi','decor','f',9,'12345','Artesanía La Abuela','e:🏺',1],
+['clock','Reloj de pared antiguo','deco',95,4.2,'clasico rustico','decor','w',11,'123','Rastro de los Domingos','e:🕰️'],
+['disco','Bola de discoteca','deco',39,4.8,'glam kitsch','decor','c',10,'125','Todo a 1€ Deluxe','e:🪩'],
+['moai','Estatua moai de jardín','deco',79,2.9,'kitsch','decor','f',14,'15','Todo a 1€ Deluxe','e:🗿'],
+['guitar','Guitarra decorativa','deco',150,4.1,'boho industrial','decor','f',12,'12','Vintage Lavapiés','e:🎸'],
+['radio','Radio vintage','deco',85,4.5,'industrial clasico boho','decor','f',10,'123','Vintage Lavapiés','e:📻'],
+['cat','Gato del vecino (gratis, no se va)','deco',0,5.0,'all','decor','f',11,'12345','El vecino','e:🐈'],
+// plantas
+['monstera','Monstera deliciosa','planta',45,4.6,'all','plant','f',16,'12345','Vivero La Huerta','e:🪴',1],
+['cactus','Cactus en maceta','planta',12,4.3,'all','plant','f',9,'12345','Vivero La Huerta','e:🌵'],
+['olive','Olivo en maceta','planta',89,4.5,'mediterraneo rustico all','plant','f',22,'1235','Vivero La Huerta','e:🌳',1],
+['bamboo','Bambú de la suerte','planta',35,4.2,'japandi all','plant','f',12,'12345','Wabi Store','e:🎋'],
+['flowers','Ramo de flores frescas','planta',25,4.4,'all','plant','f',9,'1234','Floristería Rosa','e:💐'],
+['tulips','Tulipanes','planta',18,4.3,'all','plant','f',8,'12345','Floristería Rosa','e:🌷'],
+['sunflower','Girasoles','planta',15,4.2,'rustico boho all','plant','f',9,'1235','Floristería Rosa','e:🌻'],
+['herbs','Hierbas aromáticas','planta',9,4.5,'mediterraneo all','plant','f',8,'35','Mercado Central','e:🌿'],
+['palm','Palmera de interior','planta',129,4.0,'boho mediterraneo glam','plant','f',24,'125','Vivero La Huerta','e:🌴'],
+// objeto forzado
+['suegra','Flamenca de porcelana (regalo de tu suegra)','deco',0,1.5,'kitsch','decor locked','f',10,'','Tu suegra','e:💃']
+];
+const ITEM={};
+RAW.forEach(r=>{ITEM[r[0]]={id:r[0],n:r[1],tab:r[2],p:r[3],s:r[4],st:r[5].split(' '),f:r[6].split(' '),pl:r[7],sz:r[8],lv:r[9].split('').map(Number),shop:r[10],r:r[11],t:!!r[12]}});
+const TABS=[['mueble','🛋️ Muebles'],['luz','💡 Luz'],['textil','🧶 Textil'],['deco','🖼️ Deco'],['planta','🪴 Plantas'],['wall','🎨 Pared'],['floor','🪵 Suelo']];
+
+/* reseñas (ficticias, del juego) */
+const REV={
+ hi:['Calidad brutal. Mi pareja dice que lo elegí yo (mentira, lo eligió ella).','Llegó en 3 días y sin un rasguño. Repetiré.','Lo mejor que he comprado este año, y eso que compré una freidora de aire.','Mis visitas preguntan dónde lo compré. No pienso decirlo.','Se ve aún mejor que en la foto. Lloré un poquito.','El montaje fue tan fácil que sospecho.'],
+ mid:['Cumple. Ni más ni menos.','Bonito, pero el montaje casi acaba con mi relación.','Bien de precio, aunque el color es un pelín distinto.','Me sobraron 4 tornillos. Sigue en pie, de momento.','Correcto. Mi madre dice que "es moderno", no sé si es un halago.'],
+ lo:['Parecía más grande en la foto.','Mi gato lo odia. Yo también un poco.','Por ese precio, ¿qué esperabas?','Llegó con una pata coja y mucha personalidad.','Huele a almacén. Tres meses después, sigue oliendo a almacén.']
+};
+const SPECIAL={
+ cat:[['Ya estaba en mi sofá antes de comprarlo. No sé cómo.','Lucía, Sevilla'],['Cero euros, cien por cien amor, cero por ciento obediencia.','Javi, Bilbao']],
+ moai:[['Mi novio lo compró "de broma". Lleva 2 años en el salón.','Nerea, Donostia'],['Me mira. Siempre me mira.','Toni, Palma']],
+ sofa_palet:[['Sostenible, barato y me clavé una astilla en una nalga.','Rubén, Vigo']],
+ disco:[['No hay problema en la vida que no se arregle con una bola de discoteca.','Inés, Madrid']],
+ suegra:[['Preciosa. (Escrito bajo supervisión de mi suegra).','Anónimo']],
+ neon:[['A las 3 de la mañana el salón parece un after.','Pau, Girona']],
+ flamingo:[['Se deshinchó en agosto. Como yo.','Ana, Murcia']]
+};
+const AUTH=['Marta, Valencia','Javi, Bilbao','Lucía, Sevilla','Toni, Palma','Nerea, Donostia','Carlos, Zaragoza','Inés, Madrid','Pau, Girona','Ana, Murcia','Rubén, Vigo','Elena, Cádiz','Sergio, Oviedo'];
+function reviews(it){
+ const out=(SPECIAL[it.id]||[]).map(([t,a])=>({t,a,s:5}));
+ const pool=it.s>=4.4?['hi','hi','mid']:it.s>=3.9?['hi','mid','lo']:['mid','lo','lo'];
+ for(let i=0;out.length<3;i++){const k=pool[i%3];const h=hash(it.id+i);out.push({t:REV[k][h%REV[k].length],a:AUTH[(h>>4)%AUTH.length],s:k==='hi'?5:k==='mid'?3+(h%2):1+(h%2)})}
+ return out.slice(0,3);
+}
+
+/* ---------------------- DIBUJO SVG ---------------------- */
+function shade(hex,p){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const f=v=>clamp(Math.round(p<0?v+v*p/100:v+(255-v)*p/100),0,255);return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
+const GLOW='rgba(255,214,120,.35)';
+const DRAW={
+ sofa:([c])=>['0 0 200 100',`<rect x="14" y="12" width="172" height="54" rx="18" fill="${shade(c,-10)}"/><rect x="30" y="20" width="68" height="40" rx="12" fill="${shade(c,8)}"/><rect x="102" y="20" width="68" height="40" rx="12" fill="${shade(c,8)}"/><rect x="18" y="56" width="164" height="28" rx="9" fill="${c}"/><rect x="0" y="38" width="32" height="50" rx="14" fill="${shade(c,-18)}"/><rect x="168" y="38" width="32" height="50" rx="14" fill="${shade(c,-18)}"/><rect x="16" y="86" width="7" height="13" rx="2" fill="#3a2a1a"/><rect x="177" y="86" width="7" height="13" rx="2" fill="#3a2a1a"/>`],
+ armchair:([c])=>['0 0 110 100',`<rect x="14" y="6" width="82" height="62" rx="18" fill="${shade(c,-10)}"/><rect x="14" y="56" width="82" height="28" rx="9" fill="${c}"/><rect x="0" y="38" width="26" height="50" rx="12" fill="${shade(c,-20)}"/><rect x="84" y="38" width="26" height="50" rx="12" fill="${shade(c,-20)}"/><rect x="14" y="86" width="6" height="13" fill="#3a2a1a"/><rect x="90" y="86" width="6" height="13" fill="#3a2a1a"/>`],
+ coffee:([c])=>['0 0 140 52',`<ellipse cx="70" cy="11" rx="70" ry="10" fill="${c}"/><rect x="0" y="11" width="140" height="6" fill="${shade(c,-18)}"/><rect x="14" y="17" width="7" height="35" fill="${shade(c,-35)}"/><rect x="119" y="17" width="7" height="35" fill="${shade(c,-35)}"/><rect x="62" y="17" width="16" height="35" fill="${shade(c,-25)}" opacity=".5"/>`],
+ dining:([c])=>['0 0 200 90',`<rect x="0" y="0" width="200" height="11" rx="3" fill="${c}"/><rect x="8" y="11" width="184" height="7" fill="${shade(c,-20)}"/><rect x="14" y="18" width="9" height="72" fill="${shade(c,-30)}"/><rect x="177" y="18" width="9" height="72" fill="${shade(c,-30)}"/>`],
+ chair:([c])=>['0 0 60 110',`<rect x="8" y="0" width="44" height="52" rx="7" fill="${c}"/><rect x="15" y="9" width="30" height="30" rx="4" fill="${shade(c,25)}"/><rect x="2" y="50" width="56" height="11" rx="3" fill="${shade(c,-12)}"/><rect x="6" y="61" width="5" height="49" fill="${shade(c,-30)}"/><rect x="49" y="61" width="5" height="49" fill="${shade(c,-30)}"/>`],
+ rug:([a,b,p])=>['0 0 200 36',`<polygon points="22,0 178,0 200,36 0,36" fill="${a}"/><polygon points="34,4 166,4 184,32 16,32" fill="none" stroke="${b}" stroke-width="2"/>`+(p==='d'?`<polyline points="40,18 55,8 70,28 85,8 100,28 115,8 130,28 145,8 160,18" fill="none" stroke="${b}" stroke-width="2.5"/>`:`<polygon points="50,10 150,10 162,26 38,26" fill="${shade(a,-12)}"/><circle cx="100" cy="18" r="6" fill="${b}"/>`)],
+ shelf:([c])=>{const bk=['#c56a43','#2f5d8a','#e0b04a','#6f7a5e','#efe6d6','#8b2c2c','#2a211b'];let s='';[10,48,86,124].forEach((y,j)=>{let x=10;for(let i=0;i<6;i++){const w=6+((i*7+j*3)%5),h=24+((i*5+j)%9);s+=`<rect x="${x}" y="${y+34-h}" width="${w}" height="${h}" fill="${bk[(i+j*2)%7]}"/>`;x+=w+1;if(x>60)break}});return ['0 0 90 170',`<rect x="0" y="0" width="90" height="170" rx="2" fill="${shade(c,-15)}"/><rect x="6" y="6" width="78" height="158" fill="${shade(c,-40)}" opacity=".35"/>${s}`+[44,82,120,158].map(y=>`<rect x="0" y="${y}" width="90" height="6" fill="${c}"/>`).join('')+`<rect x="0" y="0" width="6" height="170" fill="${c}"/><rect x="84" y="0" width="6" height="170" fill="${c}"/><rect x="0" y="0" width="90" height="6" fill="${c}"/><circle cx="66" cy="72" r="7" fill="#6f7a5e"/>`]},
+ bed:([f,s,b])=>['0 0 220 112',`<rect x="6" y="0" width="208" height="66" rx="14" fill="${f}"/><rect x="0" y="48" width="220" height="32" rx="7" fill="${s}"/><ellipse cx="62" cy="50" rx="32" ry="12" fill="#ffffff"/><ellipse cx="158" cy="50" rx="32" ry="12" fill="#ffffff"/><rect x="0" y="62" width="220" height="34" rx="7" fill="${b}"/><rect x="0" y="62" width="220" height="7" fill="${shade(b,15)}"/><rect x="4" y="94" width="212" height="9" fill="${shade(f,-20)}"/><rect x="10" y="102" width="8" height="10" fill="${shade(f,-35)}"/><rect x="202" y="102" width="8" height="10" fill="${shade(f,-35)}"/>`],
+ night:([c])=>['0 0 60 64',`<rect x="0" y="0" width="60" height="6" rx="2" fill="${shade(c,10)}"/><rect x="3" y="6" width="54" height="44" fill="${c}"/><line x1="3" y1="28" x2="57" y2="28" stroke="${shade(c,-30)}"/><circle cx="30" cy="17" r="2.5" fill="#d4af37"/><circle cx="30" cy="39" r="2.5" fill="#d4af37"/><rect x="6" y="50" width="5" height="14" fill="${shade(c,-35)}"/><rect x="49" y="50" width="5" height="14" fill="${shade(c,-35)}"/>`],
+ wardrobe:([c])=>['0 0 120 200',`<rect x="0" y="0" width="120" height="190" rx="3" fill="${c}"/><rect x="0" y="0" width="120" height="8" fill="${shade(c,-12)}"/><line x1="60" y1="8" x2="60" y2="190" stroke="${shade(c,-25)}" stroke-width="2"/><rect x="52" y="90" width="3" height="22" rx="1" fill="#555"/><rect x="65" y="90" width="3" height="22" rx="1" fill="#555"/><rect x="6" y="190" width="8" height="10" fill="#333"/><rect x="106" y="190" width="8" height="10" fill="#333"/>`],
+ counter:([c,t])=>['0 0 260 150',`<rect x="0" y="0" width="260" height="42" fill="${c}"/>`+[0,65,130,195].map(x=>`<rect x="${x+3}" y="3" width="59" height="36" fill="${shade(c,-6)}"/>`).join('')+`<rect x="0" y="42" width="260" height="36" fill="#f4f1ea"/><path d="M0 60H260M0 51H260M0 69H260" stroke="#ddd6c8"/><rect x="0" y="78" width="260" height="9" fill="${t}"/><rect x="0" y="87" width="260" height="60" fill="${c}"/>`+[0,65,130,195].map(x=>`<rect x="${x+3}" y="90" width="59" height="54" fill="${shade(c,-6)}"/><rect x="${x+26}" y="96" width="14" height="3" fill="#777"/>`).join('')+`<path d="M70 78V62Q70 56 78 56H84" stroke="#999" stroke-width="3" fill="none"/><rect x="170" y="75" width="60" height="4" fill="#222"/><circle cx="186" cy="77" r="2" fill="#555"/><circle cx="214" cy="77" r="2" fill="#555"/>`],
+ floorlamp:([c])=>['0 0 70 200',`<circle cx="35" cy="34" r="34" fill="${GLOW}"/><polygon points="15,10 55,10 65,50 5,50" fill="${c}"/><rect x="33" y="50" width="4" height="142" fill="#333"/><ellipse cx="35" cy="194" rx="18" ry="5" fill="#333"/>`],
+ pendant:([c])=>['0 0 80 150',`<line x1="40" y1="0" x2="40" y2="92" stroke="#333" stroke-width="2"/><ellipse cx="40" cy="134" rx="38" ry="14" fill="${GLOW}"/><path d="M8 128Q40 70 72 128Z" fill="${c}"/><ellipse cx="40" cy="128" rx="10" ry="4" fill="#fff6d0"/>`],
+ bulb:([c])=>['0 0 40 150',`<line x1="20" y1="0" x2="20" y2="110" stroke="${c}" stroke-width="2"/><circle cx="20" cy="128" r="22" fill="${GLOW}"/><rect x="15" y="108" width="10" height="8" fill="#8a6d3b"/><ellipse cx="20" cy="128" rx="9" ry="13" fill="#ffe6a3" stroke="#d6a64a"/>`],
+ chand:([c])=>['0 0 120 150',`<line x1="60" y1="0" x2="60" y2="70" stroke="${c}" stroke-width="2"/><circle cx="60" cy="105" r="50" fill="${GLOW}"/><path d="M15 95Q60 130 105 95" stroke="${c}" stroke-width="4" fill="none"/><path d="M30 80Q60 110 90 80" stroke="${c}" stroke-width="3" fill="none"/>`+[15,37,60,83,105].map((x,i)=>`<rect x="${x-2}" y="${i%2?82:92}" width="4" height="10" fill="#fff"/><path d="M${x} ${i%2?100:110}l-4 10l4 8l4-8z" fill="#dff3ff" stroke="#b7d6e6"/>`).join('')],
+ tablelamp:([c])=>['0 0 60 80',`<circle cx="30" cy="20" r="26" fill="${GLOW}"/><polygon points="14,4 46,4 54,30 6,30" fill="#f3ead8"/><ellipse cx="30" cy="56" rx="16" ry="20" fill="${c}"/><rect x="18" y="74" width="24" height="6" rx="2" fill="${shade(c,-25)}"/>`],
+ curtain:([c])=>['0 0 140 220',`<rect x="0" y="0" width="140" height="5" rx="2" fill="#5a4636"/><path d="M4 5H48Q38 110 52 220H0Z" fill="${c}"/><path d="M136 5H92Q102 110 88 220H140Z" fill="${c}"/><path d="M16 5Q12 110 16 220M30 5Q24 110 32 220M124 5Q128 110 124 220M110 5Q116 110 108 220" stroke="${shade(c,-15)}" stroke-width="2" fill="none"/>`],
+ art:([bg,a,b,fr])=>['0 0 100 80',`<rect x="0" y="0" width="100" height="80" fill="${fr}"/><rect x="6" y="6" width="88" height="68" fill="${bg}"/><circle cx="36" cy="34" r="16" fill="${a}"/><path d="M50 74V50Q50 30 70 30Q90 30 90 50V74Z" fill="${b}"/><rect x="14" y="58" width="30" height="5" fill="${b}" opacity=".6"/>`],
+ mirror:([c,t])=>['0 0 100 120',(t==='s'?Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2;return `<line x1="${50+Math.cos(a)*36}" y1="${60+Math.sin(a)*44}" x2="${50+Math.cos(a)*50}" y2="${60+Math.sin(a)*60}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`}).join(''):'')+`<ellipse cx="50" cy="60" rx="38" ry="46" fill="${c}"/><ellipse cx="50" cy="60" rx="32" ry="40" fill="#cfe3ea"/><path d="M34 40L52 30M32 56L62 36" stroke="#fff" stroke-width="4" opacity=".7"/>`],
+ vanity:([c])=>['0 0 150 130',`<path d="M75 40V24Q75 18 83 18H90" stroke="#bbb" stroke-width="4" fill="none"/><ellipse cx="75" cy="46" rx="34" ry="8" fill="#fff" stroke="#ddd"/><rect x="0" y="48" width="150" height="10" rx="2" fill="${shade(c,8)}"/><rect x="6" y="58" width="138" height="56" fill="${c}"/><line x1="75" y1="58" x2="75" y2="114" stroke="${shade(c,-25)}"/><rect x="62" y="80" width="3" height="12" fill="#d4af37"/><rect x="85" y="80" width="3" height="12" fill="#d4af37"/><rect x="12" y="114" width="6" height="16" fill="#d4af37"/><rect x="132" y="114" width="6" height="16" fill="#d4af37"/>`],
+ tub:([c])=>['0 0 220 100',`<path d="M180 18V6Q180 0 188 0H196" stroke="#c9a24a" stroke-width="4" fill="none"/><path d="M8 22H212Q208 86 160 86H60Q12 86 8 22Z" fill="${c}" stroke="#ddd" stroke-width="2"/><rect x="4" y="18" width="212" height="8" rx="4" fill="#fff" stroke="#ddd"/><path d="M30 40Q100 50 190 38" stroke="#e8eef0" stroke-width="5"/><rect x="46" y="84" width="10" height="14" rx="3" fill="#c9a24a"/><rect x="164" y="84" width="10" height="14" rx="3" fill="#c9a24a"/>`],
+ shower:([c])=>['0 0 110 200',`<path d="M70 0V20Q70 26 62 26H40" stroke="#888" stroke-width="4" fill="none"/><rect x="22" y="24" width="36" height="6" rx="3" fill="#888"/>`+Array.from({length:8},(_,i)=>`<line x1="${26+i*4.5}" y1="34" x2="${22+i*5}" y2="170" stroke="#9fd3ea" stroke-width="1.5" opacity=".7"/>`).join('')+`<rect x="0" y="20" width="110" height="160" fill="${c}" opacity=".25" stroke="#aaa"/><rect x="0" y="180" width="110" height="20" fill="#f3f3f1" stroke="#ddd"/>`],
+ towels:([c])=>['0 0 60 110',`<rect x="4" y="0" width="5" height="110" fill="#888"/><rect x="51" y="0" width="5" height="110" fill="#888"/><rect x="4" y="12" width="52" height="4" fill="#999"/><rect x="10" y="14" width="40" height="44" rx="3" fill="${c}"/><rect x="10" y="48" width="40" height="5" fill="${shade(c,25)}"/><rect x="4" y="66" width="52" height="4" fill="#999"/><rect x="12" y="68" width="36" height="30" rx="3" fill="${shade(c,-12)}"/>`],
+ lounger:([c])=>['0 0 220 90',`<polygon points="0,10 30,0 70,56 50,62" fill="${shade(c,-10)}"/><rect x="50" y="50" width="170" height="12" rx="3" fill="${c}"/>`+Array.from({length:9},(_,i)=>`<line x1="${62+i*17}" y1="50" x2="${62+i*17}" y2="62" stroke="${shade(c,-25)}"/>`).join('')+`<rect x="60" y="62" width="6" height="26" fill="${shade(c,-30)}"/><rect x="200" y="62" width="6" height="26" fill="${shade(c,-30)}"/><rect x="60" y="50" width="160" height="6" fill="#f1ece2" opacity=".85"/>`],
+ pouf:([c])=>['0 0 80 52',`<ellipse cx="40" cy="30" rx="40" ry="22" fill="${c}"/><ellipse cx="40" cy="18" rx="36" ry="11" fill="${shade(c,15)}"/><path d="M10 30Q40 46 70 30M40 8V52" stroke="${shade(c,-25)}" fill="none"/>`],
+ cushions:([a,b,c])=>['0 0 120 50',`<rect x="2" y="12" width="44" height="38" rx="10" fill="${a}" transform="rotate(-8 24 31)"/><rect x="38" y="6" width="44" height="42" rx="10" fill="${b}"/><rect x="74" y="12" width="44" height="38" rx="10" fill="${c}" transform="rotate(8 96 31)"/>`],
+ string:([c])=>['0 0 220 50',`<path d="M0 4Q55 44 110 14Q165 44 220 4" stroke="#555" fill="none"/>`+[[14,14],[36,25],[60,30],[86,24],[110,14],[134,24],[160,30],[184,25],[206,14]].map(([x,y])=>`<circle cx="${x}" cy="${y+6}" r="9" fill="${GLOW}"/><circle cx="${x}" cy="${y+6}" r="4" fill="${c}"/>`).join('')],
+ neon:([c])=>['0 0 220 70',`<rect x="0" y="0" width="220" height="70" rx="10" fill="rgba(0,0,0,.25)"/><text x="110" y="45" text-anchor="middle" font-family="Brush Script MT,cursive" font-size="30" fill="${c}" style="filter:drop-shadow(0 0 4px ${c})">home sweet home</text>`],
+ tv:([c])=>['0 0 200 118',`<rect x="30" y="0" width="140" height="80" rx="3" fill="#111"/><rect x="34" y="4" width="132" height="72" fill="#1d2530"/><path d="M40 70L90 10" stroke="#2c3644" stroke-width="10"/><rect x="0" y="84" width="200" height="28" rx="2" fill="${c}"/><line x1="66" y1="84" x2="66" y2="112" stroke="${shade(c,-25)}"/><line x1="134" y1="84" x2="134" y2="112" stroke="${shade(c,-25)}"/><rect x="8" y="112" width="5" height="6" fill="#333"/><rect x="187" y="112" width="5" height="6" fill="#333"/>`],
+ e:([ch])=>['0 0 100 100',`<text x="50" y="86" font-size="86" text-anchor="middle">${ch}</text>`]
+};
+function itemSVG(it){const i=it.r.indexOf(':');const k=it.r.slice(0,i),args=it.r.slice(i+1).split(',');const [vb,g]=DRAW[k](args);return {vb,svg:`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`}}
+const ASPECT={};function aspect(it){if(!ASPECT[it.id]){const v=itemSVG(it).vb.split(' ').map(Number);ASPECT[it.id]=v[3]/v[2]}return ASPECT[it.id]}
+
+function windowSVG(type,L){
+ const sky=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#e8f4fb"/></linearGradient></defs>`;
+ if(L===5) return `<svg viewBox="0 0 100 60" preserveAspectRatio="none" style="left:6%;top:6%;width:88%;height:50%" class="win">${sky}<rect width="100" height="60" fill="url(#sk)"/><circle cx="78" cy="20" r="8" fill="#ffd36e" opacity=".9"/><path d="M0 44Q20 34 40 42T80 38T100 40V60H0Z" fill="#7aa6c2"/><path d="M0 50Q25 44 50 50T100 48V60H0Z" fill="#5d8fb0"/></svg><div class="win" style="left:0;right:0;top:52%;height:8%;background:repeating-linear-gradient(90deg,#3a3a3a 0 3px,transparent 3px 26px);border-top:4px solid #3a3a3a"></div>`;
+ const pos='left:58%;top:9%;width:30%;';
+ const frames={
+  grid:`<svg viewBox="0 0 60 70" class="win" style="${pos}height:44%">${sky}<rect width="60" height="70" fill="url(#sk)"/>${[15,30,45].map(x=>`<rect x="${x-1}" y="0" width="2" height="70" fill="#222"/>`).join('')}${[17,35,52].map(y=>`<rect x="0" y="${y-1}" width="60" height="2" fill="#222"/>`).join('')}<rect width="60" height="70" fill="none" stroke="#222" stroke-width="4"/></svg>`,
+  simple:`<svg viewBox="0 0 60 70" class="win" style="${pos}height:44%">${sky}<rect width="60" height="70" fill="url(#sk)"/><rect x="29" width="2" height="70" fill="#fff"/><rect width="60" height="70" fill="none" stroke="#fff" stroke-width="5"/><rect x="-3" y="66" width="66" height="6" fill="#fff"/></svg>`,
+  arch:`<svg viewBox="0 0 60 70" class="win" style="${pos}height:46%">${sky}<path d="M2 70V30A28 28 0 0 1 58 30V70Z" fill="url(#sk)" stroke="#fff" stroke-width="4"/><path d="M2 56Q30 48 58 56V70H2Z" fill="#5d8fb0"/><rect x="29" y="2" width="2" height="68" fill="#fff"/></svg>`,
+  shutters:`<svg viewBox="0 0 80 70" class="win" style="left:54%;top:10%;width:38%;height:42%">${sky}<rect x="20" y="4" width="40" height="62" fill="url(#sk)" stroke="#6b4a2e" stroke-width="4"/><path d="M20 50Q40 40 60 50V66H20Z" fill="#6f9a5a"/><rect x="0" y="4" width="18" height="62" fill="#3f6b4a"/><rect x="62" y="4" width="18" height="62" fill="#3f6b4a"/>${[12,22,32,42,52].map(y=>`<line x1="2" y1="${y}" x2="16" y2="${y}" stroke="#2c4d34"/><line x1="64" y1="${y}" x2="78" y2="${y}" stroke="#2c4d34"/>`).join('')}</svg>`,
+  shoji:`<svg viewBox="0 0 60 70" class="win" style="${pos}height:44%"><rect width="60" height="70" fill="#f7f1e3"/>${[12,24,36,48].map(x=>`<rect x="${x-.6}" y="0" width="1.2" height="70" fill="#8a6a4a"/>`).join('')}${[14,28,42,56].map(y=>`<rect x="0" y="${y-.6}" width="60" height="1.2" fill="#8a6a4a"/>`).join('')}<rect width="60" height="70" fill="none" stroke="#6b4a2e" stroke-width="4"/></svg>`,
+  tall:`<svg viewBox="0 0 50 90" class="win" style="left:62%;top:4%;width:24%;height:56%">${sky}<rect width="50" height="90" fill="url(#sk)"/><rect x="24" width="2" height="90" fill="#fff"/>${[22,45,68].map(y=>`<rect y="${y}" width="50" height="2" fill="#fff"/>`).join('')}<rect width="50" height="90" fill="none" stroke="#fff" stroke-width="4"/><path d="M-4 0H54" stroke="#fff" stroke-width="6"/></svg>`,
+  round:`<svg viewBox="0 0 60 60" class="win" style="left:62%;top:10%;width:24%;height:36%">${sky}<circle cx="30" cy="30" r="27" fill="url(#sk)" stroke="#fff" stroke-width="5"/><path d="M5 38Q30 30 55 38A27 27 0 0 1 5 38Z" fill="#5d8fb0"/><circle cx="40" cy="22" r="5" fill="#ffd36e"/></svg>`
+ };
+ return frames[type]||frames.simple;
+}
+function bgCss(o){return `background:${o.css};${o.bs?`background-size:${o.bs};`:''}`}
+function sceneHTML(d,L,homeKey,opts={}){
+ const h=HOMES[homeKey]||HOMES.nordico;
+ const items=(d.items||[]).map((o,idx)=>{const it=ITEM[o.id];if(!it)return '';const w=it.sz*(o.s||1);const z=it.pl==='r'?1:10+Math.round(o.y*10);
+  return `<div class="it ${it.pl==='r'?'rug':''} ${o.fl?'flip':''} ${opts.sel===o.u?'sel':''} ${it.f.includes('locked')?'locked':''}" data-u="${o.u}" style="left:${o.x}%;top:${o.y}%;width:${w}%;z-index:${z}">${itemSVG(it).svg}</div>`}).join('');
+ return `<div class="scene" id="${opts.id||''}"><div class="wall" style="${bgCss(WALLS[d.wall]||WALLS.blanco)}"></div>${windowSVG(h.win,L)}<div class="skirt"></div><div class="floor" style="${bgCss(FLOORS[d.floor]||FLOORS.roble)}"></div>${items}${!(d.items||[]).length&&opts.edit?'<div class="empty">Toca un objeto del catálogo para añadirlo ✨</div>':''}<div class="vignette"></div></div>`;
+}
+
+/* ---------------------- RED: ntfy / local ---------------------- */
+let msgs=[];const seen=new Set();let online=false;let outbox=JSON.parse(localStorage.getItem('dd_out_'+ROOM+PK)||'[]');
+function saveOut(){localStorage.setItem('dd_out_'+ROOM+PK,JSON.stringify(outbox))}
+function ingest(m,fromNet){
+ if(!m||!m.u||seen.has(m.u))return false;seen.add(m.u);msgs.push(m);
+ if(fromNet&&m.from!==ME&&m.t>LOAD_T-8000)notify(m);
+ return true;
+}
+let rerenderT=null;function changed(){clearTimeout(rerenderT);rerenderT=setTimeout(()=>{rebuild();route()},60)}
+async function publish(m){
+ if(LOCAL){const log=JSON.parse(localStorage.getItem('ddlog_'+ROOM)||'[]');log.push(m);localStorage.setItem('ddlog_'+ROOM,JSON.stringify(log));bc.postMessage(m);return true}
+ try{const r=await fetch(NTFY,{method:'POST',body:JSON.stringify(m)});return r.ok}catch(e){return false}
+}
+async function flush(){
+ for(const m of [...outbox]){const ok=await publish(m);if(ok){outbox=outbox.filter(x=>x.u!==m.u);saveOut()}else{setDot(false);setTimeout(flush,4000);return}}
+}
+function send(type,data={}){
+ const m={type,g:GAME,from:ME,t:Date.now(),u:rnd()+rnd(),...data};
+ ingest(m,false);outbox.push(m);saveOut();flush();changed();return m;
+}
+let bc;
+function connect(){
+ outbox.forEach(m=>ingest(m,false));
+ if(LOCAL){
+  bc=new BroadcastChannel('dd-'+ROOM);bc.onmessage=e=>{if(ingest(e.data,true))changed()};
+  JSON.parse(localStorage.getItem('ddlog_'+ROOM)||'[]').forEach(m=>ingest(m,false));setDot(true);changed();return;
+ }
+ let es;
+ const open=()=>{
+  try{es=new EventSource(NTFY+'/sse?since=all')}catch(e){setTimeout(open,5000);return}
+  es.onopen=()=>setDot(true);
+  es.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event&&d.event!=='message')return;const m=JSON.parse(d.message);if(ingest(m,true))changed()}catch(err){}};
+  es.onerror=()=>{setDot(false)};
+ };
+ open();changed();
+}
+function setDot(v){online=v;document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',v))}
+
+/* ---------------------- ESTADO ---------------------- */
+let ME=localStorage.getItem('dd_me_'+ROOM+PK)||null;
+let GAME='g0';let P={};
+function rebuild(){
+ let g='g0',gt=0;msgs.forEach(m=>{if(m.type==='reset'&&m.t>gt){gt=m.t;g=m.ng}});GAME=g;
+ P={};PLAYERS.forEach(p=>P[p]={joined:false,home:null,sub:{},rate:{}});
+ msgs.filter(m=>m.g===GAME).sort((a,b)=>a.t-b.t).forEach(m=>{const p=P[m.from];if(!p)return;
+  if(m.type==='join')p.joined=true;
+  if(m.type==='home'&&HOMES[m.home])p.home=m.home;
+  if(m.type==='submit'&&!p.sub[m.lvl])p.sub[m.lvl]=m;
+  if(m.type==='rate'&&!p.rate[m.lvl])p.rate[m.lvl]=m;
+ });
+}
+function lsKey(){return 'dd_loc_'+ROOM+'_'+GAME+'_'+ME}
+function loc(){try{return JSON.parse(localStorage.getItem(lsKey()))||{intro:{},res:{},des:{},timer:{}}}catch(e){return {intro:{},res:{},des:{},timer:{}}}}
+function saveLoc(l){localStorage.setItem(lsKey(),JSON.stringify(l))}
+
+/* presupuesto y puntuación */
+function ratingPts(who,L){const r=P[OTHER(who)].rate[L];if(!r)return null;return r.r.reduce((a,b)=>a+b,0)*3}
+function levelScore(who,L){const s=P[who].sub[L];const rp=ratingPts(who,L);if(!s||rp==null)return null;return rp+s.auto.total}
+function budgetFor(who,L){
+ const h=HOMES[P[who].home]||HOMES.nordico;let b=Math.round(LEVELS[L].base*h.mult);
+ if(eventFor(GAME,L)==='herencia')b+=250;
+ if(L===5&&P[who].home==='mediterraneo')b+=300;
+ if(L>1){const ps=P[who].sub[L-1];const sc=levelScore(who,L-1);if(ps)b+=Math.round(Math.max(0,ps.budget-ps.spent)*.5)+(sc||0)*4}
+ return b;
+}
+function priceOf(it,L,who){
+ let p=it.p;const ev=eventFor(GAME,L);
+ if(ev==='rebajas'&&it.f.includes('light'))p*=.7;
+ if(ev==='inflacion'&&it.tab==='textil')p*=1.25;
+ if(ev==='outlet'&&it.f.includes('big')&&it.tab==='mueble')p*=.85;
+ if(it.tab==='planta'&&P[who||ME].home==='boho')p*=.8;
+ return Math.round(p);
+}
+const surfPrice=(o,L)=>Math.round(o.p*LVF[L]);
+function spentOf(d,L,who){let s=0;
+ const h=HOMES[P[who].home];
+ if(d.wall!==h.wall)s+=surfPrice(WALLS[d.wall],L);
+ if(d.floor!==defaultFloor(h,L))s+=surfPrice(FLOORS[d.floor],L);
+ d.items.forEach(o=>{const it=ITEM[o.id];if(it&&!it.f.includes('locked'))s+=o.pp??priceOf(it,L,who)});return s}
+function defaultFloor(h,L){return L===5?'deck':h.floor}
+const total=who=>{let t=0;for(let L=1;L<=NLV;L++)t+=levelScore(who,L)||0;return t};
+
+/* ---------------------- DON COJÍN (crítico) ---------------------- */
+function critic(d,L,homeKey,early){
+ const home=HOMES[homeKey],st=home.st,ev=eventFor(GAME,L);
+ const its=d.items.map(o=>ITEM[o.id]).filter(Boolean);
+ const has=f=>its.filter(it=>it.f.includes(f)).length;
+ const n=its.length;
+ let w=0,m=0;const add=(s,wt)=>{w+=wt;if(s.includes(st))m+=wt;else if(s.includes('all'))m+=wt*.6};
+ add(WALLS[d.wall].st,2);add(FLOORS[d.floor].st,2);its.forEach(it=>add(it.st,1));
+ const estilo=Math.round(m/w*10);
+ const reto=Math.round(LEVELS[L].retoF(has,n)*10);
+ let inter=0;const ok=[],ko=[];LEVELS[L].rules.forEach(([lab,p,fn])=>{if(fn(has)){inter+=p;ok.push(lab)}else ko.push(lab)});
+ if(n>18){inter-=3;ko.push('Demasiadas cosas: parece un trastero')}
+ if(n<4)inter=Math.round(inter*.5);
+ inter=clamp(inter,0,10);
+ const paid=its.filter(it=>it.p>0);const avg=paid.length?paid.reduce((a,it)=>a+it.s,0)/paid.length:2.5;
+ const use=d.spent/Math.max(1,d.budget);
+ const calidad=clamp(Math.round((avg-2.5)*3.4+(use>=.6?2:use>=.35?1:0)),0,10);
+ let bonus=0;const bl=[];
+ const trends=its.filter(it=>it.t).length+(WALLS[d.wall].t?1:0)+(FLOORS[d.floor].t?1:0);
+ if(trends>=3){bonus+=2;bl.push('Tendencia 2026 (tonos tierra, madera, fibras): +2')}
+ if(ev==='viral'){const b=Math.min(4,has('plant'));if(b){bonus+=b;bl.push(`Plantas virales: +${b}`)}}
+ if(ev==='reloj'&&early){bonus+=2;bl.push('Entregado a tiempo: +2')}
+ if(homeKey==='japandi'&&n<=10){bonus+=3;bl.push('Estudio japandi con ≤10 objetos: +3')}
+ if(homeKey==='glam'){bonus-=2;bl.push('Piso señorial: Don Cojín exige más (-2)')}
+ const kitsch=its.filter(it=>it.st.includes('kitsch')&&!it.f.includes('locked')).length;
+ if(kitsch>=1){bl.push(kitsch>1?'Demasiado kitsch, pero tiene su gracia':'Ese toque kitsch… atrevido')}
+ const tot=clamp(estilo+reto+inter+calidad+bonus,0,40);
+ const parts={estilo,reto,inter,calidad};
+ const sorted=Object.entries(parts).sort((a,b)=>a[1]-b[1]);
+ const BAD={estilo:`¿${STYLES[st]}? Yo veo un mercadillo. Le falta coherencia de estilo.`,reto:'Has ignorado el reto del nivel. Las normas también son decoración.',inter:'Esto no respeta lo básico del interiorismo: '+(ko[0]||'falta algo').toLowerCase()+'.',calidad:'Calidad-precio cuestionable. Lo barato sale caro, querida criatura.'};
+ const GOOD={estilo:`Coherencia ${STYLES[st].toLowerCase()} impecable. Me quito el sombrero.`,reto:'Reto del nivel superado con nota.',inter:'Distribución de manual: '+(ok.slice(0,2).join(', ')||'bien resuelta').toLowerCase()+'.',calidad:'Has comprado con cabeza: piezas de calidad bien aprovechadas.'};
+ const lines=[];if(sorted[3][1]>=7)lines.push(GOOD[sorted[3][0]]);if(sorted[0][1]<=5)lines.push(BAD[sorted[0][0]]);
+ if(!lines.length)lines.push(tot>=28?'Correcto, elegante, sin sustos. Podría vivir aquí… un fin de semana.':'Ni frío ni calor. Como un café descafeinado.');
+ if(its.some(it=>it.id==='cat'))lines.push('El gato le da un 10, eso sí.');
+ if(its.some(it=>it.id==='moai'))lines.push('El moai me está mirando. No me gusta.');
+ return {total:tot,parts,bonus,bl,lines};
+}
+
+/* ---------------------- UI helpers ---------------------- */
+function toast(t,big,ms=3200,id){if(id)document.getElementById(id)?.remove();const d=document.createElement('div');if(id)d.id=id;d.className='toast'+(big?' big':'');d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>{d.style.transition='.3s';d.style.opacity=0;setTimeout(()=>d.remove(),300)},ms)}
+let actx;function beep(f=660,d=.08,type='sine',v=.05){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.stop(actx.currentTime+d)}catch(e){}}
+const coin=()=>{beep(880,.07,'square',.03);setTimeout(()=>beep(1320,.12,'square',.03),70)};
+const buzz=(p=40)=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function notify(m){
+ const n=`<b class="${m.from[0]}">${m.from} ${EMO[m.from]}</b>`;
+ if(m.type==='taunt'){toast(`${n}: ${esc(m.txt)}`,true,4200);buzz([60,40,60]);beep(520,.15,'triangle')}
+ if(m.type==='join')toast(`${n} ha entrado en la partida 👀`);
+ if(m.type==='home')toast(`${n} ha elegido: ${HOMES[m.home]?.e} ${HOMES[m.home]?.n}`);
+ if(m.type==='submit'){toast(`${n} ha entregado su ${LEVELS[m.lvl].n.toLowerCase()} ${LEVELS[m.lvl].e}`,true);buzz(80)}
+ if(m.type==='rate')toast(`${n} ya te ha puntuado ${LEVELS[m.lvl].a} ${LEVELS[m.lvl].n.toLowerCase()} 😬`);
+ if(m.type==='reset')toast('🔄 ¡Nueva partida!',true);
+}
+function overlay(html,cls=''){closeOv();const o=document.createElement('div');o.className='overlay '+cls;o.id='ov';o.innerHTML=`<div class="sheet">${html}</div>`;o.onclick=e=>{if(e.target===o)closeOv()};document.body.appendChild(o);return o}
+function closeOv(){$('#ov')?.remove()}
+function confetti(n=160){const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#c4613a','#6b7a4b','#d4a017','#2f6fb0','#d14d72','#f6f1e9'];const ps=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6,c:cols[Math.random()*6|0],a:Math.random()*6}));let f=0;(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-4,-2,8+p.r,5);x.restore()});if(++f<260)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+function stars(s){return '★'.repeat(Math.round(s))+'☆'.repeat(5-Math.round(s))}
+function lvDots(cur){let s='<div class="lvdots">';for(let l=1;l<=NLV;l++)s+=`<i class="${l<cur?'d':l===cur?'c':''}"></i>`;return s+'</div>'}
+function header(){return `<div class="row small mute" style="justify-content:space-between;margin:2px 0 4px"><span><span class="dot ${online?'on':''}"></span> Sala ${esc(ROOM.slice(-6))}</span><span class="${ME?.[0]||''}"><b>${ME||''} ${EMO[ME]||''}</b></span></div>`}
+
+/* ---------------------- ROUTER ---------------------- */
+let curKey=null;
+function route(){
+ const app=$('#app');let key,fn;
+ if(!ME){key='login';fn=vLogin}
+ else if(!P[ME].home){key='home';fn=vHome}
+ else{
+  const O=OTHER(ME),l=loc();
+  for(let L=1;L<=NLV;L++){
+   if(!P[ME].sub[L]){key=(l.intro[L]?'edit':'intro')+L;fn=l.intro[L]?()=>vEdit(L):()=>vIntro(L);break}
+   if(!P[O].sub[L]){key='waitsub'+L+(P[O].home||'');fn=()=>vWait(L,'sub');break}
+   if(!P[ME].rate[L]){key='rate'+L;fn=()=>vRate(L);break}
+   if(!P[O].rate[L]){key='waitrate'+L;fn=()=>vWait(L,'rate');break}
+   if(!l.res[L]){key='res'+L;fn=()=>vResults(L);break}
+  }
+  if(!key){key='final';fn=vFinal}
+ }
+ if(key===curKey&&!key.startsWith('wait'))return;
+ const same=key===curKey;curKey=key;
+ if(!same){app.innerHTML='';scrollTo(0,0)}
+ fn(app);fab();
+}
+function fab(){
+ document.querySelectorAll('.fab').forEach(f=>f.remove());if(!ME)return;
+ const b=document.createElement('button');b.className='fab';b.textContent='💬';b.onclick=vTaunt;document.body.appendChild(b);
+ const m=document.createElement('button');m.className='fab menu';m.textContent='☰';m.onclick=vMenu;document.body.appendChild(m);
+}
+
+/* ---------------------- VISTAS ---------------------- */
+function vLogin(app){
+ app.innerHTML=`<div class="hero"><div class="logo">🛋️</div><h1>Duelo Deco</h1><div class="sub">Dos personas. Una casa. Solo una sabe decorar.</div></div>
+ <div class="card"><b>Cómo se juega</b><ol class="small" style="padding-left:18px;margin:6px 0;line-height:1.5">
+ <li>Cada uno elige su casa base.</li><li>5 niveles: salón, dormitorio, cocina-comedor, baño y terraza.</li>
+ <li>Cada nivel tiene presupuesto, un <b>reto</b> y un <b>evento sorpresa</b>.</li>
+ <li>Al entregar, el otro puntúa tu diseño (60 pts) y <b>Don Cojín</b>, crítico implacable, pone el resto (40 pts).</li>
+ <li>Cuanto mejor la nota, más presupuesto en el siguiente nivel. 💸</li></ol></div>
+ <h3 class="center" style="margin-top:16px">¿Quién eres?</h3>
+ <div class="who"><button class="bgW" data-w="Winner"><span>👑</span>Winner<small>El que va a ganar</small></button><button class="bgL" data-w="Loser"><span>💅</span>Loser<small>(el nombre no lo elegí yo)</small></button></div>`;
+ app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ME=b.dataset.w;localStorage.setItem('dd_me_'+ROOM+PK,ME);buzz();send('join');curKey=null;route()});
+}
+function vHome(app){
+ let sel=null;
+ app.innerHTML=header()+`<h2>Elige tu casa base</h2><p class="mute small">Cada casa tiene un estilo propio. Don Cojín premia que seas fiel a él (o que lo mezcles con gracia).</p>
+ <div class="homes">${Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}"><div class="thumb mini">${sceneHTML({wall:h.wall,floor:h.floor,items:demoItems(k)},1,k)}</div><div><b>${h.e} ${h.n}</b><div class="small mute">${h.d}</div><div class="small" style="margin-top:4px"><span class="pill">${STYLES[h.st]}</span> <span class="pill">x${h.mult} 💰</span></div><div class="small" style="margin-top:4px">⭐ ${h.perk}</div></div></button>`).join('')}</div>
+ <div style="position:sticky;bottom:12px;margin-top:12px"><button class="btn acc" id="go" disabled>Elige una casa</button></div>`;
+ app.querySelectorAll('.home').forEach(b=>b.onclick=()=>{sel=b.dataset.h;app.querySelectorAll('.home').forEach(x=>x.classList.toggle('sel',x===b));const g=$('#go');g.disabled=false;g.textContent=`Me quedo con ${HOMES[sel].n} →`;beep(700)});
+ $('#go').onclick=()=>{if(sel){send('home',{home:sel});coin()}};
+}
+function demoItems(k){const m={industrial:['sofa_chester','lamp_arc','shelf_metal'],nordico:['sofa_nord','lamp_paper','monstera'],mediterraneo:['sofa_lino','olive','mirror_sun'],rustico:['arm_leather','shelf_oak','sunflower'],japandi:['sofa_lino','bamboo','lamp_paper'],glam:['sofa_velvet','chandelier','palm'],boho:['sofa_terra','arm_rattan','monstera']}[k];
+ const pos=[[40,92],[80,88],[12,90]];return m.map((id,i)=>{const it=ITEM[id];return {u:'d'+i,id,x:pos[i][0],y:it.pl==='c'?(it.sz*aspect(it)/.8):pos[i][1],s:1}})}
+
+function vIntro(L){
+ const app=$('#app');const lv=LEVELS[L],ek=eventFor(GAME,L),ev=EVENTS[ek];const b=budgetFor(ME,L);
+ const prev=L>1?P[ME].sub[L-1]:null;
+ app.innerHTML=header()+lvDots(L)+`<div class="center"><div style="font-size:60px">${lv.e}</div><div class="mute small">NIVEL ${L} DE ${NLV}</div><h1 style="font-size:36px">${lv.n}</h1>
+ <div class="money" style="font-size:30px">${eur(b)}</div><div class="small mute">de presupuesto${prev?` (incluye bonus de ${eur(b-Math.round(lv.base*HOMES[P[ME].home].mult)-(ek==='herencia'?250:0)-(L===5&&P[ME].home==='mediterraneo'?300:0))} por tu nota y lo que ahorraste)`:''}</div></div>
+ <div class="evcard" id="evc"><div class="evinner"><div class="evface evback">🃏<br>Toca para descubrir<br>el evento sorpresa</div><div class="evface evfront"><div class="e">${ev.e}</div><h3>${ev.n}</h3><div class="small">${ev.d}</div></div></div></div>
+ <div class="reto">🎯 <b>Reto:</b> ${lv.reto}</div><div class="tip">💡 <b>Tip de interiorista:</b> ${lv.tip}</div>
+ <button class="btn acc" id="go" style="margin-top:8px" disabled>Descubre el evento primero</button>`;
+ $('#evc').onclick=()=>{if($('#evc').classList.contains('flip'))return;$('#evc').classList.add('flip');beep(400,.1,'triangle');setTimeout(()=>{beep(900,.2,'triangle');buzz(50)},500);const g=$('#go');g.disabled=false;g.textContent='¡A decorar! 🎨'};
+ $('#go').onclick=()=>{const l=loc();l.intro[L]=1;if(ek==='reloj'&&!l.timer[L])l.timer[L]=Date.now();saveLoc(l);curKey=null;route()};
+}
+
+/* ---------- editor ---------- */
+let ED=null;
+function vEdit(L){
+ const app=$('#app');const l=loc();const h=HOMES[P[ME].home];
+ let d=l.des[L];
+ if(!d){d={wall:h.wall,floor:defaultFloor(h,L),items:[]};
+  if(eventFor(GAME,L)==='suegra')d.items.push({u:rnd(),id:'suegra',x:70,y:86,s:1});
+  l.des[L]=d;saveLoc(l)}
+ ED={L,d,sel:null,tab:'mueble',budget:budgetFor(ME,L)};
+ app.innerHTML=`<div class="top">${header()}<div class="row"><div class="grow"><div class="lv">${LEVELS[L].e} ${LEVELS[L].n} <span class="small mute">· nivel ${L}/${NLV}</span></div><div class="small"><span class="chip">${EVENTS[eventFor(GAME,L)].e} ${EVENTS[eventFor(GAME,L)].n}</span> <span id="tmr" class="timer"></span></div></div><div style="text-align:right"><div class="money" id="money"></div><div class="small mute">restante</div></div></div></div>
+ <div id="sc"></div><div class="tools" id="tools"></div>
+ <div class="tabs" id="tabs">${TABS.map(([k,t])=>`<button data-t="${k}">${t}</button>`).join('')}</div>
+ <div class="cat" id="cat"></div>
+ <div class="reto small" id="retobox"></div>
+ <button class="btn acc" id="submit">Entregar diseño ✅</button>`;
+ $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ED.tab=b.dataset.t;drawCat();beep(500,.04)});
+ $('#submit').onclick=()=>confirmSubmit(false);
+ drawScene();drawCat();drawMoney();
+ clearInterval(window._tm);
+ if(l.timer[L]){const tick=()=>{const left=240-Math.floor((Date.now()-l.timer[L])/1000);const t=$('#tmr');if(!t){clearInterval(window._tm);return}
+  if(left<=0){clearInterval(window._tm);t.textContent='0:00';doSubmit(false);return}t.textContent=`⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left<=10)beep(300,.05)};tick();window._tm=setInterval(tick,1000)}
+}
+function persist(){const l=loc();l.des[ED.L]=ED.d;saveLoc(l)}
+function drawMoney(){const s=spentOf(ED.d,ED.L,ME);const r=ED.budget-s;const m=$('#money');m.textContent=eur(r);m.classList.toggle('neg',r<0);
+ const its=ED.d.items.map(o=>ITEM[o.id]);const has=f=>its.filter(it=>it.f.includes(f)).length;const fr=LEVELS[ED.L].retoF(has,its.length);
+ $('#retobox').innerHTML=`🎯 <b>Reto:</b> ${LEVELS[ED.L].reto} ${fr>=1?'<b style="color:var(--ol)">✔ conseguido</b>':`<span class="mute">(${Math.round(fr*100)}%)</span>`}<br><span class="mute">${ED.d.items.length} objetos · gastado ${eur(s)} de ${eur(ED.budget)}</span>`}
+function drawScene(){
+ $('#sc').innerHTML=sceneHTML(ED.d,ED.L,P[ME].home,{edit:1,sel:ED.sel,id:'scene'});
+ const sc=$('#scene');
+ sc.addEventListener('pointerdown',e=>{const el=e.target.closest('.it');if(!el){if(ED.sel){ED.sel=null;drawScene();drawTools()}return}
+  e.preventDefault();const u=el.dataset.u;const o=ED.d.items.find(i=>i.u===u);if(!o)return;
+  if(ED.sel!==u){ED.sel=u;sc.querySelectorAll('.it').forEach(x=>x.classList.toggle('sel',x.dataset.u===u));drawTools();beep(600,.03)}
+  const r=sc.getBoundingClientRect();const ox=e.clientX-(o.x/100*r.width),oy=e.clientY-(o.y/100*r.height);
+  el.setPointerCapture(e.pointerId);
+  const mv=ev=>{o.x=clamp((ev.clientX-ox)/r.width*100,2,98);o.y=clamp((ev.clientY-oy)/r.height*100,8,100);el.style.left=o.x+'%';el.style.top=o.y+'%';if(ITEM[o.id].pl!=='r')el.style.zIndex=10+Math.round(o.y*10)};
+  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);persist()};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ });
+ drawTools();
+}
+function drawTools(){
+ const t=$('#tools');const o=ED.d.items.find(i=>i.u===ED.sel);
+ if(!o){t.innerHTML='<span class="small mute" style="align-self:center">Arrastra los objetos para colocarlos · toca uno para editarlo</span>';return}
+ const it=ITEM[o.id];const lock=it.f.includes('locked');
+ t.innerHTML=`<button data-a="s-">➖</button><button data-a="s+">➕</button><button data-a="fl">⇋</button><button data-a="dup">⧉</button><button data-a="info">ℹ️</button>${lock?'':`<button class="del" data-a="del">🗑️ ${eur(o.pp??priceOf(it,ED.L,ME))}</button>`}`;
+ t.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+  if(a==='s-')o.s=Math.max(.45,(o.s||1)-.12);if(a==='s+')o.s=Math.min(1.9,(o.s||1)+.12);if(a==='fl')o.fl=!o.fl;
+  if(a==='info'){showItem(it,true);return}
+  if(a==='dup'){if(lock)return;buy(it,{x:Math.min(96,o.x+6),y:o.y,s:o.s,fl:o.fl});return}
+  if(a==='del'){ED.d.items=ED.d.items.filter(i=>i!==o);ED.sel=null;beep(300,.1,'sawtooth',.03);toast(`Vendido: ${esc(it.n)} (+${eur(o.pp??priceOf(it,ED.L,ME))})`)}
+  persist();drawScene();drawMoney();drawCat()});
+}
+function drawCat(){
+ const c=$('#cat');$('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===ED.tab));
+ const L=ED.L;
+ if(ED.tab==='wall'||ED.tab==='floor'){
+  const src=ED.tab==='wall'?WALLS:FLOORS;const h=HOMES[P[ME].home];const def=ED.tab==='wall'?h.wall:defaultFloor(h,L);
+  c.innerHTML=Object.entries(src).filter(([k,o])=>!o.lv||o.lv.includes(L)||k===def).map(([k,o])=>`<button class="item sw ${ED.d[ED.tab]===k?'cur':''}" data-k="${k}"><div class="pic" style="${bgCss(o)}"></div>${o.t?'<span class="trend">🔥</span>':''}<div class="nm">${o.n}</div><div class="pr">${k===def?'<span class="small">De serie</span>':eur(surfPrice(o,L))}</div><div class="small mute">${o.st.map(s=>STYLES[s]||(s==='all'?'Neutro':'Kitsch')).join(', ')}</div></button>`).join('');
+  c.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const prev=ED.d[ED.tab];ED.d[ED.tab]=k;if(spentOf(ED.d,L,ME)>ED.budget){ED.d[ED.tab]=prev;noMoney(b);return}coin();persist();drawScene();drawCat();drawMoney()});
+  return;
+ }
+ const list=Object.values(ITEM).filter(it=>it.tab===ED.tab&&it.lv.includes(L)).sort((a,b)=>a.p-b.p);
+ c.innerHTML=list.map(it=>{const p=priceOf(it,L,ME);const own=ED.d.items.filter(o=>o.id===it.id).length;return `<button class="item" data-id="${it.id}">${own?`<span class="owned">x${own}</span>`:''}${it.t?'<span class="trend">🔥</span>':''}<div class="pic">${itemSVG(it).svg}</div><div class="nm">${it.n}</div><div class="pr">${p?eur(p):'Gratis'}${p!==it.p?`<span class="old">${eur(it.p)}</span>`:''}</div><div class="st">${stars(it.s)} <span class="mute">${it.s.toFixed(1)}</span></div></button>`}).join('');
+ c.querySelectorAll('.item').forEach(b=>b.onclick=()=>showItem(ITEM[b.dataset.id]));
+}
+function noMoney(el){el?.classList.add('shake');setTimeout(()=>el?.classList.remove('shake'),400);buzz([30,30,30]);beep(180,.2,'sawtooth',.04);toast('💸 No te llega el presupuesto. Vende algo o elige otra cosa.')}
+function showItem(it,owned){
+ const p=priceOf(it,ED.L,ME);
+ const o=overlay(`<div class="row"><div style="width:120px;flex:none;background:radial-gradient(circle,#f3ece0,#fff 70%);border-radius:14px;padding:8px">${itemSVG(it).svg.replace('<svg','<svg style="width:100%;height:auto;max-height:110px"')}</div><div class="grow"><h3>${it.n}</h3><div class="small mute">${it.shop}</div><div class="money">${p?eur(p):'Gratis'}</div><div class="st" style="color:#b8860b">${stars(it.s)} <b>${it.s.toFixed(1)}</b> <span class="small mute">(${30+hash(it.id)%900} reseñas)</span></div><div class="small" style="margin-top:4px">${it.st.map(s=>`<span class="pill">${STYLES[s]||(s==='all'?'Combina con todo':'Kitsch 🤡')}</span>`).join(' ')} ${it.t?'<span class="pill">🔥 Tendencia 2026</span>':''}</div></div></div>
+ <div style="margin-top:10px">${reviews(it).map(r=>`<div class="rev"><span style="color:#b8860b">${stars(r.s)}</span> “${r.t}”<br><b>— ${r.a}</b></div>`).join('')}</div>
+ ${owned?'':`<button class="btn acc" id="buy" style="margin-top:10px">Añadir a mi ${LEVELS[ED.L].n.toLowerCase()} · ${p?eur(p):'Gratis'}</button>`}<button class="btn ghost" style="margin-top:8px" onclick="closeOv()">Cerrar</button>`);
+ if(!owned)o.querySelector('#buy').onclick=()=>{if(buy(it))closeOv();else noMoney(o.querySelector('#buy'))};
+}
+function buy(it,pos={}){
+ const L=ED.L;const p=priceOf(it,L,ME);
+ if(spentOf(ED.d,L,ME)+p>ED.budget){noMoney();return false}
+ const n=ED.d.items.length;
+ let y=it.pl==='r'?94:it.pl==='w'?(it.id.startsWith('curtain')?62:44):it.pl==='c'?(it.sz*aspect(it)/.8+1):80+(n%4)*4;
+ const o={u:rnd(),id:it.id,x:pos.x??(30+(n*17)%45),y:pos.y??y,s:pos.s||1,fl:pos.fl,pp:p};
+ ED.d.items.push(o);ED.sel=o.u;coin();buzz(15);persist();drawScene();drawCat();drawMoney();
+ toast(`🛒 ${esc(it.n)} añadido`,false,1500,'tbuy');return true;
+}
+function confirmSubmit(){
+ const n=ED.d.items.length;
+ const o=overlay(`<h2>¿Entregar tu ${LEVELS[ED.L].n.toLowerCase()}?</h2><p class="mute">Una vez entregado, ${OTHER(ME)} lo verá y lo puntuará. No hay vuelta atrás.</p>
+ <div class="mini">${sceneHTML(ED.d,ED.L,P[ME].home)}</div><p class="small">${n} objetos · gastado ${eur(spentOf(ED.d,ED.L,ME))} de ${eur(ED.budget)}${n<4?'<br>⚠️ Un poco vacío, ¿no? Don Cojín lo va a notar.':''}</p>
+ <button class="btn acc" id="ok">Sí, ¡que tiemble! 🔥</button><button class="btn ghost" style="margin-top:8px" onclick="closeOv()">Seguir decorando</button>`,'mid');
+ o.querySelector('#ok').onclick=()=>{closeOv();doSubmit(true)};
+}
+function doSubmit(early){
+ clearInterval(window._tm);
+ const L=ED.L,l=loc();const timed=!!l.timer[L];
+ const d={wall:ED.d.wall,floor:ED.d.floor,items:ED.d.items.map(o=>({u:o.u,id:o.id,x:+o.x.toFixed(1),y:+o.y.toFixed(1),s:+(o.s||1).toFixed(2),fl:o.fl?1:0}))};
+ const spent=spentOf(ED.d,L,ME),budget=ED.budget;
+ const auto=critic({...d,spent,budget},L,P[ME].home,timed&&early);
+ send('submit',{lvl:L,d,spent,budget,auto});confetti(80);coin();
+}
+
+/* ---------- espera ---------- */
+function vWait(L,what){
+ const app=$('#app');const O=OTHER(ME);
+ const ph=what==='sub'?[`${O} sigue decorando su ${LEVELS[L].n.toLowerCase()}…`,'Seguro que está poniendo otro cojín.','Mientras tanto, mándale una pulla 💬']:[`${O} está puntuando tu ${LEVELS[L].n.toLowerCase()}…`,'Ojalá sea justa/o. (No lo será).','Puedes intentar sobornar con una pulla 💬'];
+ const mine=P[ME].sub[L];
+ app.innerHTML=header()+lvDots(L)+`<div class="wait"><div class="big">${what==='sub'?'🪚':'🧐'}</div><h2>${ph[0]}</h2><p class="mute">${ph[1]}<br>${ph[2]}</p></div>
+ ${mine?`<div class="card"><b>Tu ${LEVELS[L].n.toLowerCase()} entregado</b><div class="mini" style="margin-top:8px">${sceneHTML(mine.d,L,P[ME].home)}</div><p class="small mute">Don Cojín ya lo ha visto… pero su veredicto se revela al final del nivel. 🤐</p></div>`:''}
+ ${!P[O].home?`<p class="center small mute">(${O} aún no ha entrado o no ha elegido casa. ¡Mándale el enlace!)</p>`:''}`;
+}
+
+/* ---------- puntuar ---------- */
+function vRate(L){
+ const app=$('#app');const O=OTHER(ME);const s=P[O].sub[L];
+ const cats=[['🎨','Estilo'],['🛋️','Comodidad'],['✨','Originalidad'],['🏠','¿Viviría aquí?']];
+ const val=[0,0,0,0];let chip='';
+ const its=s.d.items.map(o=>ITEM[o.id]).filter(Boolean);
+ app.innerHTML=header()+lvDots(L)+`<h2>Puntúa ${LEVELS[L].a} ${LEVELS[L].n.toLowerCase()} de <span class="${O[0]}">${O} ${EMO[O]}</span></h2>
+ <div class="mini" style="margin:8px 0">${sceneHTML(s.d,L,P[O].home)}</div>
+ <div class="small mute">${HOMES[P[O].home].e} ${HOMES[P[O].home].n} · ${its.length} objetos · gastó ${eur(s.spent)} de ${eur(s.budget)} · pared ${WALLS[s.d.wall].n.toLowerCase()}, suelo ${FLOORS[s.d.floor].n.toLowerCase()}</div>
+ <details class="small" style="margin:6px 0"><summary>Ver lista de la compra</summary>${its.map(it=>`· ${it.n} <span class="mute">(${it.shop})</span>`).join('<br>')}</details>
+ <div class="card">${cats.map(([e,n],i)=>`<div style="margin:6px 0"><b>${e} ${n}</b><div class="stars" data-i="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}">⭐</button>`).join('')}</div></div>`).join('')}
+ <div class="small mute">Cada estrella vale 3 puntos (máx. 60). Votar 1 a todo por rencor está feo… pero no prohibido.</div></div>
+ <div class="card"><b>Comentario</b><div class="chips" style="margin:8px 0">${['Me encanta 😍','Muy tú 😂','¿Eso es un sofá?','Contrata a un profesional','Vale, este nivel es tuyo','Huele a IKEA desde aquí','Ni tan mal','El gato es lo mejor'].map(c=>`<button>${c}</button>`).join('')}</div><input id="cm" maxlength="120" placeholder="O escribe algo (con cariño… o no)"></div>
+ <button class="btn acc" id="send" disabled>Puntúa las 4 categorías</button>`;
+ app.querySelectorAll('.stars').forEach(st=>st.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+st.dataset.i,v=+b.dataset.v;val[i]=v;st.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));beep(400+v*120,.06);const ok=val.every(x=>x);const sd=$('#send');sd.disabled=!ok;sd.textContent=ok?`Enviar puntuación (${val.reduce((a,b)=>a+b)*3}/60)`:'Puntúa las 4 categorías'}));
+ app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{chip=chip===b.textContent?'':b.textContent;app.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x.textContent===chip))});
+ $('#send').onclick=()=>{const c=[chip,$('#cm').value.trim()].filter(Boolean).join(' · ');send('rate',{lvl:L,r:val,c});coin()};
+}
+
+/* ---------- resultados ---------- */
+function vResults(L){
+ const app=$('#app');const O=OTHER(ME);
+ const card=who=>{const s=P[who].sub[L],r=P[OTHER(who)].rate[L],a=s.auto;const sc=levelScore(who,L);
+  return `<div class="card" style="padding:10px;border-top:5px solid var(--${who[0]})"><div class="row" style="justify-content:space-between"><b class="${who[0]}">${who} ${EMO[who]}</b>${crown===who?'<span class="crown">👑</span>':''}</div>
+  <div class="mini" style="margin:6px 0">${sceneHTML(s.d,L,P[who].home)}</div>
+  <div class="score count" data-v="${sc}">0</div><div class="small mute">puntos</div>
+  <div class="part"><span>❤️ Pareja</span><b>${r.r.reduce((x,y)=>x+y)*3}/60</b></div><div class="small mute">${r.r.map(v=>'⭐'.repeat(v)).join('<br>')}</div>
+  ${r.c?`<div class="small" style="margin:4px 0">“${esc(r.c)}”</div>`:''}
+  <div class="part"><span>🧐 Don Cojín</span><b>${a.total}/40</b></div>
+  <div class="part small"><span>Estilo</span><span>${a.parts.estilo}/10</span></div><div class="part small"><span>Reto</span><span>${a.parts.reto}/10</span></div><div class="part small"><span>Interiorismo</span><span>${a.parts.inter}/10</span></div><div class="part small"><span>Calidad-precio</span><span>${a.parts.calidad}/10</span></div>
+  ${a.bl.map(b=>`<div class="small" style="color:var(--ol)">+ ${b}</div>`).join('')}
+  </div>`};
+ const sW=levelScore('Winner',L),sL=levelScore('Loser',L);const crown=sW===sL?null:sW>sL?'Winner':'Loser';
+ const tW=total('Winner'),tL=total('Loser');
+ app.innerHTML=header()+lvDots(L+1)+`<div class="center"><div class="small mute">RESULTADOS · NIVEL ${L}</div><h1>${LEVELS[L].e} ${LEVELS[L].n}</h1><h3>${crown?`Gana <span class="${crown[0]}">${crown} ${EMO[crown]}</span>`:'¡Empate técnico! 🤝'}</h3></div>
+ <div class="vs">${card('Winner')}${card('Loser')}</div>
+ ${['Winner','Loser'].map(w=>`<div class="don"><div class="av">🧐</div><div><b>Don Cojín sobre ${w}:</b><div class="small">${P[w].sub[L].auto.lines.map(esc).join(' ')}</div></div></div>`).join('')}
+ <div class="card"><b>Marcador general</b>${['Winner','Loser'].map(w=>{const t=total(w);return `<div class="row" style="margin-top:6px"><b class="${w[0]}" style="width:80px">${w}</b><div class="bar grow"><i style="width:${Math.round(t/(NLV*100)*100)}%;background:var(--${w[0]})"></i></div><b style="width:40px;text-align:right">${t}</b></div>`}).join('')}
+ ${L<NLV?`<p class="small mute" style="margin-bottom:0">Tu presupuesto para ${LEVELS[L+1].n.toLowerCase()}: <b>${eur(budgetFor(ME,L+1))}</b></p>`:''}</div>
+ <button class="btn acc" id="next">${L<NLV?`Siguiente: ${LEVELS[L+1].e} ${LEVELS[L+1].n} →`:'Ver el veredicto final 🏆'}</button>`;
+ app.querySelectorAll('.count').forEach(el=>{const v=+el.dataset.v;let c=0;const st=performance.now();(function t(n){c=Math.min(v,Math.round(v*Math.min(1,(n-st)/1200)));el.textContent=c;if(c<v)requestAnimationFrame(t)})(st)});
+ setTimeout(()=>{if(crown===ME){confetti();coin()}else if(crown){beep(220,.4,'sawtooth',.03)}},1250);
+ $('#next').onclick=()=>{const l=loc();l.res[L]=1;saveLoc(l);curKey=null;route()};
+}
+
+/* ---------- final ---------- */
+function vFinal(app){
+ const tW=total('Winner'),tL=total('Loser');const win=tW===tL?null:tW>tL?'Winner':'Loser';const lose=win?OTHER(win):null;
+ const best=w=>{let b=1;for(let L=2;L<=NLV;L++)if(levelScore(w,L)>levelScore(w,b))b=L;return b};
+ app.innerHTML=header()+`<div class="hero"><div class="logo">${win?'🏆':'🤝'}</div><div class="small mute">VEREDICTO FINAL</div><h1>${win?`<span class="${win[0]}">${win} ${EMO[win]}</span>`:'¡Empate!'}</h1><div class="sub">${win?'decora mejor. Es oficial. Hay pruebas.':'Tendréis que decorar juntos. Qué horror.'}</div></div>
+ <div class="vs">${['Winner','Loser'].map(w=>`<div class="card center" style="border-top:5px solid var(--${w[0]})"><b class="${w[0]}">${w} ${EMO[w]}</b><div class="score">${total(w)}</div><div class="small mute">de ${NLV*100}</div><div class="small">Mejor nivel: ${LEVELS[best(w)].e} ${LEVELS[best(w)].n}</div></div>`).join('')}</div>
+ ${win?`<div class="contract"><b>📜 Contrato vinculante</b><br><br>Yo, <b>${lose}</b>, reconozco ante notario (Don Cojín) que <b>${win}</b> tiene mejor gusto decorando, y le cedo la última palabra en la decoración de nuestra casa durante un año, salvo veto justificado con un cojín bonito.<br><br><span class="small">Firmado: ${lose} ✍️ &nbsp;·&nbsp; Testigo: el gato del vecino 🐈</span></div>`:''}
+ <h3 style="margin-top:16px">Galería de la casa</h3>
+ ${[1,2,3,4,5].map(L=>`<div class="card"><b>${LEVELS[L].e} ${LEVELS[L].n}</b><div class="vs" style="margin-top:6px">${['Winner','Loser'].map(w=>`<div class="mini"><div class="small"><b class="${w[0]}">${w}</b> · ${levelScore(w,L)} pts</div>${sceneHTML(P[w].sub[L].d,L,P[w].home)}</div>`).join('')}</div></div>`).join('')}
+ <button class="btn acc" id="again">🔄 Revancha (nueva partida)</button>`;
+ setTimeout(()=>{confetti(260);coin()},300);
+ $('#again').onclick=newGame;
+}
+function newGame(){if(confirm('¿Empezar una partida nueva? Se borra el progreso actual para los dos.')){send('reset',{ng:'g'+Date.now().toString(36)});closeOv();curKey=null}}
+
+/* ---------- pullas y menú ---------- */
+let lastTaunt=0;
+function vTaunt(){
+ const T=['Eso no es decorar, es acumular 📦','Prepárate para perder 😎','¿Ese color lo has elegido a propósito? 🎨','Te estoy viendo copiarme 👀','Don Cojín está de mi parte 🧐','Tranqui, que yo te dejo la terraza 😏','Me sobra presupuesto, ¿quieres? 💸','Hoy friegas tú 🍽️','Te quiero, pero voy a ganar ❤️','¿Necesitas un tutorial? 📺'];
+ const o=overlay(`<h3>Mándale una pulla a ${OTHER(ME)} 💬</h3><p class="small mute">Le salta en su pantalla y le vibra el móvil.</p><div class="chips">${T.map(t=>`<button>${t}</button>`).join('')}</div><div class="row" style="margin-top:10px"><input id="tt" maxlength="80" placeholder="O escribe la tuya"><button class="btn" style="width:auto" id="ts">➤</button></div>`);
+ const go=t=>{if(!t)return;if(Date.now()-lastTaunt<6000){toast('Calma, deja respirar 😅');return}lastTaunt=Date.now();send('taunt',{txt:t});closeOv();toast('Pulla enviada 😈')};
+ o.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>go(b.textContent));o.querySelector('#ts').onclick=()=>go(o.querySelector('#tt').value.trim());
+}
+function vMenu(){
+ const sum=PLAYERS.map(w=>{const p=P[w];const done=Object.keys(p.sub).length;return `<div class="row"><b class="${w[0]}" style="width:80px">${w} ${EMO[w]}</b><span class="small">${p.home?HOMES[p.home].e+' '+HOMES[p.home].n:'sin casa aún'} · ${done}/${NLV} niveles · ${total(w)} pts</span></div>`}).join('');
+ const o=overlay(`<h3>Partida</h3>${sum}<p class="small mute">Conexión: <span class="dot ${online?'on':''}"></span> ${online?'en línea':'reconectando…'}${outbox.length?` · ${outbox.length} pendiente(s) de enviar`:''}</p>
+ <button class="btn ghost" id="share">📲 Compartir enlace</button>
+ <button class="btn ghost" style="margin-top:8px" id="sw">🔁 Cambiar de jugador (${OTHER(ME)})</button>
+ <button class="btn ghost" style="margin-top:8px" id="ng">🆕 Nueva partida</button>
+ <button class="btn" style="margin-top:8px" onclick="closeOv()">Cerrar</button>`);
+ o.querySelector('#share').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'Duelo Deco',text:'¿Quién decora mejor? Entra y elige "Loser" 💅',url});else{await navigator.clipboard.writeText(url);toast('Enlace copiado 📋')}}catch(e){}};
+ o.querySelector('#sw').onclick=()=>{if(!confirm('¿Seguro? Solo si estás en el móvil equivocado.'))return;ME=OTHER(ME);localStorage.setItem('dd_me_'+ROOM+PK,ME);closeOv();curKey=null;route()};
+ o.querySelector('#ng').onclick=newGame;
+}
+
+/* ---------------------- START ---------------------- */
+rebuild();connect();
+setInterval(()=>{if(outbox.length)flush()},6000);
+</script>
+</body>
+</html>
